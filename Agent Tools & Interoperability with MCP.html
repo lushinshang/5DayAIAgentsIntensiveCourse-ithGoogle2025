@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Tools &amp; Interoperability with MCP</title>
+  <style>
+:root{
+  color-scheme: light;
+  --bg:#f7f4ed;
+  --paper:#fffdf8;
+  --ink:#22201c;
+  --muted:#5a534a;
+  --line:#e3dccf;
+  --accent:#2563eb;
+  --accent-soft:#e8f0ff;
+  --code-bg:#1f2937;
+  --code-ink:#f8fafc;
+  --table-head:#f1eadc;
+  --shadow:0 18px 48px rgba(63,50,33,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34rem),
+    linear-gradient(180deg,#fbf8f1 0%,var(--bg) 36rem);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;
+  line-height:1.72;
+  letter-spacing:0;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-shell{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  color:var(--muted);font-size:14px;margin-bottom:24px
+}
+.back-link{font-weight:700}
+.article{
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(227,220,207,.8);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero{
+  padding:48px 48px 30px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,240,255,.72));
+}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+  color:#1d4ed8;font-size:13px;font-weight:700;margin-bottom:18px
+}
+h1{
+  max-width:860px;margin:0;
+  font-size:clamp(2.2rem,5vw,3.45rem);
+  line-height:1.12;
+  text-wrap:balance;
+}
+.meta{margin-top:16px;color:var(--muted);font-size:15px}
+.layout{padding:32px 48px 54px}
+.content{max-width:760px;width:100%;margin:0 auto}
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;
+  border-bottom:1px solid var(--line);
+  padding:0 0 18px;margin:0 0 28px;font-size:14px
+}
+.toc-title{display:none}
+.toc a{white-space:nowrap;color:var(--muted);padding:6px 12px;border-radius:999px;background:#f2eadf;line-height:1.35}
+.toc a:hover{color:var(--accent);background:var(--accent-soft);text-decoration:none}
+h2{font-size:1.72rem;line-height:1.28;margin:2.2em 0 .7em;padding-top:.2em;text-wrap:balance}
+h3{font-size:1.22rem;margin:1.65em 0 .45em;color:#37322b}
+p{margin:0 0 1.05em}
+ul,ol{padding-left:1.35em;margin:0 0 1.1em}
+li{margin:.28em 0}
+blockquote{
+  margin:1.2em 0;padding:14px 18px;border-left:4px solid var(--accent);
+  background:#f5f8ff;color:#383f4a;border-radius:0 10px 10px 0
+}
+code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:.92em;background:#eee8dc;padding:.16em .36em;border-radius:5px
+}
+pre{
+  overflow:auto;background:var(--code-bg);color:var(--code-ink);
+  padding:18px;border-radius:12px;line-height:1.55;font-size:14px
+}
+pre code{background:transparent;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;min-width:8rem}
+th{background:var(--table-head);text-align:left}
+.mermaid-card{
+  margin:1.4em 0;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:#fff;overflow:auto
+}
+.mermaid-card .caption{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.mermaid{min-width:560px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.footer-note{padding:22px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:#faf6ee}
+@media (max-width:900px){
+  .site-shell{padding:16px 12px 36px}
+  .hero{padding:34px 24px 24px}
+  .layout{padding:26px 22px 40px}
+  .content{max-width:none;margin:0}
+  .mermaid{min-width:0}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← 課程目錄</a>
+      <span>5-Day AI Agents Intensive Course with Google</span>
+    </div>
+    <article class="article">
+      <header class="hero">
+        <div class="eyebrow">AI Agents 教材 HTML 版</div>
+        <h1>Agent Tools &amp; Interoperability with MCP</h1>
+        <div class="meta">來源 Markdown：Agent Tools &amp; Interoperability with MCP.md</div>
+      </header>
+      <div class="layout">
+        <nav class="toc" aria-label="章節導覽"><div class="toc-title">章節導覽</div><a href="#學習目標">學習目標</a>
+<a href="#一句話總結">一句話總結</a>
+<a href="#這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</a>
+<a href="#核心觀念">核心觀念</a>
+<a href="#課程重點整理">課程重點整理</a>
+<a href="#mermaid-概念圖">Mermaid 概念圖</a>
+<a href="#mermaid-流程圖">Mermaid 流程圖</a>
+<a href="#實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</a>
+<a href="#常見誤解與正確觀念">常見誤解與正確觀念</a>
+<a href="#字彙表">字彙表</a>
+<a href="#導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</a>
+<a href="#小練習與思考題">小練習與思考題</a>
+<a href="#本堂課檢核清單">本堂課檢核清單</a>
+<a href="#來源與處理紀錄">來源與處理紀錄</a>
+<a href="#逐字稿中文翻譯">逐字稿中文翻譯</a></nav>
+        <main class="content">
+<h2 id="學習目標">學習目標</h2>
+<ul>
+<li>理解本堂課在「5-Day AI Agents Intensive Course with Google」中的位置。</li>
+<li>掌握 Tool calling、MCP、互通性、工具治理 的核心概念。</li>
+<li>能把課程觀念轉成台灣 AI/資訊現場可用的設計檢查項目。</li>
+</ul>
+<h2 id="一句話總結">一句話總結</h2>
+<p>說明 Agent 如何透過工具與外部系統互動，以及 MCP 如何降低不同模型、工具與資料源之間的整合成本。</p>
+<h2 id="這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</h2>
+<p>本堂課連接「模型如何推理」與「系統如何可靠執行」。對新手而言，最重要的是不要把 Agent 只理解成會聊天的模型，而要理解成由模型、工具、上下文、記憶、評測與治理共同組成的任務型系統。</p>
+<h2 id="核心觀念">核心觀念</h2>
+<ul>
+<li><strong>Tool calling</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>MCP</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>互通性</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>工具治理</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>資安觀點</strong>：工具是 Agent 的攻擊面；MCP 讓整合更一致，也讓權限控管、伺服器信任與工具描述完整性更重要。</li>
+</ul>
+<h2 id="課程重點整理">課程重點整理</h2>
+<ul>
+<li>Agent 的價值來自多步驟任務處理，不只是單次文字生成。</li>
+<li>工具、記憶與上下文會擴大能力，也會擴大攻擊面與治理需求。</li>
+<li>正式環境需要評測、監控、權限控管、人類確認與失敗復原。</li>
+<li>學習本課時，應把每個概念放回「目標 -&gt; 規劃 -&gt; 工具 -&gt; 觀察 -&gt; 修正」的迴圈中理解。</li>
+</ul>
+<h2 id="mermaid-概念圖">Mermaid 概念圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">mindmap
+  root(Agent 學習地圖)
+    Tool calling
+      觀念釐清
+      實作限制
+    MCP
+      工程取捨
+      安全邊界
+    品質治理
+      評測
+      監控
+      稽核
+</div></figure>
+<h2 id="mermaid-流程圖">Mermaid 流程圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">flowchart TD
+  A[使用者目標] --&gt; B[模型理解任務]
+  B --&gt; C[上下文與記憶整理]
+  C --&gt; D{需要工具嗎}
+  D -- 是 --&gt; E[工具呼叫與權限檢查]
+  E --&gt; F[取得觀察結果]
+  D -- 否 --&gt; G[產生回應或計畫]
+  F --&gt; H[評估結果是否足夠]
+  H -- 不足 --&gt; B
+  H -- 足夠 --&gt; I[輸出並留下紀錄]
+  G --&gt; I
+
+  classDef goal fill:#e8f0ff,stroke:#2563eb,color:#1d4ed8,stroke-width:2px
+  classDef process fill:#fff7e6,stroke:#d97706,color:#92400e,stroke-width:1px
+  classDef decision fill:#fef3c7,stroke:#d97706,color:#92400e,stroke-width:2px
+  classDef tool fill:#dcfce7,stroke:#16a34a,color:#166534,stroke-width:2px
+  classDef output fill:#f3e8ff,stroke:#9333ea,color:#6b21a8,stroke-width:2px
+
+  class A goal
+  class B,C,G process
+  class D,H decision
+  class E,F tool
+  class I output
+</div></figure>
+<p class="meta">圖例：<strong style="color:#1d4ed8">藍＝目標/輸入</strong>・<strong style="color:#92400e">橘＝推理與決策</strong>・<strong style="color:#166534">綠＝工具呼叫與權限檢查</strong>・<strong style="color:#6b21a8">紫＝輸出與紀錄</strong></p>
+<h2 id="實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</h2>
+<p>在企業、政府或 SOC 情境中，Agent 通常會碰到內部知識庫、票務系統、雲端資源、弱掃報告、端點紀錄或 SIEM 查詢。這些工具一旦接上 Agent，就必須把資料分級、權限控管、操作稽核與異常告警列為設計的一部分。</p>
+<h2 id="常見誤解與正確觀念">常見誤解與正確觀念</h2>
+<table>
+<thead>
+<tr>
+<th>常見誤解 ❌</th>
+<th>正確觀念 ✅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型夠強就等於 Agent 可靠</td>
+<td>Agent 可靠性來自模型、工具、流程、評測與治理的整體設計</td>
+</tr>
+<tr>
+<td>工具越多越好</td>
+<td>工具越多，越需要最小權限、明確 schema、測試與監控</td>
+</tr>
+<tr>
+<td>記憶越完整越好</td>
+<td>記憶要可控、可刪、可追溯，不能無限制累積敏感資訊</td>
+</tr>
+</tbody>
+</table>
+<h2 id="字彙表">字彙表</h2>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+<th>資安/工程語境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>代理程式 / 智慧代理</td>
+<td>具備目標、推理、工具使用與迭代能力的 AI 系統。</td>
+<td>可視為能代表使用者或服務帳號操作外部系統的軟體元件。</td>
+</tr>
+<tr>
+<td>Tool calling</td>
+<td>工具呼叫</td>
+<td>模型選擇並呼叫外部函式、API 或服務來完成任務。</td>
+<td>必須控管 schema、權限、審計與錯誤處理。</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>會話</td>
+<td>一次互動或任務過程中的狀態容器。</td>
+<td>需要明確生命週期與使用者隔離。</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>檢索增強生成</td>
+<td>先檢索相關資料，再讓模型基於資料回答或行動。</td>
+<td>檢索來源要可驗證，並防範文件型 prompt injection。</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>模型上下文協定</td>
+<td>Model Context Protocol，用一致介面連接 AI 應用與外部資料、工具、工作流。</td>
+<td>降低整合成本，也引入 MCP server 信任、權限與供應鏈風險。</td>
+</tr>
+<tr>
+<td>Prompt injection</td>
+<td>提示注入</td>
+<td>攻擊者把惡意指令藏在輸入或文件中，誘導模型違反原本規則。</td>
+<td>Agent 接工具與 RAG 後的核心風險。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</h2>
+<ul>
+<li>Google ADK 文件已把 Agent 開發延伸到 Python、TypeScript、Go、Java、Kotlin，並強調 graph workflows、multi-agent workflows、evaluation、observability、safety and security。</li>
+<li>MCP 已成為連接 AI 應用、資料來源、工具與工作流的重要開放協定；它降低整合成本，但不能取代授權、審計與工具信任管理。</li>
+<li>正式環境 Agent 應把日誌、指標、追蹤資料、工具呼叫紀錄、人類核准紀錄視為必要設計，而不是上線後才補。</li>
+<li>資安補正：prompt injection、tool poisoning、資料外洩、越權工具呼叫與供應鏈風險，應納入 Agent 評測資料集。</li>
+</ul>
+<h2 id="小練習與思考題">小練習與思考題</h2>
+<ul>
+<li>請用三句話說明本堂課最重要的 Agent 觀念。</li>
+<li>如果把本堂課概念用在 SOC 分析助理，哪些工具可以開放？哪些動作必須人類確認？</li>
+<li>請設計一個會失敗的案例，說明缺少評測或權限控管會造成什麼問題。</li>
+</ul>
+<h2 id="本堂課檢核清單">本堂課檢核清單</h2>
+<ul>
+<li>[ ] 我能分辨模型、工具、上下文、記憶與編排層的責任。</li>
+<li>[ ] 我能說明本堂課至少三個專有名詞的中英文。</li>
+<li>[ ] 我能指出一個 Agent 實作時的資安風險。</li>
+<li>[ ] 我能把課程內容對應到 Mermaid 流程中的某個節點。</li>
+</ul>
+<h2 id="來源與處理紀錄">來源與處理紀錄</h2>
+<ul>
+<li>來源主題：<code>Whitepaper Companion Podcast - Agent Tools &amp; Interoperability with MCP</code></li>
+<li>使用檔案：<code>Whitepaper Companion Podcast - Agent Tools &amp; Interoperability with MCP.json</code>、<code>Whitepaper Companion Podcast - Agent Tools &amp; Interoperability with MCP.srt</code>、<code>Whitepaper Companion Podcast - Agent Tools &amp; Interoperability with MCP.tsv</code>、<code>Whitepaper Companion Podcast - Agent Tools &amp; Interoperability with MCP.txt</code>、<code>Whitepaper Companion Podcast - Agent Tools &amp; Interoperability with MCP.vtt</code></li>
+<li>結構化段落數：515</li>
+<li>導讀段落數：52</li>
+<li>
+<p>代表性原文摘錄：</p>
+</li>
+<li>
+<p>好的，今天我们来谈谈</p>
+</li>
+<li>对于对AI的工作人员来说的关键问题</li>
+<li>你如何得到这些非常聪明的语言模式</li>
+<li>来实际上做出有用的事情</li>
+<li>对，因为有很厉害的基础模式</li>
+<li>我说，它很优秀</li>
+<li>但它在训练数据中基本上围绕着</li>
+<li>是的，它就像是一个很棒的适合模式</li>
+</ul>
+<h2 id="逐字稿中文翻譯">逐字稿中文翻譯</h2>
+<blockquote>
+<p>說明：本段放在每堂課 Markdown 最後。來源為同名 <code>.txt</code> 逐字稿，已使用 Gemini Flash Lite 依上下文批次翻譯為台灣常用繁體中文；必要專有名詞保留中英並用。模型：<code>gemini-3.1-flash-lite</code>。</p>
+</blockquote>
+<h3 id="seg-001-010">工具是Agent的感官與手腳</h3>
+<p>好的，今天我們來談談對 AI 開發者來說最關鍵的問題：你該如何讓這些聰明的語言模型（Language Models）真正做出有用的事情？雖然現在有很強大的基礎模型（Foundation Models），它們表現很優秀，但它們就像是被困在圖書館裡的博學之士，有豐富的知識卻沒有手或眼睛。它們可以寫出很棒的文字，但無法主動呼叫 API、檢查即時數據，甚至無法發送一封電子郵件。</p>
+<p>這種感知與行動的能力，正是讓 Agentic AI 變得具有革命性的關鍵，特別是在企業應用場景中，這是最重要的轉變。我們今天就是要探討如何從「思考」跨越到「實際執行」。我們參考了 Google 與 Kaggle 合作的「AI Agents Intensive Course」白皮書，這份文件將工具（Tools）視為 AI Agent 的感官與手腳，這就是為什麼工具對 Agent 如此重要。</p>
+<p>但歷史上，要將這些工具連接起來一直很麻煩。如果你有 N 種不同的模型，以及 M 種不同的工具或 API，你就會遇到這個經典的「N x M」整合難題。</p>
+<p>過去我們常為了每個配件寫一堆客製化的連接器（Connectors），這不僅工程量龐大，甚至可以說是一場災難。坦白說，目前的業界解決方案似乎正朝向統一標準發展。</p>
+<p>這就是 Model Context Protocol（MCP），源自 2024 年。MCP 是一個開放標準，目標是建立一種通用的傳輸模式，用來連接各種工具。</p>
+<p>這本質上是將「大腦（模型）」與「具體執行工作的工具」進行解耦。好的，這觀念很穩固，我們從頭開始談起。當我們說到「工具」時，到底是指什麼？</p>
+<p>在 AI Agent 的環境下，工具本質上就是一個函式（Function）或程式，讓 LLM 能夠執行模型本身無法自動完成的任務。重點在於：</p>
+<p>這些任務主要分為兩類：一是讓模型獲取資訊（例如透過 API 查詢即時天氣），二是讓模型執行動作（例如發送訊息、更新資料，對外界產生影響）。簡單來說，就是「獲取資訊」或「執行動作」。</p>
+<p>根據白皮書，開發者社群將工具分為三大類型。首先是「功能型工具（Functional Tools）」，這是由開發者明確定義的，通常會使用 Python 撰寫，並且非常依賴詳細的 Docstrings（特別是在 Google 的 SDK 中），這些 Docstrings 至關重要。</p>
+<p>它們定義了模型與功能之間的「合約（Contract）」，包含輸入與輸出。例如，你定義一個設定智慧家庭亮度的功能，Docstrings 就會定義你需要「亮度」與「顏色」作為輸入。模型會閱讀這些文件，精確地判斷該如何正確呼叫你的函式。</p>
+<h3 id="seg-011-020">Agent工具與設計最佳實踐</h3>
+<p>這一切的核心就是「合約」。那第二種類型是什麼？第二種是「內建工具（Built-in Tools）」。這些工具與前者不同，因為它們是由模型服務提供商隱式提供的，作為開發者，你通常看不到工具的定義，它在後台自動運作。</p>
+<p>就像 Gemini 使用 Google 搜尋來進行 Grounding（基礎驗證），或是執行程式碼的能力。這些都是很好的例子：搜尋 Grounding、程式碼執行，甚至是從你提供的 URL 抓取內容，這些通常都是平台內建的功能。那麼第三種呢？</p>
+<p>這種類型聽起來很有趣，叫做「Agent Tools」。這是一個強大的概念，代表你實際上是在呼叫另一個獨立的 Agent 作為工具。關鍵區別在於，你並沒有完全交出對話或主任務的控制權，你的主要 Agent 依然負責指揮。</p>
+<p>它呼叫子 Agent（Sub-agent），取得結果後，將其作為輸入或資源來進行後續推理，通常透過 Agent Tool 類別與 SDK 來管理。這更像是「委派」而非完全轉移，是一種階層式的架構。想像一下，經理向專家團隊索取報告，而不是把整個專案丟給他們。我明白了，如果我的主 Agent 需要分析數據並發送郵件，它可以呼叫一個數據分析 Agent 作為工具，取得摘要後，再自行呼叫發送郵件的函式。沒錯，這就是能力的組合。稍微拉高層次來看，白皮書也提到了更廣泛的分類，例如資訊檢索（獲取數據）與動作執行（在現實世界中做出改變，如發送郵件或預訂服務）。</p>
+<p>當然，還有系統互動。重要的是「Human-in-the-loop（人在迴圈）」工具，當任務需要暫停並請求人員確認或授權時，這類工具非常有用。但你知道，所有這些工具類型都有一個共同點：如何讓它們可靠地運作，避免 Agent 不斷失敗，這似乎才是真正的挑戰。</p>
+<p>這帶我們來到最佳實踐。這對任何開發者來說都非常重要。如果你正在開發 Agent 工具，這些不僅是建議，更是成功的關鍵。讓我們看看第一條規則：第一條規則是「不可妥協」，證據（Evidence）是必要的。模型只知道你工具的定義與需求。</p>
+<p>模型是透過你提供的名稱、描述與參數規格來理解工具的，這些資料會直接影響模型的判斷。所以「明確性」至關重要。使用明確的描述與名稱，例如在文件中使用具體的描述，比模糊的命名（如 update_jira）好得多。要具體，名稱與描述基本上就是給 LLM 的指令。</p>
+<p>接下來的問題是：解釋「任務目標」而非「實作細節」。你必須告訴模型它該完成什麼任務，而不是告訴它如何執行特定的功能。</p>
+<p>為什麼這個區別很重要？如果你告訴它太多實作細節，可能會讓模型困惑，導致它重複你的指令，或是糾結於工具名稱而非目標。你要讓 LLM 負責推理，工具只是執行該決策的簡單機制。讓 LLM 推理，讓工具行動，這就是「關注點分離（Separation of Concerns）」。</p>
+<p>LLM 是大腦，工具是手。與此相關的是「任務導向」，不要只是單純地包裝 API。這通常是錯誤的，因為 API 可能非常複雜，包含數十個參數。一個好的工具應該揭露一個清晰的高階任務。</p>
+<h3 id="seg-021-030">任務導向設計與MCP架構三角</h3>
+<p>例如「預訂會議室」是一個高階任務，而不是直接呼叫 15 個底層的 API 請求。保持任務專注，並封裝底層的複雜性。</p>
+<p>這很有道理。這種專注度應該也會影響輸出吧？工具回傳的數據該怎麼處理？這點非常重要。設計時要追求「簡潔輸出」。如果你的工具抓取了一份巨大的試算表或日誌檔，並試圖將其全部塞回 LLM 的 Context Window（上下文視窗）中，那將是個災難。</p>
+<p>這會導致 Context Window 膨脹，消耗大量 Token 導致成本增加，增加延遲，更嚴重的是，這會降低 LLM 的推理能力，因為它必須在大量無關數據中掙扎。所以替代方案是什麼？不要回傳原始數據，回傳簡潔的摘要。</p>
+<p>或者只回傳確認訊息，更好的做法是回傳一個參考連結（URI），指向外部儲存的完整數據。像 Google SDK 的 Artifact Service 就是為此設計的。讓 Agent 知道數據在哪裡，而不是直接把數據倒給它。保持上下文乾淨，這非常有道理。</p>
+<p>最後一個實務建議：事情難免會出錯，錯誤總會發生。首先，你必須嚴謹地規劃輸入與輸出的驗證機制。但當執行過程中真的發生錯誤時，錯誤訊息本身必須具備描述性，且最好能提供指引。不要只回傳一個「Error 500」，絕對不要。好的錯誤訊息應該告訴 LLM 哪裡出了問題，甚至建議如何恢復，例如：「API 速率限制已達上限，請在 15 秒後再呼叫此工具」。</p>
+<p>這能為 Agent 提供上下文與明確的後續路徑，將失敗轉化為可執行的行動。這些是非常實用的指導原則，任何設定 Agent 功能的人都應該立即採用。好，現在我們轉向 MCP 的架構模型。Context 系統是 MCP 的核心定義，目標是為了更有效地使用這些工具。</p>
+<p>它具有可調整性與互動性。你提到它的靈感來自 Language Server Protocol (LSP)，那麼 Client-Server 的互動是如何運作的？沒錯，它承襲了主要的架構思維。基本上有三個主要部分在協作：首先是 MCP Host，這看起來像是主要的應用程式。</p>
+<p>或是終端用戶的應用程式。沒錯，Host 負責管理整個用戶體驗，編排 Agent 的思維過程，並決定需要使用哪些工具。具體來說，Agent 也負責任何安全防護機制或使用政策，它是整個系統的交通警察。明白了。接著是 MCP Client，Client 是包含在 Host 裡面的。</p>
+<p>想像它是一個專注的通訊模組。它的工作是維護與 Server 的連線、管理 Session 生命週期，並根據 Host 的需求發送執行工具的指令。最後是 MCP Server，這是實際提供工具或功能的程式。Server 的工作是宣告它提供哪些工具、監聽來自 Client 的指令、執行這些指令，並將結果回傳。這種分離至關重要，因為它讓開發 Agent 邏輯的開發者能專注於推理，而其他團隊（或許是第三方）則能專注於設計專業、安全且可靠的工具。</p>
+<p>它提供了適當的抽象化。那麼這些組件是如何溝通的？使用的是什麼語言？傳輸層使用 JSON-RPC 2.0。這是一種非常明確、以文字為基礎的協定。它所使用的機制相當簡單且具備互動性。好的，傳輸層。那如何解決傳輸問題呢？MCP 設定了兩種主要方法，適用於本地開發或作為服務運作的場景。</p>
+<h3 id="seg-031-040">傳輸層、工具Schema與優勢</h3>
+<p>你通常會使用標準的輸入輸出（stdio），這非常快速、直接且有效，特別是當所有東西都在同一台機器上時。沒錯，但對於許多現實世界的系統來說，你通常會使用 HTTP。這是為網路傳輸所設計的，它支援 Server-Sent Events (SSE)，這意味著 Server 可以串流傳輸結果，這非常適合用來傳輸技術，它能讓測試變得更容易。</p>
+<p>這解決了網路傳輸中常見的定位問題。現在，白皮書提到 MCP 設定了許多原則，例如工具（Tools）、資源（Resources）、提示詞（Prompts），但它仍指出「工具」是主要活動，對吧？相當於其他功能的全面執行。絕對沒錯，工具是 MCP 目前的核心價值。雖然其他核心價值依然存在，但工具的定義與執行是目前最主要的功能。</p>
+<p>那麼，讓我們準備一下 MCP 的工具定義。如何使用這個架構來執行？它使用標準的 JSON Schema。工具定義必須包含名稱與描述欄位，我們談過它們的重要性。重要的是，它必須有一個輸入架構（Input Schema）來定義工具的預期輸入，並選擇輸出架構（Output Schema）來定義它會回傳的內容。我記得那篇文章裡有一個關於天氣的例子。是的，這是一個經典例子。它清楚顯示你必須定義預期的輸入參數。</p>
+<p>例如郵遞區號或選項參數，以及輸出的結構，並根據這些參數定義回傳的資料。這讓 Client 知道如何呼叫工具以及預期的結果，沒有任何猜測。好的，所以 Schema 提供了合約。當工具執行成功時，結果是如何回傳的？結果通常以兩種形式回傳：第一種是結構化的，這意味著一個嚴格符合你定義的輸出 Schema 的 JSON 物件。這是首選，因為它易於讓 Host 和 LLM 進行可靠的解析與推理。另一種形式是非結構化的，這適用於無法整齊放入...</p>
+<p>JSON 的資料，例如原始文字、音訊檔、圖片，或是我們之前討論過的 URI 參考，以避免誤會。明白。我們之前也談過錯誤，但 MCP 如何在工具執行時處理錯誤？對，有兩個層次。有正常的 JSON-RPC 系統錯誤，例如如果 Host 試圖呼叫...</p>
+<p>但 Server 不允許，或是設定錯誤的標準。這就是工具執行層面的錯誤。好，但如果錯誤發生在工具執行過程中呢？或許它依賴外部 API，或者無法找到要求的資料。在這種情況下，Server 回傳了結果，但它將特定的欄位標記為錯誤。對。啊，所以呼叫成功完成了，但結果是錯誤。對。</p>
+<p>而將這個欄位標記為錯誤，是給 LLM 和 Host 的訊號，表示即使呼叫成功，過程中仍出現了錯誤。重要的是，結果物件仍然可以包含我們談過的描述性錯誤訊息，指導 LLM 如何嘗試恢復。這似乎是一種穩定的方式。好，回到大局，MCP 透過這種定義帶來的最大策略優勢是什麼？最大的優勢可能是增加開發效率...</p>
+<p>並提升生產系統的品質。透過標準化的定義方式，讓工程與資源能有效溝通。你會大幅減少開發新功能所需的時間與壓力，降低入門門檻。肯定的。還有已經談到的東西，例如公開的 MCP Registry。</p>
+<p>人們可以發布標準化的宣告給他們的 Server。想想未來，你能夠簡單地搜尋並連接不同企業設計的工具，這是一個非常大的網路效應。而對於 Agent 本身，這是否會讓它們更聰明或更有能力？它能提升動能，因為工具可以透過系統被宣傳與發掘。</p>
+<p>Agent 可能會在執行期間找到並開始使用新的工具，而不需要被明確地重新設計。這增加了它們的自主性與適應性。有趣。而且這也給你明確的架構策略優勢。透過將工具的基礎邏輯與具體的使用方式分離，你可以建立更具擴充性的系統。人們正在談論建立一個...</p>
+<h3 id="seg-041-050">情境視窗挑戰與安全治理</h3>
+<p>AI 組織網路，透過 MCP 進行專業工具的交流。這支持更清晰的設計。好的，那些確實是豐富的優點。但我們來談談反面的挑戰。你之前提到的上下文視窗（Context Window），剛才我們討論了最佳實踐，但如果沒有討論每個東西的詳細 Schema...</p>
+<p>透過 MCP 會否讓問題更糟糕？如果有機構有百萬或千萬個工具，這是現在巨大的、不安全的架構挑戰。是的，你絕對是對的。如果一個機構理論上有千萬個工具，所有千萬個詳細的 Schema、名稱、描述、架構...</p>
+<p>都塞進 LLM 的每次請求中，那肯定會崩潰。是的，完全無法運作。如果規則限制、費用上升，或者更糟的情況下，LLM 會感到困惑，甚至無法判斷哪一類工具是正確的選擇。它的理解品質會下降。因此，雖然架構創造了這種工具的潛力，但 LLM 只能從中擷取。我們如何隔離這些區域？</p>
+<p>最有信心的解決方法，在文章中提到的，基本上是使用工具檢索（Tool Retrieval）方式，但用於工具的發現。好的，工具檢索方式。對，而不是把所有工具的定義都塞進去。概念是：當 Agent 需要工具時，它會先對所有可用工具的索引資料庫進行快速的語意搜尋。這個搜尋可能只會識別出最相關的三到五個工具。啊，所以你只載入那幾個高度相關的候選工具定義到 Context 中。精確地說。你透過將工具發現轉化為一個有效率、目標明確的搜尋問題，大幅減少了 Context 的負擔。</p>
+<p>只有相關的資訊會被載入到最終的推理步驟中。這被視為處理大量工具時最可靠的方向，這很合理。現在，我們簡單談談安全性。白皮書表示 MCP 是為了中心化的創新與互動性而設計，並沒有強大的、建設性的企業安全功能。</p>
+<p>例如強大的驗證或授權。這似乎是企業使用中心化架構的障礙。這確實是企業使用中心化架構的障礙，而且它提升了幾個風險。所以，在這種模式中，這本書最重要的目標之一是解決這種經常被擔憂的「代理人問題」（Confused Deputy Problem）。擔憂的代理人問題，你能簡單解釋一下嗎？當然，這是一個很知名的困難。假設你擁有一個高權限的 Agent。你可能可以存取敏感的資料庫或程式碼儲存庫。</p>
+<p>現在想像一個低權限的用戶設計了一個巧妙的提示詞，誘騙 AI 模型（Host）去要求 MCP Server 執行一個敏感動作。MCP Server 看到請求來自受信任的 AI 模型，所以它就執行了。它就像一個被誤導的代理人，根據 AI 的請求執行動作，而沒有驗證原始用戶是否真的擁有該動作的權限。用戶基本上是透過受信任的 AI 來洗白他們的惡意請求。</p>
+<p>沒錯，Prompt Injection（提示詞注入）導致透過 Tool Server 進行權限提升（Privilege Escalation）確實是個重大隱憂。因為 MCP 協議本身並未處理終端使用者的授權情境，既然 MCP 本身無法解決這個問題，企業該如何安全地導入它？實際的解決方案是什麼？目前的共識以及該白皮書所指出的方向是，你絕對必須在原始的 MCP 協議外層，加上一層集中式的治理與安全防護，也就是說，不能直接暴露 MCP Server。</p>
+<p>你需要在它們前方部署企業級的 API Gateway，例如 Apigee 或類似的平台。這個 Gateway 負責處理關鍵任務：強健的使用者身份驗證、針對特定請求動作的細粒度授權檢查、速率限制（Rate Limiting）、日誌記錄，以及在惡意輸入到達 MCP Server 或 LLM 之前進行過濾。所以，安全性不在 MCP 本身，而是在於 MCP 的周邊防護。沒錯，就是利用現有成熟的企業安全基礎設施，來提供必要的安全框架。</p>
+<p>協議負責建立連接，而企業安全層確保其使用過程是安全的。好的，這樣就釐清了處理方式。總結來說，這份白皮書為我們提供了一個非常紮實的框架，讓我們思考如何構建能與現實世界可靠互動的 AI Agent。我也這麼認為。核心重點其實很簡單：基礎模型（Foundation Models）是大腦，但它們需要工具才能執行任務。</p>
+<h3 id="seg-051-053">課程總結與未來思考</h3>
+<p>MCP 正逐漸成為連接這些大腦與手腳的標準語言。但要發揮最大價值，就必須嚴格遵守我們討論過的工具設計最佳實踐：明確的命名與描述、專注於任務而非 API、保持輸出精簡、提供具指導性的錯誤處理，並在任何嚴肅的企業級系統周圍執行嚴格的外部安全與管理框架。這些都是各位聽眾現在就可以實踐的，即使你還沒直接使用 MCP，也要謹慎思考如何定義 Agent 的功能或工具。這些關於粒度（Granularity）與輸出設計的細節，會讓你的 Agent 立即變得更有效且更值得信賴。</p>
+<p>絕對沒錯，這些理論非常全面。在結束之前，這裡有些值得深思的問題，直接呼應我們剛才討論的 Agent 風險。當這些自動化 Agent 更深入我們的核心系統時，我們該如何設計防禦機制，確保 Agent 始終遵循使用者的意圖，而不是盲目執行指令？此外，如何調整審核流程來處理「請求」與「實際授權」之間的關鍵差異？這是一個關於控制、承諾與信任的深層問題，在現代化的世界中顯得尤為重要。</p>
+<p>這絕對值得深思，希望大家能開始嘗試這些概念。今天的《Deep Dive》就到這裡，感謝大家的參與。</p></main>
+      </div>
+      <div class="footer-note">本頁由 lessons Markdown 轉換而來。Mermaid 圖表需瀏覽器載入 Mermaid library 後渲染。</div>
+    </article>
+  </div>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+  </script>
+</body>
+</html>

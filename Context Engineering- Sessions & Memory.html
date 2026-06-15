@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context Engineering: Sessions &amp; Memory</title>
+  <style>
+:root{
+  color-scheme: light;
+  --bg:#f7f4ed;
+  --paper:#fffdf8;
+  --ink:#22201c;
+  --muted:#5a534a;
+  --line:#e3dccf;
+  --accent:#2563eb;
+  --accent-soft:#e8f0ff;
+  --code-bg:#1f2937;
+  --code-ink:#f8fafc;
+  --table-head:#f1eadc;
+  --shadow:0 18px 48px rgba(63,50,33,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34rem),
+    linear-gradient(180deg,#fbf8f1 0%,var(--bg) 36rem);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;
+  line-height:1.72;
+  letter-spacing:0;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-shell{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  color:var(--muted);font-size:14px;margin-bottom:24px
+}
+.back-link{font-weight:700}
+.article{
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(227,220,207,.8);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero{
+  padding:48px 48px 30px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,240,255,.72));
+}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+  color:#1d4ed8;font-size:13px;font-weight:700;margin-bottom:18px
+}
+h1{
+  max-width:860px;margin:0;
+  font-size:clamp(2.2rem,5vw,3.45rem);
+  line-height:1.12;
+  text-wrap:balance;
+}
+.meta{margin-top:16px;color:var(--muted);font-size:15px}
+.layout{padding:32px 48px 54px}
+.content{max-width:760px;width:100%;margin:0 auto}
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;
+  border-bottom:1px solid var(--line);
+  padding:0 0 18px;margin:0 0 28px;font-size:14px
+}
+.toc-title{display:none}
+.toc a{white-space:nowrap;color:var(--muted);padding:6px 12px;border-radius:999px;background:#f2eadf;line-height:1.35}
+.toc a:hover{color:var(--accent);background:var(--accent-soft);text-decoration:none}
+h2{font-size:1.72rem;line-height:1.28;margin:2.2em 0 .7em;padding-top:.2em;text-wrap:balance}
+h3{font-size:1.22rem;margin:1.65em 0 .45em;color:#37322b}
+p{margin:0 0 1.05em}
+ul,ol{padding-left:1.35em;margin:0 0 1.1em}
+li{margin:.28em 0}
+blockquote{
+  margin:1.2em 0;padding:14px 18px;border-left:4px solid var(--accent);
+  background:#f5f8ff;color:#383f4a;border-radius:0 10px 10px 0
+}
+code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:.92em;background:#eee8dc;padding:.16em .36em;border-radius:5px
+}
+pre{
+  overflow:auto;background:var(--code-bg);color:var(--code-ink);
+  padding:18px;border-radius:12px;line-height:1.55;font-size:14px
+}
+pre code{background:transparent;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;min-width:8rem}
+th{background:var(--table-head);text-align:left}
+.mermaid-card{
+  margin:1.4em 0;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:#fff;overflow:auto
+}
+.mermaid-card .caption{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.mermaid{min-width:560px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.footer-note{padding:22px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:#faf6ee}
+@media (max-width:900px){
+  .site-shell{padding:16px 12px 36px}
+  .hero{padding:34px 24px 24px}
+  .layout{padding:26px 22px 40px}
+  .content{max-width:none;margin:0}
+  .mermaid{min-width:0}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← 課程目錄</a>
+      <span>5-Day AI Agents Intensive Course with Google</span>
+    </div>
+    <article class="article">
+      <header class="hero">
+        <div class="eyebrow">AI Agents 教材 HTML 版</div>
+        <h1>Context Engineering: Sessions &amp; Memory</h1>
+        <div class="meta">來源 Markdown：Context Engineering- Sessions &amp; Memory.md</div>
+      </header>
+      <div class="layout">
+        <nav class="toc" aria-label="章節導覽"><div class="toc-title">章節導覽</div><a href="#學習目標">學習目標</a>
+<a href="#一句話總結">一句話總結</a>
+<a href="#這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</a>
+<a href="#核心觀念">核心觀念</a>
+<a href="#課程重點整理">課程重點整理</a>
+<a href="#mermaid-概念圖">Mermaid 概念圖</a>
+<a href="#mermaid-流程圖">Mermaid 流程圖</a>
+<a href="#實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</a>
+<a href="#常見誤解與正確觀念">常見誤解與正確觀念</a>
+<a href="#字彙表">字彙表</a>
+<a href="#導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</a>
+<a href="#小練習與思考題">小練習與思考題</a>
+<a href="#本堂課檢核清單">本堂課檢核清單</a>
+<a href="#來源與處理紀錄">來源與處理紀錄</a>
+<a href="#逐字稿中文翻譯">逐字稿中文翻譯</a></nav>
+        <main class="content">
+<h2 id="學習目標">學習目標</h2>
+<ul>
+<li>理解本堂課在「5-Day AI Agents Intensive Course with Google」中的位置。</li>
+<li>掌握 Context engineering、Sessions、Memory、狀態管理 的核心概念。</li>
+<li>能把課程觀念轉成台灣 AI/資訊現場可用的設計檢查項目。</li>
+</ul>
+<h2 id="一句話總結">一句話總結</h2>
+<p>把上下文工程視為 Agent 可靠性的核心：如何選擇、壓縮、保存與取回對任務真正有用的資訊。</p>
+<h2 id="這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</h2>
+<p>本堂課連接「模型如何推理」與「系統如何可靠執行」。對新手而言，最重要的是不要把 Agent 只理解成會聊天的模型，而要理解成由模型、工具、上下文、記憶、評測與治理共同組成的任務型系統。</p>
+<h2 id="核心觀念">核心觀念</h2>
+<ul>
+<li><strong>Context engineering</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>Sessions</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>Memory</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>狀態管理</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>資安觀點</strong>：記憶會累積敏感資訊與錯誤假設；要設計保留期限、資料分類、清除機制與 prompt injection 防護。</li>
+</ul>
+<h2 id="課程重點整理">課程重點整理</h2>
+<ul>
+<li>Agent 的價值來自多步驟任務處理，不只是單次文字生成。</li>
+<li>工具、記憶與上下文會擴大能力，也會擴大攻擊面與治理需求。</li>
+<li>正式環境需要評測、監控、權限控管、人類確認與失敗復原。</li>
+<li>學習本課時，應把每個概念放回「目標 -&gt; 規劃 -&gt; 工具 -&gt; 觀察 -&gt; 修正」的迴圈中理解。</li>
+</ul>
+<h2 id="mermaid-概念圖">Mermaid 概念圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">mindmap
+  root(Agent 學習地圖)
+    Context engineering
+      觀念釐清
+      實作限制
+    Sessions
+      工程取捨
+      安全邊界
+    品質治理
+      評測
+      監控
+      稽核
+</div></figure>
+<h2 id="mermaid-流程圖">Mermaid 流程圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">flowchart TD
+  A[使用者目標] --&gt; B[模型理解任務]
+  B --&gt; C[上下文與記憶整理]
+  C --&gt; D{需要工具嗎}
+  D -- 是 --&gt; E[工具呼叫與權限檢查]
+  E --&gt; F[取得觀察結果]
+  D -- 否 --&gt; G[產生回應或計畫]
+  F --&gt; H[評估結果是否足夠]
+  H -- 不足 --&gt; B
+  H -- 足夠 --&gt; I[輸出並留下紀錄]
+  G --&gt; I
+
+  classDef goal fill:#e8f0ff,stroke:#2563eb,color:#1d4ed8,stroke-width:2px
+  classDef process fill:#fff7e6,stroke:#d97706,color:#92400e,stroke-width:1px
+  classDef decision fill:#fef3c7,stroke:#d97706,color:#92400e,stroke-width:2px
+  classDef tool fill:#dcfce7,stroke:#16a34a,color:#166534,stroke-width:2px
+  classDef output fill:#f3e8ff,stroke:#9333ea,color:#6b21a8,stroke-width:2px
+
+  class A goal
+  class B,C,G process
+  class D,H decision
+  class E,F tool
+  class I output
+</div></figure>
+<p class="meta">圖例：<strong style="color:#1d4ed8">藍＝目標/輸入</strong>・<strong style="color:#92400e">橘＝推理與決策</strong>・<strong style="color:#166534">綠＝工具呼叫與權限檢查</strong>・<strong style="color:#6b21a8">紫＝輸出與紀錄</strong></p>
+<h2 id="實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</h2>
+<p>在企業、政府或 SOC 情境中，Agent 通常會碰到內部知識庫、票務系統、雲端資源、弱掃報告、端點紀錄或 SIEM 查詢。這些工具一旦接上 Agent，就必須把資料分級、權限控管、操作稽核與異常告警列為設計的一部分。</p>
+<h2 id="常見誤解與正確觀念">常見誤解與正確觀念</h2>
+<table>
+<thead>
+<tr>
+<th>常見誤解 ❌</th>
+<th>正確觀念 ✅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型夠強就等於 Agent 可靠</td>
+<td>Agent 可靠性來自模型、工具、流程、評測與治理的整體設計</td>
+</tr>
+<tr>
+<td>工具越多越好</td>
+<td>工具越多，越需要最小權限、明確 schema、測試與監控</td>
+</tr>
+<tr>
+<td>記憶越完整越好</td>
+<td>記憶要可控、可刪、可追溯，不能無限制累積敏感資訊</td>
+</tr>
+</tbody>
+</table>
+<h2 id="字彙表">字彙表</h2>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+<th>資安/工程語境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>代理程式 / 智慧代理</td>
+<td>具備目標、推理、工具使用與迭代能力的 AI 系統。</td>
+<td>可視為能代表使用者或服務帳號操作外部系統的軟體元件。</td>
+</tr>
+<tr>
+<td>ReAct</td>
+<td>推理與行動迴圈</td>
+<td>Reasoning and Acting，讓 Agent 在思考、行動、觀察之間迭代。</td>
+<td>每個 action 都應有可追溯紀錄。</td>
+</tr>
+<tr>
+<td>Context engineering</td>
+<td>上下文工程</td>
+<td>選擇、整理、壓縮與注入任務所需上下文。</td>
+<td>要防止敏感資料過度暴露與惡意內容污染上下文。</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>會話</td>
+<td>一次互動或任務過程中的狀態容器。</td>
+<td>需要明確生命週期與使用者隔離。</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>記憶</td>
+<td>跨回合保存可重用資訊的機制。</td>
+<td>要設計保留期限、刪除、分類與存取控制。</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>檢索增強生成</td>
+<td>先檢索相關資料，再讓模型基於資料回答或行動。</td>
+<td>檢索來源要可驗證，並防範文件型 prompt injection。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</h2>
+<ul>
+<li>Google ADK 文件已把 Agent 開發延伸到 Python、TypeScript、Go、Java、Kotlin，並強調 graph workflows、multi-agent workflows、evaluation、observability、safety and security。</li>
+<li>MCP 已成為連接 AI 應用、資料來源、工具與工作流的重要開放協定；它降低整合成本，但不能取代授權、審計與工具信任管理。</li>
+<li>正式環境 Agent 應把日誌、指標、追蹤資料、工具呼叫紀錄、人類核准紀錄視為必要設計，而不是上線後才補。</li>
+<li>資安補正：prompt injection、tool poisoning、資料外洩、越權工具呼叫與供應鏈風險，應納入 Agent 評測資料集。</li>
+</ul>
+<h2 id="小練習與思考題">小練習與思考題</h2>
+<ul>
+<li>請用三句話說明本堂課最重要的 Agent 觀念。</li>
+<li>如果把本堂課概念用在 SOC 分析助理，哪些工具可以開放？哪些動作必須人類確認？</li>
+<li>請設計一個會失敗的案例，說明缺少評測或權限控管會造成什麼問題。</li>
+</ul>
+<h2 id="本堂課檢核清單">本堂課檢核清單</h2>
+<ul>
+<li>[ ] 我能分辨模型、工具、上下文、記憶與編排層的責任。</li>
+<li>[ ] 我能說明本堂課至少三個專有名詞的中英文。</li>
+<li>[ ] 我能指出一個 Agent 實作時的資安風險。</li>
+<li>[ ] 我能把課程內容對應到 Mermaid 流程中的某個節點。</li>
+</ul>
+<h2 id="來源與處理紀錄">來源與處理紀錄</h2>
+<ul>
+<li>來源主題：<code>Whitepaper Companion Podcast - Context Engineering： Sessions &amp; Memory</code></li>
+<li>使用檔案：<code>Whitepaper Companion Podcast - Context Engineering： Sessions &amp; Memory.json</code>、<code>Whitepaper Companion Podcast - Context Engineering： Sessions &amp; Memory.srt</code>、<code>Whitepaper Companion Podcast - Context Engineering： Sessions &amp; Memory.tsv</code>、<code>Whitepaper Companion Podcast - Context Engineering： Sessions &amp; Memory.txt</code>、<code>Whitepaper Companion Podcast - Context Engineering： Sessions &amp; Memory.vtt</code></li>
+<li>結構化段落數：503</li>
+<li>導讀段落數：51</li>
+<li>
+<p>代表性原文摘錄：</p>
+</li>
+<li>
+<p>欢迎回到《Deep Dive》</p>
+</li>
+<li>今天我们来到一个非常有趣的东西</li>
+<li>有点复杂，但现在在AI上非常重要</li>
+<li>我们在谈谈你给一个大语言模式</li>
+<li>一个正在用的脑子，例如记忆</li>
+<li>我们的主要资源是</li>
+<li>那五天AI专辑课程在Google X Kaggle上</li>
+<li>出版的《Day 3 White Paper》</li>
+</ul>
+<h2 id="逐字稿中文翻譯">逐字稿中文翻譯</h2>
+<blockquote>
+<p>說明：本段放在每堂課 Markdown 最後。來源為同名 <code>.txt</code> 逐字稿，已使用 Gemini Flash Lite 依上下文批次翻譯為台灣常用繁體中文；必要專有名詞保留中英並用。模型：<code>gemini-3.1-flash-lite</code>。</p>
+</blockquote>
+<h3 id="seg-001-010">Context Engineering 與上下文管理迴圈</h3>
+<p>歡迎回到《Deep Dive》。今天我們要探討一個非常有趣且複雜，但在 AI 領域中至關重要的主題。我們在談論如何賦予大型語言模型（LLM）一個運作中的大腦，例如記憶。我們的主要參考資料是 Google 與 Kaggle 出版的《Day 3 White Paper》，裡面有很多很棒的內容。沒錯，如果你想建立一個 AI Agent...</p>
+<p>讓它記得自己是誰、喜歡什麼，就像你上次提到的那樣，這份白皮書基本上就是基礎。我們的目標是將重要的部分與所需的架構轉換成一個基礎的 LLM，讓它成為一個堅定、真正聰明的存在。沒錯，要理解這一點，你必須掌握三個核心概念。</p>
+<p>它們全都環環相扣。坦白說，它們代表了我們與這些模型交流方式的重大改變。第一個是 Context Engineering，就像是領域控制器，確保每次與它對話時，資訊都在 LLM 的 context window 內。OK，dynamic management，我懂了。那第二個是什麼？第二個是 sessions。</p>
+<p>Session 基本上就是整個對話的容器。它會追蹤對話歷史（chronologically），以及該特定互動中 Agent 的工作記憶（working memory），也就是當下的即時資訊。第三個則是 memory，這是長期的策略。Memory 是你如何捕捉過程，這就是讓你越來越有個人化專屬感的關鍵。</p>
+<p>課程訓練的記憶，很強的團隊。好，讓我們解釋一下。開始是 Context Engineering，你稱它為基礎，這似乎是 LLM 最大的弱點。絕對是這樣，這與 LLM 的 Achilles' heel（阿基里斯腱）有關。它們基本上是無狀態的，每個 API 的呼叫都像是重新開始。模型的最後一輪對話沒有記憶，它所有的意識都來自於你提供的 context。</p>
+<p>因此，如果你想要穩定性，你必須每次都建立這種複雜的資料包，這就是 Context Engineering。哇，好的，這比原本的 Context Engineering 還要多。Context Engineering 經常感覺像是在創造一個很好的資料系統資訊，但它似乎是在不斷地改變輸入。這個部分怎麼改變？就像這樣，Context Engineering 就像是給一位廚師一道菜，你會得到一道菜，應該沒問題；而選擇 Context Engineering 就像是設計廚師的 mise en place（備料），你確保他們把所有適當的食材都準備好了。</p>
+<p>高品質，這就是適當的準備。再加上適當的 tool calling 定義，它們都知道你的飲食需求與使用者紀錄。哦，好的，所以是確保一切都完整地準備好，針對那個特定的烹飪時刻，而不只是菜式。沒錯，它確保模型得到正確的需求，調整後的程序會導致更好、更專業的結果。</p>
+<p>因此，Context Engineering 是管理所有進入的資料，包括系統指令（system instructions）、tool definitions，或許還有幾個範例來引導邏輯。正確的，但這也包含外部資料。這意味著從長期紀錄中取出相關資料，從知識庫（knowledge base）中獲取資料，使用 RAG（Retrieval-Augmented Generation）技術，甚至從剛剛使用的工具中提供的輸出。以及，當然，即時的對話內容、歷史紀錄、任何暫時的資訊，以及使用者最新的資訊。白皮書上提到一個大挑戰。</p>
+<p>Context clutter（上下文混亂）。那是什麼？如何讓 Context Engineering 幫助解決？對，Context clutter。這就是當 context window 太多、太吵雜時，模型注意重要部分的能力會變弱，導致理解力下降。Context Engineering 的對抗手段是用 Dynamic History Mutation。</p>
+<p>基本上就是透過聰明的方式來「去蕪存菁」（trim the fat），例如總結（summarization），或是選擇性地刪除較舊的對話紀錄，以保持訊號強度。這聽起來必須持續進行。那個 context management cycle 在幕後看起來是什麼樣子？假設在單一對話輪次中。沒錯，這是一個緊密的迴圈。白皮書在圖一中列出了它。</p>
+<h3 id="seg-011-020">Session 結構與多 Agent 歷史共享</h3>
+<p>第一，fetch context。去獲取相關的記憶、RAG 文件，或是任何需要的東西。第二，prepare context。這是關鍵的部分，它位於 hot path 上，意味著它會阻塞回應，你必須在這裡組裝完整的 prompt 字串。第三，invoke LLM and tools。</p>
+<p>將準備好的 context 發送出去，獲取回應，或許執行一些函數。最後，第四，upload context。將該輪次中學到的任何新見解或事實保存到持久化儲存中。這最後一步通常應該在背景非同步（asynchronously）完成。OK，這讓 session 與 memory 的區別更清楚了。步驟一到三產生 session 資料，即時的內容；步驟四更新長期記憶。</p>
+<p>所以 session 就像是這個專案雜亂的工作檯，而 memory 是未來專案中有組織的檔案櫃。有道理。讓我們專注於那個工作檯，也就是 session。沒錯，session 是獨立的，它針對單一使用者，並且只保存一次連續對話的 context。它通常有兩個部分：Events，這是嚴格的時間順序紀錄；User...</p>
+<p>says X, agent says Y。Agent 呼叫工具 Z 的狀態，這更像是結構化的工作記憶。想像購物車裡的項目，或是你在設計過程中的步驟。明白了。而文章提到，如何在設計過程中處理狀態？有很多不同的問題，這就像是...</p>
+<p>在設計過程中發生的問題一樣，對吧？SDK 使用了一個具有明確狀態的項目，將事實與狀態分開，但 LangGraph 做了一個不同的事情，它使用了一個可變化的狀態項目。</p>
+<p>作為設計，為什麼那麼重要？這個可變化性很重要，因為這個狀態項目可以改變。LangGraph 可以直接使用這種準備方式，在那裡它能讓你...</p>
+<p>將目標與總結放在一起，它簡單地管理長時間的對話。好的，這對一個 Agent 來說很合理。但是什麼是 Multi-Agent Systems 呢？如何讓多個 Agent 共同分享歷史？這篇文章提到共同的歷史。對，兩個主要的方法：共同的歷史，所有 Agent 基本上都是同一個中心狀態。</p>
+<p>這是一個很好的方法，當 Agent 與其他人一起合作時，就像是 SDK 的傳輸模式，每個人都能看到所有東西，但有點難以查看誰做了什麼。可能是另一種方式是分別的，也就是個別的歷史。在這裡...</p>
+<p>Agent 像是黑箱，他們只能透過明確的訊息，像是 Agent 作為一個工具的設計。這給他們自主性，但他們失去了那種豐富的共同體系。而那種獨立性，就是為什麼你經常需要我們剛才提到的 abstract framework agnostic memory layer，是為了共同體系的 Agent。</p>
+<p>與這些獨立的 Agent 共同體系。對，資料庫需要能夠，無論你使用哪個工作流。現在考慮到生產環境，管理狀態必須有大量的安全與效能影響。隱私性似乎是重要的，嚴格的存取控制（ACL）是基本的，但文章指出...</p>
+<h3 id="seg-021-030">隱私安全、上下文壓縮與記憶分類</h3>
+<p>在儲存前的 PII（個人識別資訊）緩解。為什麼這個時機重要？它是絕對重要的，對於合規性議題，例如 GDPR 或 CCPA。你需要刷掉個人識別資料，用工具例如 Microsoft Presidio 在那些資料上。</p>
+<p>能夠連接你的連續設備，你不能先存放，然後再處理。OK，沒問題。還有資料健康，比如 TTL（Time To Live）政策。是的，你需要政策來決定資料保存多久。</p>
+<p>並且確保活動紀錄永遠是決定性的。而且效能是巨大的，因為同樣地，狀態資料是熱門的，讀取和寫入一個巨大的狀態歷史，會讓一切都變慢。</p>
+<p>這就帶我們回到質疑，你稱之為「塞滿行李」的模式。你不可以就把所有東西都放進去，你會達到這些限制，context window 的尺寸、API 的價格上升。</p>
+<p>限制變差，而且品質下降，因為那些 context 缺乏結構。對，所以你需要策略。對，簡單的就是把最後的轉折都保留在 context window 內，或者是...</p>
+<p>Token Based Truncation。你絕對可以把 Token 倒轉，從最新的資訊保留，然後刪除最老的，當你達到限制時。挺粗糙的。那什麼是更有知識的方法？逐漸的總結。</p>
+<p>很厲害，那怎麼做？很聰明。You use the LLM itself。定期地，系統會取出一塊較舊的對話歷史，並要求 LLM 簡潔地總結它。該總結隨後會取代原始訊息，通常放在較新的逐字對話之前。你保留了精華，但大幅減少了 Token 數量。但這聽起來計算量很大。</p>
+<p>僅僅為了管理對話紀錄而運行一個 LLM 是不划算的，這就是為什麼它絕對必須在背景以非同步（asynchronous）方式執行。你可以根據對話輪數、一段時間的閒置，或是對話中某個特定任務完成時來觸發它。它絕對不能阻礙使用者獲取下一次的回應。沒錯，非同步背景處理是實現複雜壓縮（compaction）的關鍵。這感覺像是通往記憶系統的自然橋樑，我們正從對話階段的「工作檯」轉向記憶的「檔案櫃」。</p>
+<p>這篇論文在記憶（Memory）與 RAG 之間劃出了一條非常清晰的界線。我很喜歡他們用的比喻。我也是，RAG 就像是你的研究圖書館員，它非常擅長處理靜態、共享的事實資訊，讓 Agent 對這個世界有基礎認知。而記憶則是你的個人助理，它處理的是動態、使用者專屬的內容，讓 Agent 真正了解你。它們相輔相成，但服務的目的不同。</p>
+<p>而儲存在記憶中的類型，反映了人類的記憶，對吧？他們提到了「陳述性記憶」（declarative memories），也就是「知道什麼」（knowing what），例如事實、事件、數據，像是知道使用者的最愛球隊或即將到來的旅行目的地。接著是「程序性記憶」（procedural memories），也就是「知道如何」（knowing how），包含技能與工作流程，例如你剛才提到的，為了成功預訂複雜航班行程所需的精確 tool calling 順序。</p>
+<h3 id="seg-031-040">記憶儲存架構與生成 ETL 流程</h3>
+<p>它記住了流程。你通常如何組織這些資料？只是一個大列表嗎？通常會更有結構。你可能會根據使用者或主題建立不同的記憶集合（collections），或是結構化的使用者檔案，就像是為某人準備的快速參考聯絡卡，又或者是滾動式摘要（rolling summary），一份持續演進的單一文件。</p>
+<p>這些資料存在哪裡？從架構上來說，向量資料庫（Vector databases）似乎很常見。沒錯，Vector DB 對於語義搜尋（semantic search）非常有用，特別是在處理非結構化記憶時，能找出與特定主題相關的內容。但你也常看到知識圖譜（knowledge graphs）的應用。為什麼兩者都要用？為什麼要採取混合策略？</p>
+<p>因為有時候你需要關聯性的洞察。向量搜尋能找出像 X 這樣的東西，但知識圖譜能回答「X 與 Y 和 Z 是如何關聯的？」試想一下，將關於使用者的記憶、他們的家人以及他們的旅行計畫連結在一起。你經常需要這兩種確認方式，明白嗎？</p>
+<p>而記憶的使用程度是最普遍的。在計畫中，與使用者相連的計畫程度是來自對話中的臨時洞察（temporary insights），而應用程度則是更長期的東西，通常是持續性的。</p>
+<p>但需要小心處理，對吧？對於應用程度的記憶，需要進行清理。你不希望一個使用者的互動，錯誤地連結到另一個使用者的資訊，那樣很不合適。</p>
+<p>那什麼是多元的畫像？音訊來源可以是多元的。絕對沒錯，但記憶本身通常被視為文章、關鍵評論或事實，是從那些畫面或音訊中提取出來的事實。文字仍然是 LLM 在複製與搜尋時的通用語（Lingua Franca）。好，讓我們進入記憶生成的過程。文章稱之為 LLM 的主要 ETL pipeline（Extract, Transform, Load），非常詳細。</p>
+<p>它非常細膩。它從搜尋開始，這並非簡單的描述，而是目標導向的搜尋。你根據 Agent 的目的定義什麼是有意義的，例如使用規則、主題定義或範例。客服機器人關心的細節與健康教練不同，你正在從對話的雜訊中提取特定的訊號。好，所以你提取出潛在有用的資訊片段，接著就是整合（consolidation）。</p>
+<p>這聽起來像是真正智慧發揮作用的地方，包含自我編輯與處理衝突。絕對是。整合是 LLM 將新的潛在記憶與現有記憶進行比對的過程。它必須決定：我應該建立一條新記憶、更新現有記憶，還是刪除或作廢一條過時、衝突或不相關的記憶？</p>
+<p>這也是記憶相關性衰減（decay）與遺忘機制被管理的地方。它是如何做出這些判斷的？它是如何評估可信度或相關性的？它不是在猜測，而是高度依賴來源證明（provenance）。這條記憶從哪裡來？它有多久了？是使用者明確說出的，還是 Agent 推論出來的？</p>
+<p>信心分數（Confidence scores）是可以演進的。如果使用者提到他們的狗 Winston 三次，信心就會增加。如果記憶沒有被連結，或者在數月內沒有被存取，它的重要性就會消失。它在試圖模仿那種自然遺忘的過程，保留重要的東西，並讓細節逐漸淡去。</p>
+<h3 id="seg-041-050">記憶衰減、檢索策略與評測指標</h3>
+<p>這聽起來很耗費資源，包含選擇、比較、衝突解決、更新儲存。這就解釋了這篇文章為什麼這麼強調記憶生成應該在背景中進行，這點絕對沒錯。</p>
+<p>如果你試圖在使用者等待回應的同時處理這些，速度會變得無法接受，使用者會感到非常緩慢。你應該先迅速回應，然後再於背景更新記憶庫。這是一個非常重要的設計模式，而且它能讓使用者管理自己的記憶。</p>
+<p>沒錯，這是一個更自然的方式。與其只依照預先定義的規則來生成記憶，不如給使用者自己的工具，例如建立記憶或搜尋記憶。而 LLM 可以在談話中決定：「這些資料看起來很重要，我應該使用我的工具去保存它」，或者「我需要知道使用者的選擇，我會使用我的工具去檢查我的紀錄」。</p>
+<p>好的，我們已經生成了紀錄，現在是取回（retrieval）。我們需要將正確的紀錄返回到下一個對話階段。這篇文章說，簡單的相似度比對是不夠的，我們需要混合數據。對，只找出最相似的紀錄是不夠的，你需要混合多種指標。</p>
+<p>大約有三個因素：相關性（relevance，相似度分數）、時效性（recency，最近一次使用或建立的時間），以及重要性（importance，系統最初判定這條記憶的關鍵程度）。這種混合通常能給你更有用的上下文。而取回策略分為主動式（proactive）與被動式（reactive）。主動式意味著你在每一輪對話開始時就抓取潛在相關的記憶。它很簡單，確保記憶隨時可用，但如果取回速度慢或帶回不相關的內容，可能會增加延遲。</p>
+<p>被動式則更像是「記憶作為工具」的方法。Agent 在推理過程中明確決定何時查詢記憶。這可能更有效率，但需要一個更聰明的 Agent，或者為了這個決定多進行一次 LLM 呼叫。OK，最後一步是推論（inference）。你已經取回了完美的記憶，你實際上把它們放在發送給 LLM 的 prompt 的哪裡？這有關係嗎？這非常重要。放置的位置代表了權重。</p>
+<p>將記憶放在系統指令（system instructions）中會帶有很高的權重，適合穩定的事實，例如使用者檔案。但如果記憶狀態不正確，這可能會影響 LLM 的反應。還有另一個選項，將它們放入對話歷史中。這通常會比較混亂，LLM 可能會分不清記憶內容是使用者還是 Agent 說的，這可能會淹沒真實的對話流。所以這是你必須小心設計的環節。最後，測試這些東西。這聽起來很複雜，但你不是說，看起來比較好，對嗎？絕對不是，你需要嚴格的測試。</p>
+<p>在生成（generation）階段，我們會使用 Precision（精確率）與 Recall（召回率）等指標，來評估是否擷取到正確的記憶；而在檢索（retrieval）階段，則會看 Recall at k 等指標，確認正確的記憶是否出現在前 k 筆結果中。最關鍵的是延遲（latency），記憶檢索必須要快，理想情況下應在 200 毫秒以內。但最終的衡量標準還是端到端的任務成功率（end-to-end task success），也就是這套記憶系統是否真的能幫助使用者更有效地達成目標？通常我們會使用另一個 LLM 作為 LLM judge，針對大量測試案例進行客觀評分。哇，這真的涵蓋了整個生命週期。那麼，我們就以 Google 與 Kaggle 的白皮書為基礎，總結這次的深度探討。我覺得 Context Engineering（情境工程）是這裡涵蓋範圍最廣的領域，它確實統籌了一切。</p>
+<p>Session（對話階段）負責處理即時對話與低延遲需求，需要透過隔離（isolation）與智慧壓縮（smart compaction）來維持效率，就像是工作台（workbench）一樣。而 Memory 則負責長期的持久化與個人化，這由一套複雜的 ETL 循環所驅動：擷取（Extract）、整合（consolidate）、檢索（retrieve），就像是精心建立的檔案櫃。掌握這種由 LLM 驅動的 ETL 互動機制，是關鍵所在。</p>
+<p>這就是如何從一個只會透過陣列（array）等方式獲取事實的 Agent，轉變為一個真正能學習、適應並了解你的 Agent。這確實是核心重點：從單純的事實回顧，轉向個人化的輔助。這為打造真正具備適應力的 AI 體驗奠定了基礎。</p>
+<h3 id="seg-051-051">總結：與使用者共同成長的 Agent</h3>
+<p>讓 AI 隨著使用者一同成長。現在架構已經很明確了，打造能學習、記憶並個人化的 Agent 路徑也已鋪設完成。透過這些 Session 與 Memory 系統來處理狀態的複雜性。那麼，引人深思的問題來了：既然你已經有了這份藍圖，你打算先打造什麼樣的個人化持久體驗呢？或許可以試著自己實作遞迴摘要（recursive summarization），這聽起來會是一個很棒的實驗起點。</p></main>
+      </div>
+      <div class="footer-note">本頁由 lessons Markdown 轉換而來。Mermaid 圖表需瀏覽器載入 Mermaid library 後渲染。</div>
+    </article>
+  </div>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+  </script>
+</body>
+</html>

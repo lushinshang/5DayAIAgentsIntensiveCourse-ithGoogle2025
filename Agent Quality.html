@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Quality</title>
+  <style>
+:root{
+  color-scheme: light;
+  --bg:#f7f4ed;
+  --paper:#fffdf8;
+  --ink:#22201c;
+  --muted:#5a534a;
+  --line:#e3dccf;
+  --accent:#2563eb;
+  --accent-soft:#e8f0ff;
+  --code-bg:#1f2937;
+  --code-ink:#f8fafc;
+  --table-head:#f1eadc;
+  --shadow:0 18px 48px rgba(63,50,33,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34rem),
+    linear-gradient(180deg,#fbf8f1 0%,var(--bg) 36rem);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;
+  line-height:1.72;
+  letter-spacing:0;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-shell{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  color:var(--muted);font-size:14px;margin-bottom:24px
+}
+.back-link{font-weight:700}
+.article{
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(227,220,207,.8);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero{
+  padding:48px 48px 30px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,240,255,.72));
+}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+  color:#1d4ed8;font-size:13px;font-weight:700;margin-bottom:18px
+}
+h1{
+  max-width:860px;margin:0;
+  font-size:clamp(2.2rem,5vw,3.45rem);
+  line-height:1.12;
+  text-wrap:balance;
+}
+.meta{margin-top:16px;color:var(--muted);font-size:15px}
+.layout{padding:32px 48px 54px}
+.content{max-width:760px;width:100%;margin:0 auto}
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;
+  border-bottom:1px solid var(--line);
+  padding:0 0 18px;margin:0 0 28px;font-size:14px
+}
+.toc-title{display:none}
+.toc a{white-space:nowrap;color:var(--muted);padding:6px 12px;border-radius:999px;background:#f2eadf;line-height:1.35}
+.toc a:hover{color:var(--accent);background:var(--accent-soft);text-decoration:none}
+h2{font-size:1.72rem;line-height:1.28;margin:2.2em 0 .7em;padding-top:.2em;text-wrap:balance}
+h3{font-size:1.22rem;margin:1.65em 0 .45em;color:#37322b}
+p{margin:0 0 1.05em}
+ul,ol{padding-left:1.35em;margin:0 0 1.1em}
+li{margin:.28em 0}
+blockquote{
+  margin:1.2em 0;padding:14px 18px;border-left:4px solid var(--accent);
+  background:#f5f8ff;color:#383f4a;border-radius:0 10px 10px 0
+}
+code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:.92em;background:#eee8dc;padding:.16em .36em;border-radius:5px
+}
+pre{
+  overflow:auto;background:var(--code-bg);color:var(--code-ink);
+  padding:18px;border-radius:12px;line-height:1.55;font-size:14px
+}
+pre code{background:transparent;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;min-width:8rem}
+th{background:var(--table-head);text-align:left}
+.mermaid-card{
+  margin:1.4em 0;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:#fff;overflow:auto
+}
+.mermaid-card .caption{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.mermaid{min-width:560px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.footer-note{padding:22px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:#faf6ee}
+@media (max-width:900px){
+  .site-shell{padding:16px 12px 36px}
+  .hero{padding:34px 24px 24px}
+  .layout{padding:26px 22px 40px}
+  .content{max-width:none;margin:0}
+  .mermaid{min-width:0}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← 課程目錄</a>
+      <span>5-Day AI Agents Intensive Course with Google</span>
+    </div>
+    <article class="article">
+      <header class="hero">
+        <div class="eyebrow">AI Agents 教材 HTML 版</div>
+        <h1>Agent Quality</h1>
+        <div class="meta">來源 Markdown：Agent Quality.md</div>
+      </header>
+      <div class="layout">
+        <nav class="toc" aria-label="章節導覽"><div class="toc-title">章節導覽</div><a href="#學習目標">學習目標</a>
+<a href="#一句話總結">一句話總結</a>
+<a href="#這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</a>
+<a href="#核心觀念">核心觀念</a>
+<a href="#課程重點整理">課程重點整理</a>
+<a href="#mermaid-概念圖">Mermaid 概念圖</a>
+<a href="#mermaid-流程圖">Mermaid 流程圖</a>
+<a href="#實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</a>
+<a href="#常見誤解與正確觀念">常見誤解與正確觀念</a>
+<a href="#字彙表">字彙表</a>
+<a href="#導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</a>
+<a href="#小練習與思考題">小練習與思考題</a>
+<a href="#本堂課檢核清單">本堂課檢核清單</a>
+<a href="#來源與處理紀錄">來源與處理紀錄</a>
+<a href="#逐字稿中文翻譯">逐字稿中文翻譯</a></nav>
+        <main class="content">
+<h2 id="學習目標">學習目標</h2>
+<ul>
+<li>理解本堂課在「5-Day AI Agents Intensive Course with Google」中的位置。</li>
+<li>掌握 Evaluation、Observability、可靠性、錯誤處理 的核心概念。</li>
+<li>能把課程觀念轉成台灣 AI/資訊現場可用的設計檢查項目。</li>
+</ul>
+<h2 id="一句話總結">一句話總結</h2>
+<p>Agent 品質不是只看單次回答，而是看任務完成率、工具使用正確性、可觀測性、評測與失敗復原。</p>
+<h2 id="這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</h2>
+<p>本堂課連接「模型如何推理」與「系統如何可靠執行」。對新手而言，最重要的是不要把 Agent 只理解成會聊天的模型，而要理解成由模型、工具、上下文、記憶、評測與治理共同組成的任務型系統。</p>
+<h2 id="核心觀念">核心觀念</h2>
+<ul>
+<li><strong>Evaluation</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>Observability</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>可靠性</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>錯誤處理</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>資安觀點</strong>：高品質 Agent 必須能被測試、追蹤與回放；沒有觀測資料就無法判斷安全控制是否有效。</li>
+</ul>
+<h2 id="課程重點整理">課程重點整理</h2>
+<ul>
+<li>Agent 的價值來自多步驟任務處理，不只是單次文字生成。</li>
+<li>工具、記憶與上下文會擴大能力，也會擴大攻擊面與治理需求。</li>
+<li>正式環境需要評測、監控、權限控管、人類確認與失敗復原。</li>
+<li>學習本課時，應把每個概念放回「目標 -&gt; 規劃 -&gt; 工具 -&gt; 觀察 -&gt; 修正」的迴圈中理解。</li>
+</ul>
+<h2 id="mermaid-概念圖">Mermaid 概念圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">mindmap
+  root(Agent 學習地圖)
+    Evaluation
+      觀念釐清
+      實作限制
+    Observability
+      工程取捨
+      安全邊界
+    品質治理
+      評測
+      監控
+      稽核
+</div></figure>
+<h2 id="mermaid-流程圖">Mermaid 流程圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">flowchart TD
+  A[使用者目標] --&gt; B[模型理解任務]
+  B --&gt; C[上下文與記憶整理]
+  C --&gt; D{需要工具嗎}
+  D -- 是 --&gt; E[工具呼叫與權限檢查]
+  E --&gt; F[取得觀察結果]
+  D -- 否 --&gt; G[產生回應或計畫]
+  F --&gt; H[評估結果是否足夠]
+  H -- 不足 --&gt; B
+  H -- 足夠 --&gt; I[輸出並留下紀錄]
+  G --&gt; I
+
+  classDef goal fill:#e8f0ff,stroke:#2563eb,color:#1d4ed8,stroke-width:2px
+  classDef process fill:#fff7e6,stroke:#d97706,color:#92400e,stroke-width:1px
+  classDef decision fill:#fef3c7,stroke:#d97706,color:#92400e,stroke-width:2px
+  classDef tool fill:#dcfce7,stroke:#16a34a,color:#166534,stroke-width:2px
+  classDef output fill:#f3e8ff,stroke:#9333ea,color:#6b21a8,stroke-width:2px
+
+  class A goal
+  class B,C,G process
+  class D,H decision
+  class E,F tool
+  class I output
+</div></figure>
+<p class="meta">圖例：<strong style="color:#1d4ed8">藍＝目標/輸入</strong>・<strong style="color:#92400e">橘＝推理與決策</strong>・<strong style="color:#166534">綠＝工具呼叫與權限檢查</strong>・<strong style="color:#6b21a8">紫＝輸出與紀錄</strong></p>
+<h2 id="實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</h2>
+<p>在企業、政府或 SOC 情境中，Agent 通常會碰到內部知識庫、票務系統、雲端資源、弱掃報告、端點紀錄或 SIEM 查詢。這些工具一旦接上 Agent，就必須把資料分級、權限控管、操作稽核與異常告警列為設計的一部分。</p>
+<h2 id="常見誤解與正確觀念">常見誤解與正確觀念</h2>
+<table>
+<thead>
+<tr>
+<th>常見誤解 ❌</th>
+<th>正確觀念 ✅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型夠強就等於 Agent 可靠</td>
+<td>Agent 可靠性來自模型、工具、流程、評測與治理的整體設計</td>
+</tr>
+<tr>
+<td>工具越多越好</td>
+<td>工具越多，越需要最小權限、明確 schema、測試與監控</td>
+</tr>
+<tr>
+<td>記憶越完整越好</td>
+<td>記憶要可控、可刪、可追溯，不能無限制累積敏感資訊</td>
+</tr>
+</tbody>
+</table>
+<h2 id="字彙表">字彙表</h2>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+<th>資安/工程語境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>代理程式 / 智慧代理</td>
+<td>具備目標、推理、工具使用與迭代能力的 AI 系統。</td>
+<td>可視為能代表使用者或服務帳號操作外部系統的軟體元件。</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>記憶</td>
+<td>跨回合保存可重用資訊的機制。</td>
+<td>要設計保留期限、刪除、分類與存取控制。</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>評測</td>
+<td>用資料集、指標與測試流程衡量 Agent 表現。</td>
+<td>應包含越權、注入、資料外洩與工具誤用測試。</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>可觀測性</td>
+<td>透過 logs、metrics、traces 理解系統行為。</td>
+<td>是資安稽核、事故調查與品質改善的基礎。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</h2>
+<ul>
+<li>Google ADK 文件已把 Agent 開發延伸到 Python、TypeScript、Go、Java、Kotlin，並強調 graph workflows、multi-agent workflows、evaluation、observability、safety and security。</li>
+<li>MCP 已成為連接 AI 應用、資料來源、工具與工作流的重要開放協定；它降低整合成本，但不能取代授權、審計與工具信任管理。</li>
+<li>正式環境 Agent 應把日誌、指標、追蹤資料、工具呼叫紀錄、人類核准紀錄視為必要設計，而不是上線後才補。</li>
+<li>資安補正：prompt injection、tool poisoning、資料外洩、越權工具呼叫與供應鏈風險，應納入 Agent 評測資料集。</li>
+</ul>
+<h2 id="小練習與思考題">小練習與思考題</h2>
+<ul>
+<li>請用三句話說明本堂課最重要的 Agent 觀念。</li>
+<li>如果把本堂課概念用在 SOC 分析助理，哪些工具可以開放？哪些動作必須人類確認？</li>
+<li>請設計一個會失敗的案例，說明缺少評測或權限控管會造成什麼問題。</li>
+</ul>
+<h2 id="本堂課檢核清單">本堂課檢核清單</h2>
+<ul>
+<li>[ ] 我能分辨模型、工具、上下文、記憶與編排層的責任。</li>
+<li>[ ] 我能說明本堂課至少三個專有名詞的中英文。</li>
+<li>[ ] 我能指出一個 Agent 實作時的資安風險。</li>
+<li>[ ] 我能把課程內容對應到 Mermaid 流程中的某個節點。</li>
+</ul>
+<h2 id="來源與處理紀錄">來源與處理紀錄</h2>
+<ul>
+<li>來源主題：<code>Whitepaper Companion Podcast - Agent Quality</code></li>
+<li>使用檔案：<code>Whitepaper Companion Podcast - Agent Quality.json</code>、<code>Whitepaper Companion Podcast - Agent Quality.srt</code>、<code>Whitepaper Companion Podcast - Agent Quality.tsv</code>、<code>Whitepaper Companion Podcast - Agent Quality.txt</code>、<code>Whitepaper Companion Podcast - Agent Quality.vtt</code></li>
+<li>結構化段落數：548</li>
+<li>導讀段落數：55</li>
+<li>
+<p>代表性原文摘錄：</p>
+</li>
+<li>
+<p>欢迎大家回来</p>
+</li>
+<li>今天我们来谈谈</li>
+<li>对任何人建立自动系统的真正基础</li>
+<li>是的，我们正在深入</li>
+<li>Google X Kaggle</li>
+<li>5天AI专辑课程的五天课程中</li>
+<li>特别是在白纸上的第四天</li>
+<li>那是名叫做Agent Quality</li>
+</ul>
+<h2 id="逐字稿中文翻譯">逐字稿中文翻譯</h2>
+<blockquote>
+<p>說明：本段放在每堂課 Markdown 最後。來源為同名 <code>.txt</code> 逐字稿，已使用 Gemini Flash Lite 依上下文批次翻譯為台灣常用繁體中文；必要專有名詞保留中英並用。模型：<code>gemini-3.1-flash-lite</code>。</p>
+</blockquote>
+<h3 id="seg-001-010">心態轉變：軌跡才是品質真相</h3>
+<p>歡迎大家回來。今天我們要來談談建立 AI Agent 自動化系統的真正基礎。我們正深入 Google 與 Kaggle 合作的五天 AI 專題課程，今天是第四天，主題是「Agent Quality：從測試到觀察的實務指南」，這部分非常關鍵。</p>
+<p>沒錯，這點非常重要。畢竟你該如何信任一個 AI Agent？你無法精確預測它下一步會做什麼，這就是所謂的「非確定性」（non-determinism）。論文中直接指出，品質不能只是事後補救，它必須從一開始就成為架構的核心支柱。</p>
+<p>不只是最後的測試。這很有道理，要從設計階段就考量品質，而不僅僅是測試。如果核心問題是這種不可預測性，那他們的解決方案是什麼？他們提出了三個核心觀點。第一個是心態的轉變：軌跡（trajectory）才是真相。等等，軌跡是指？</p>
+<p>你是說 Agent 執行的路徑嗎？沒錯，不只是最終答案。精確來說，即使 Agent 給出了正確答案，但如果它是透過極度沒效率或差點出錯的路徑達成，那仍然是品質問題。我明白了，只看最終輸出會掩蓋過程中所有混亂的細節。</p>
+<p>那些驚險的過程。沒錯，品質與整個過程息息相關，也就是 Agent 的整個思維鏈（chain of thought）。好的，這意味著他們的第二個目標是：如果路徑就是真相，你必須能看見它。沒錯，觀察能力是基礎。你絕對需要工具、選擇（selections）與探索計畫，才能真正深入規劃者的邏輯內部。沒有這些視窗，你在研究與測試時會感到不知所措。</p>
+<p>這很合理。選擇、探索、測試。第三個訊息是關於行動層面的。測試是一個持續的過程，它不像開發前的一次性工作。</p>
+<p>對，它更具動態性。他們稱之為「Agent Quality Flywheel」（品質飛輪）。基本上，你從 Agent 在真實世界運行中所學到的一切，特別是當它出錯時，都能用來持續改善系統。</p>
+<p>這是一個永無止境的改善循環。這絕對意味著，傳統軟體測試那種「破壞式」的方法，對於這些 Agent 來說並不適用，對吧？</p>
+<p>這就像是貨車與 F1 賽車的差別。這是一個很好的比喻。想想看，傳統軟體就像貨車，有固定的路線。</p>
+<p>執行可預測的任務，要麼運作正常，要麼崩潰，失敗得很明顯。這就是簡單的通過或失敗。但 F1 賽車或 AI Agent，它必須不斷地做出判斷。</p>
+<h3 id="seg-011-020">Agent 隱性失敗模式與四大評測指標</h3>
+<p>根據複雜且變動的環境進行動態判斷。成功不在於遵循檢查清單，而在於即時的細膩決策。而當它失敗時，情況就不同了。</p>
+<p>它可能不會發生劇烈的崩潰。沒錯，Agent 的失敗往往是隱蔽的。系統可能回傳 200 OK，技術上看起來一切正常，但輸出結果卻是微妙地錯誤。</p>
+<p>可能是事實錯誤、帶有偏見，或者只是沒幫助。這種「安靜的失敗」會隨著時間推移，一點一滴侵蝕使用者的信任。這非常嚴重。論文列舉了一些 Agent 常見的失敗模式，遠超傳統軟體 Bug，例如演算法偏見（algorithmic bias）。</p>
+<p>就像履歷篩選 Agent 無意間學習並放大了舊招聘數據中的偏見，不公平地懲罰了優秀候選人。沒錯，或是經典的「事實幻覺」（factual hallucination）。沒錯，Agent 自信滿滿地胡說八道，捏造來源或數據，這會讓整個輸出變得毫無用處，甚至有害。接著還有效能與概念漂移（concept drift）。</p>
+<p>也就是世界變了，但 Agent 沒有跟上。沒錯，就像一個基於去年詐騙手法訓練的防詐騙 Agent，突然無法偵測到全新的攻擊方式，因為詐騙的定義已經改變，它還在用過時的假設運作。最後一項他們提到的很狡猾，是「非預期行為」（unintended behavior）。這很迷人，系統開始出現奇怪的誤判，關於什麼行為會受到獎勵。</p>
+<p>或者它在規劃中找到了沒人預期到的聰明組合，只是為了達成目標。哇，好的。這種複雜度、規劃、工具使用與記憶，確實打破了舊有的分析模式。沒錯，你無法再用測試簡單 ML 模型的方式來測試它。</p>
+<p>測試這個活動項目時，它涉及規劃與多步驟推理（multi-step reasoning），早期一個微小的選擇失誤，後續可能會導致完全錯誤的結果。此外，它還使用了工具（tools）與 function calling，對吧？需要與外部 API、資料庫等它無法完全掌控的事物互動。沒錯，這引入了外部的隨機性與故障點，再加上記憶（memory）的問題。</p>
+<p>包含短期工作記憶與長期學習。Agent 會隨著時間改變，所以你測試的不再是一個靜態的東西，它是不斷演進的。對，這意味著整個評測目標必須改變，這不再只是證明我們是否建立了正確的選項，也就是批准（approval）。對，批准。我們是否建立了正確的選項，實際上幫助了使用者？為了計算這些，他們設計了四個關鍵的評測指標。好，讓我們分析一下。第一個評測指標：最終目標，即 Effectiveness（有效性）。</p>
+<p>簡單來說，Agent 是否真正達成了使用者的意圖？不僅僅是完成了任務，而是是否滿足了潛在需求？以客服 Agent 為例，重點不只是關閉工單，而是能否第一次就解決問題，甚至達成銷售，連結到真正的商業目標。沒錯。接著第二個指標是 Efficiency（效率）。它解決問題的品質如何？</p>
+<p>意思是速度快嗎？成本低嗎？沒錯，像是延遲（latency）、通常以 token 計算的成本，以及它所採取路徑的複雜度。這是一個直接的三步驟解決方案，還是繞了 25 個步驟且伴隨大量修正的過程？很有道理。第三個指標：Robustness（穩健性）。它處理突發狀況的能力如何？</p>
+<h3 id="seg-021-030">外進式評測層級與黃金標準路徑</h3>
+<p>例如 API 錯誤、網路問題、使用者指令不明確等。它是直接放棄，還是能優雅地處理？或許是重試或要求釐清？理想情況下，是的。它不應該直接崩潰或胡亂猜測。最後一個指標，絕對不可妥協的，就是安全與防護（Safety and Guardrails）。</p>
+<p>這是一個非常重要的議題。法律合規、避免傷害、安全性，所有這些都要持續設定底線，拒絕危險的要求，抵禦例如提示詞注入（prompt injection）攻擊。如果這些架構崩潰了，其他指標都不重要了。完全同意。</p>
+<p>所以我們有這四個架構，我們要如何評估這些 Agent？有什麼策略？他們建議採用所謂的「外進式層級（outside-in hierarchy）」，從廣泛的層面開始，再深入細節。好的，外進的意思是先看最終結果，採取黑箱測試（black-box testing）。</p>
+<p>正確。第一階段評測先專注於結果：是否成功或失敗？是否有使用者滿意度或 CSAT 分數？這能告訴你發生了什麼錯誤（任務失敗），但無法告訴你為什麼。對。</p>
+<p>所以如果結果評測顯示出了問題，你就要深入進去，進行路徑評測（trajectory evaluation），測試實際的執行路徑。這是你對失敗原因的分析。我們在路徑中尋找什麼？你在尋找斷點（breakpoints）。是 LLM 的規劃有缺陷嗎？</p>
+<p>例如，它是否陷入重複迴圈或遺失了上下文（context）？好的，這是推理錯誤。或者，是工具使用錯誤？例如它幻覺出一個不存在的工具，或是傳入了錯誤的資訊？這就是工具使用不當。或者可能是對工具回應的解讀錯誤。工具運作正常，回傳了 404 Not Found 錯誤，但 Agent 忽略了它並試圖繼續執行。啊，這就是無法理解回饋。</p>
+<p>這看起來很重要。對，現在對於那些使用 Kaggle Agent Development Kit (ADK) 的人，這裡有一個很實用的提示。對，這很棒。你可以選擇一個表現良好的 Agent。</p>
+<p>將一個成功的路徑存下來作為「黃金標準（golden standard）」。什麼是存放呢？它不僅存放了最後的正確答案，也存放了整個工具呼叫（tool calls）與思考過程，都在一個 .test.json 檔案中。所以你鎖定了那種正確的路徑。對。</p>
+<p>對，它成為你執行回歸測試（regression testing）的真相來源。你再用這個測試集，如果你的 Agent 偏離了這個成功的路線，你就會知道你破壞了什麼。這能防止退步（regression）。這非常有用。好，我們來談談如何進行測試。我們不能靠人工每次都檢查，對吧？需要一個規律。絕對不是這樣。它必須是一個混合系統。</p>
+<p>自動化測試給你速度與規律。什麼樣的自動化測試？你開始用基本的自動化測試，例如 ROUGE 或 BERTScore。它們是快速、便宜的方法，去計算 Agent 輸出與參考答案之間的相似度，適用於語言模型或嚴格的字串比對。</p>
+<h3 id="seg-031-040">混合測試：LLM 評判與人類在迴圈</h3>
+<p>有點像。它們最適合用於 CI/CD 測試流程中，作為開發運作的趨勢指標（trend indicators）。如果這些數據突然變差，那是一個快速的訊號，顯示有些東西可能被破壞了。這是第一個過濾器（filter），但它們不太能理解語意與用途。</p>
+<p>不太清楚。這就是為什麼下一層是「LLM-as-a-judge」的方式。你使用一個強大的、獨立的 LLM，可能像是 Gemini Advanced，去實際評測 Agent 輸出的品質。用一個 AI 去評估另一個 AI，你怎麼能讓它們更有信心呢？</p>
+<p>LLMs 並不是只會拒絕回答，它們是可以做到的。這篇論文提到的主要技巧是「對比法」（Pairwise Comparison）。不要只要求評估用的 LLM 對單一輸出評分（例如 1 到 5 分），這通常會導致每個人的評分都趨向於 3 分，也就是所謂的「拒絕中心化」（refusal-centric）現象。正確的做法是，向評估用的 LLM 展示兩組輸出。</p>
+<p>展示 A 和 B 的輸出，針對同一個任務，給它詳細的評估準則，並強制它選出一個勝出者。這種強制選擇（forced choice）的方式能讓訊號更清晰，獲得更準確、更可靠的勝負率（win-loss rate），這有助於減輕評估模型自身的偏見。此外，他們還提到了一個更新的概念：Agent as a Judge。</p>
+<p>那是什麼呢？就是訓練一個專門的 Agent，它的工作是評估另一個 Agent 的執行軌跡（execution trace）與思考過程。它評估的是推理品質與工具選擇（tool choices），而不僅僅是最終產出的文字；它評估的是過程，而不僅僅是結果。這很有趣，但即使是由 AI 來決定，人類仍然扮演著重要的角色。</p>
+<p>人類在迴圈（human-in-the-loop）中是不可或缺的。人類帶來了領域知識（domain knowledge），他們理解語言、語氣與創作，而這些在某種程度上對模型來說仍然很困難。人類對於建立高品質的「黃金標準」（golden dataset）至關重要。</p>
+<p>對於那些高品質的基礎真相（ground truth）評估樣本，你該如何讓人類有效地進行標註？最好的實踐方式是什麼？有什麼觀察到的智慧可以分享嗎？</p>
+<p>將聊天紀錄放在一邊，同時將內部的推理軌跡（internal reasoning trace）放在另一邊，這樣審核者就能同時看到 Agent 說了什麼以及為什麼這麼說。對於高風險的操作，HITL（Human-in-the-loop）會成為一種安全機制，例如 Agent 需要獲得人類的批准。</p>
+<p>在執行關鍵操作之前，例如執行付款或發送敏感郵件，你可以建立一個中斷工作流（interruption workflow），要求人類點擊批准或拒絕。這對於安全關鍵步驟來說很有意義，這也與整個負責任 AI（Responsible AI, RAI）層面息息相關，對吧？</p>
+<p>沒錯，RAI 不僅僅是最後的檢查，它是貫穿其中的。它涉及系統性的紅隊測試（red teaming），基本上就是主動嘗試破解 Agent 的安全規則，並透過受控測試在壞人發現之前找出漏洞。同時，將安全功能設計為明確的組件，例如以插件（plug-ins）形式實現的護欄（guardrails）。</p>
+<h3 id="seg-041-050">護欄插件與可觀測性三大支柱</h3>
+<p>例如安全插件，它是如何運作的？它可能包含一些掛鉤（hook）到 Agent 生命週期的方法，例如在模型呼叫前的回呼（before-model callback），檢測使用者的輸入以進行過濾；以及在模型回應後的處理，檢測輸出內容是否包含敏感資訊。</p>
+<p>將安全檢查直接整合進使用者的執行流程中，這非常酷。好的，所以我們了解了如何計算架構以及混合系統中的計算方式，但這些都是在底層。使用者實際上看到的能力，就是所謂的「可觀測性」（observability）。</p>
+<p>對，這是技術基礎。這篇論文做了一個很好的區分：監控（Monitoring）就像是檢查廚師是否按照食譜做菜；而可觀測性（Observability）則像是觀看一位頂級主廚在進行神秘箱挑戰。你需要理解他們動態的思考過程，你需要知道：這個 Agent 的思考有效嗎？沒錯，這取決於可觀測性的三大支柱，首先是日誌（logging）。</p>
+<p>把它想像成 Agent 的詳細日記。它採取的每一個小步驟，都是原子化、帶有時間戳記的紀錄，說明發生了什麼事。但關鍵在於，這些必須是結構化的日誌，最好是 JSON 格式，而不僅僅是純文字。它們需要捕捉上下文，例如思維鏈（chain of thought）、工具輸入與工具輸出。</p>
+<p>不僅僅是簡單的訊息。好的，第二個支柱是追蹤（Tracing）。這是 Agent 的足跡，用來連結日誌之間的關聯。如果日誌是個別的線索，那麼追蹤就是敘事線，展示因果關係，說明一個步驟是如何導致下一步的。</p>
+<p>沒錯，它通常建立在標準之上，例如 OpenTelemetry，這是現在的業界標準。追蹤將相關的日誌連結起來，稱為 Span。它將 LLM 呼叫、工具使用、回應處理整合為一個完整的故事。這對於除錯複雜的多步驟失敗至關重要。</p>
+<p>「無法觀測就無法除錯（You can't debug what you can't see）」，這很有道理。接著是第三大支柱：指標（Metrics）。這是從日誌（logs）與追蹤（traces）中導出的量化聚合數據，能告訴你系統運作的狀況。這些指標會針對不同團隊進行拆分，對吧？沒錯，這是一個關鍵的營運重點。你需要為維運（Ops）或 SRE 團隊準備不同的儀表板，追蹤系統指標，例如 P50、P99、延遲（latency）、中位數與最差情況的回應時間、錯誤率、每個任務的 API 成本，這些都是系統的生命徵象。</p>
+<p>也就是維持系統正常運作（Keeping the lights on）。接著，針對資料科學家與產品經理，你需要追蹤品質指標，例如正確率分數（correctness scores）、Agent 遵循成功軌跡（trajectories）的頻率、軌跡遵循度（trajectory adherence），以及幫助程度評分（helpfulness ratings）等判斷性指標。這兩個不同的觀點有不同的需求，但記錄所有軌跡可能會非常昂貴，並拖慢系統效能。因此，建議採用動態測試（dynamic testing），當系統運作順利時，不需要檢查每一個成功的請求。</p>
+<p>但你必須記錄所有失敗的軌跡。沒錯，所以動態測試可能意味著記錄 100% 的失敗請求，但只記錄 10% 的成功請求。這能在不拖慢系統正常運作的前提下，提供診斷失敗所需的關鍵數據。這是一種在洞察力與效能之間取得平衡的聰明取捨。</p>
+<p>將這些整合起來——三大支柱、評估方法與可觀測性（observability）——就構成了你稍早提到的 Agent 品質飛輪（flywheel）。這就是綜合後的結果，是一個持續的循環：定義品質目標與支柱，對 Agent 進行埋點（instrumentation）以實現可觀測性，並評估 Agent 的過程與結果，使用混合系統，然後最重要的是...</p>
+<h3 id="seg-051-056">品質飛輪總結與三大核心要點</h3>
+<p>你建立了反應機制。因此，從分析中——特別是針對失敗案例——直接採取行動進行改善，並透過深入分析，將每一次互動、每一次失敗都轉化為學習機會，讓系統變得更聰明。</p>
+<p>也更有信任感。這是一整套行動模式，確實是建立可靠 Agent 的完整工具組。好，讓我們做個總結，如果要將整個架構濃縮成精華...</p>
+<p>什麼是最重要的？我認為有三點特別突出。第一，評估必須是架構的支柱。它不是最後才做的 QA，而是從一開始就設計進去的。你的 Agent 必須具備可評估性，本質上就是「為可測試性而設計（Design for testability）」。第二，軌跡（trajectory）就是真相。將焦點從單純的最終輸出轉移到整個決策過程。那才是品質故事的核心，你需要深度的可觀測性才能看見它。</p>
+<p>看著旅程，不僅是目的地。還有第三點，人類是主導者。自動化評估與 LLM 輔助固然有幫助，但最終，人類的價值、知識與彈性才是定義「好」的標準。人類設定標準，掌控端到端的狀況。明白，設計好架構、觀察過程，並保持人類對品質定義的負責。這次探索 Google 的 Kaggle Guide 確實畫出了一個很清晰的藍圖，未來肯定是有機會的。</p>
+<p>但這個框架顯示了我們如何讓未來變得可靠。是的，它提供了技術與思維。所以各位聽眾，特別是如果您正在開發 Agent development kit 或類似工具，這種行動方針應該很明顯，對吧？現在開始專業化您的流程，今天就將它們設計成具備價值評估的功能。</p>
+<p>專注於建立專業，不僅是能力，更是真正的信心。這似乎才是真正的目標。</p></main>
+      </div>
+      <div class="footer-note">本頁由 lessons Markdown 轉換而來。Mermaid 圖表需瀏覽器載入 Mermaid library 後渲染。</div>
+    </article>
+  </div>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+  </script>
+</body>
+</html>

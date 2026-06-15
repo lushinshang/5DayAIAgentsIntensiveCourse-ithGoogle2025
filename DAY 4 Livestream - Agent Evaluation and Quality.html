@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY 4 Livestream - Agent Evaluation and Quality</title>
+  <style>
+:root{
+  color-scheme: light;
+  --bg:#f7f4ed;
+  --paper:#fffdf8;
+  --ink:#22201c;
+  --muted:#5a534a;
+  --line:#e3dccf;
+  --accent:#2563eb;
+  --accent-soft:#e8f0ff;
+  --code-bg:#1f2937;
+  --code-ink:#f8fafc;
+  --table-head:#f1eadc;
+  --shadow:0 18px 48px rgba(63,50,33,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34rem),
+    linear-gradient(180deg,#fbf8f1 0%,var(--bg) 36rem);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;
+  line-height:1.72;
+  letter-spacing:0;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-shell{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  color:var(--muted);font-size:14px;margin-bottom:24px
+}
+.back-link{font-weight:700}
+.article{
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(227,220,207,.8);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero{
+  padding:48px 48px 30px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,240,255,.72));
+}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+  color:#1d4ed8;font-size:13px;font-weight:700;margin-bottom:18px
+}
+h1{
+  max-width:860px;margin:0;
+  font-size:clamp(2.2rem,5vw,3.45rem);
+  line-height:1.12;
+  text-wrap:balance;
+}
+.meta{margin-top:16px;color:var(--muted);font-size:15px}
+.layout{padding:32px 48px 54px}
+.content{max-width:760px;width:100%;margin:0 auto}
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;
+  border-bottom:1px solid var(--line);
+  padding:0 0 18px;margin:0 0 28px;font-size:14px
+}
+.toc-title{display:none}
+.toc a{white-space:nowrap;color:var(--muted);padding:6px 12px;border-radius:999px;background:#f2eadf;line-height:1.35}
+.toc a:hover{color:var(--accent);background:var(--accent-soft);text-decoration:none}
+h2{font-size:1.72rem;line-height:1.28;margin:2.2em 0 .7em;padding-top:.2em;text-wrap:balance}
+h3{font-size:1.22rem;margin:1.65em 0 .45em;color:#37322b}
+p{margin:0 0 1.05em}
+ul,ol{padding-left:1.35em;margin:0 0 1.1em}
+li{margin:.28em 0}
+blockquote{
+  margin:1.2em 0;padding:14px 18px;border-left:4px solid var(--accent);
+  background:#f5f8ff;color:#383f4a;border-radius:0 10px 10px 0
+}
+code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:.92em;background:#eee8dc;padding:.16em .36em;border-radius:5px
+}
+pre{
+  overflow:auto;background:var(--code-bg);color:var(--code-ink);
+  padding:18px;border-radius:12px;line-height:1.55;font-size:14px
+}
+pre code{background:transparent;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;min-width:8rem}
+th{background:var(--table-head);text-align:left}
+.mermaid-card{
+  margin:1.4em 0;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:#fff;overflow:auto
+}
+.mermaid-card .caption{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.mermaid{min-width:560px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.footer-note{padding:22px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:#faf6ee}
+@media (max-width:900px){
+  .site-shell{padding:16px 12px 36px}
+  .hero{padding:34px 24px 24px}
+  .layout{padding:26px 22px 40px}
+  .content{max-width:none;margin:0}
+  .mermaid{min-width:0}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← 課程目錄</a>
+      <span>5-Day AI Agents Intensive Course with Google</span>
+    </div>
+    <article class="article">
+      <header class="hero">
+        <div class="eyebrow">AI Agents 教材 HTML 版</div>
+        <h1>DAY 4 Livestream - Agent Evaluation and Quality</h1>
+        <div class="meta">來源 Markdown：DAY 4 Livestream - Agent Evaluation and Quality.md</div>
+      </header>
+      <div class="layout">
+        <nav class="toc" aria-label="章節導覽"><div class="toc-title">章節導覽</div><a href="#學習目標">學習目標</a>
+<a href="#一句話總結">一句話總結</a>
+<a href="#這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</a>
+<a href="#核心觀念">核心觀念</a>
+<a href="#課程重點整理">課程重點整理</a>
+<a href="#mermaid-概念圖">Mermaid 概念圖</a>
+<a href="#mermaid-流程圖">Mermaid 流程圖</a>
+<a href="#實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</a>
+<a href="#常見誤解與正確觀念">常見誤解與正確觀念</a>
+<a href="#字彙表">字彙表</a>
+<a href="#導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</a>
+<a href="#小練習與思考題">小練習與思考題</a>
+<a href="#本堂課檢核清單">本堂課檢核清單</a>
+<a href="#來源與處理紀錄">來源與處理紀錄</a>
+<a href="#逐字稿中文翻譯">逐字稿中文翻譯</a></nav>
+        <main class="content">
+<h2 id="學習目標">學習目標</h2>
+<ul>
+<li>理解本堂課在「5-Day AI Agents Intensive Course with Google」中的位置。</li>
+<li>掌握 評測資料集、使用者模擬、品質指標、Debug 的核心概念。</li>
+<li>能把課程觀念轉成台灣 AI/資訊現場可用的設計檢查項目。</li>
+</ul>
+<h2 id="一句話總結">一句話總結</h2>
+<p>從實作與示範角度理解 Agent 評測、品質控管、測試資料與迭代改善。</p>
+<h2 id="這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</h2>
+<p>本堂課連接「模型如何推理」與「系統如何可靠執行」。對新手而言，最重要的是不要把 Agent 只理解成會聊天的模型，而要理解成由模型、工具、上下文、記憶、評測與治理共同組成的任務型系統。</p>
+<h2 id="核心觀念">核心觀念</h2>
+<ul>
+<li><strong>評測資料集</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>使用者模擬</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>品質指標</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>Debug</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>資安觀點</strong>：評測要包含惡意輸入、越權請求、工具誤用與敏感資料外洩情境。</li>
+</ul>
+<h2 id="課程重點整理">課程重點整理</h2>
+<ul>
+<li>Agent 的價值來自多步驟任務處理，不只是單次文字生成。</li>
+<li>工具、記憶與上下文會擴大能力，也會擴大攻擊面與治理需求。</li>
+<li>正式環境需要評測、監控、權限控管、人類確認與失敗復原。</li>
+<li>學習本課時，應把每個概念放回「目標 -&gt; 規劃 -&gt; 工具 -&gt; 觀察 -&gt; 修正」的迴圈中理解。</li>
+</ul>
+<h2 id="mermaid-概念圖">Mermaid 概念圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">mindmap
+  root(Agent 學習地圖)
+    評測資料集
+      觀念釐清
+      實作限制
+    使用者模擬
+      工程取捨
+      安全邊界
+    品質治理
+      評測
+      監控
+      稽核
+</div></figure>
+<h2 id="mermaid-流程圖">Mermaid 流程圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">flowchart TD
+  A[使用者目標] --&gt; B[模型理解任務]
+  B --&gt; C[上下文與記憶整理]
+  C --&gt; D{需要工具嗎}
+  D -- 是 --&gt; E[工具呼叫與權限檢查]
+  E --&gt; F[取得觀察結果]
+  D -- 否 --&gt; G[產生回應或計畫]
+  F --&gt; H[評估結果是否足夠]
+  H -- 不足 --&gt; B
+  H -- 足夠 --&gt; I[輸出並留下紀錄]
+  G --&gt; I
+
+  classDef goal fill:#e8f0ff,stroke:#2563eb,color:#1d4ed8,stroke-width:2px
+  classDef process fill:#fff7e6,stroke:#d97706,color:#92400e,stroke-width:1px
+  classDef decision fill:#fef3c7,stroke:#d97706,color:#92400e,stroke-width:2px
+  classDef tool fill:#dcfce7,stroke:#16a34a,color:#166534,stroke-width:2px
+  classDef output fill:#f3e8ff,stroke:#9333ea,color:#6b21a8,stroke-width:2px
+
+  class A goal
+  class B,C,G process
+  class D,H decision
+  class E,F tool
+  class I output
+</div></figure>
+<p class="meta">圖例：<strong style="color:#1d4ed8">藍＝目標/輸入</strong>・<strong style="color:#92400e">橘＝推理與決策</strong>・<strong style="color:#166534">綠＝工具呼叫與權限檢查</strong>・<strong style="color:#6b21a8">紫＝輸出與紀錄</strong></p>
+<h2 id="實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</h2>
+<p>在企業、政府或 SOC 情境中，Agent 通常會碰到內部知識庫、票務系統、雲端資源、弱掃報告、端點紀錄或 SIEM 查詢。這些工具一旦接上 Agent，就必須把資料分級、權限控管、操作稽核與異常告警列為設計的一部分。</p>
+<h2 id="常見誤解與正確觀念">常見誤解與正確觀念</h2>
+<table>
+<thead>
+<tr>
+<th>常見誤解 ❌</th>
+<th>正確觀念 ✅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型夠強就等於 Agent 可靠</td>
+<td>Agent 可靠性來自模型、工具、流程、評測與治理的整體設計</td>
+</tr>
+<tr>
+<td>工具越多越好</td>
+<td>工具越多，越需要最小權限、明確 schema、測試與監控</td>
+</tr>
+<tr>
+<td>記憶越完整越好</td>
+<td>記憶要可控、可刪、可追溯，不能無限制累積敏感資訊</td>
+</tr>
+</tbody>
+</table>
+<h2 id="字彙表">字彙表</h2>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+<th>資安/工程語境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>代理程式 / 智慧代理</td>
+<td>具備目標、推理、工具使用與迭代能力的 AI 系統。</td>
+<td>可視為能代表使用者或服務帳號操作外部系統的軟體元件。</td>
+</tr>
+<tr>
+<td>Tool calling</td>
+<td>工具呼叫</td>
+<td>模型選擇並呼叫外部函式、API 或服務來完成任務。</td>
+<td>必須控管 schema、權限、審計與錯誤處理。</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>編排</td>
+<td>管理 Agent 的任務流程、狀態、工具呼叫與觀察回饋。</td>
+<td>可放入政策檢查、人類確認、重試與告警。</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>會話</td>
+<td>一次互動或任務過程中的狀態容器。</td>
+<td>需要明確生命週期與使用者隔離。</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>記憶</td>
+<td>跨回合保存可重用資訊的機制。</td>
+<td>要設計保留期限、刪除、分類與存取控制。</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>檢索增強生成</td>
+<td>先檢索相關資料，再讓模型基於資料回答或行動。</td>
+<td>檢索來源要可驗證，並防範文件型 prompt injection。</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>模型上下文協定</td>
+<td>Model Context Protocol，用一致介面連接 AI 應用與外部資料、工具、工作流。</td>
+<td>降低整合成本，也引入 MCP server 信任、權限與供應鏈風險。</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>評測</td>
+<td>用資料集、指標與測試流程衡量 Agent 表現。</td>
+<td>應包含越權、注入、資料外洩與工具誤用測試。</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>可觀測性</td>
+<td>透過 logs、metrics、traces 理解系統行為。</td>
+<td>是資安稽核、事故調查與品質改善的基礎。</td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>秘密管理</td>
+<td>平台提供的敏感資訊保存與注入機制。</td>
+<td>用來降低憑證外洩風險，但仍需控管存取權限。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</h2>
+<ul>
+<li>Google ADK 文件已把 Agent 開發延伸到 Python、TypeScript、Go、Java、Kotlin，並強調 graph workflows、multi-agent workflows、evaluation、observability、safety and security。</li>
+<li>MCP 已成為連接 AI 應用、資料來源、工具與工作流的重要開放協定；它降低整合成本，但不能取代授權、審計與工具信任管理。</li>
+<li>正式環境 Agent 應把日誌、指標、追蹤資料、工具呼叫紀錄、人類核准紀錄視為必要設計，而不是上線後才補。</li>
+<li>資安補正：prompt injection、tool poisoning、資料外洩、越權工具呼叫與供應鏈風險，應納入 Agent 評測資料集。</li>
+</ul>
+<h2 id="小練習與思考題">小練習與思考題</h2>
+<ul>
+<li>請用三句話說明本堂課最重要的 Agent 觀念。</li>
+<li>如果把本堂課概念用在 SOC 分析助理，哪些工具可以開放？哪些動作必須人類確認？</li>
+<li>請設計一個會失敗的案例，說明缺少評測或權限控管會造成什麼問題。</li>
+</ul>
+<h2 id="本堂課檢核清單">本堂課檢核清單</h2>
+<ul>
+<li>[ ] 我能分辨模型、工具、上下文、記憶與編排層的責任。</li>
+<li>[ ] 我能說明本堂課至少三個專有名詞的中英文。</li>
+<li>[ ] 我能指出一個 Agent 實作時的資安風險。</li>
+<li>[ ] 我能把課程內容對應到 Mermaid 流程中的某個節點。</li>
+</ul>
+<h2 id="來源與處理紀錄">來源與處理紀錄</h2>
+<ul>
+<li>來源主題：<code>DAY 4 Livestream - 5-Days of AI Agents Intensive Course</code></li>
+<li>使用檔案：<code>DAY 4 Livestream - 5-Days of AI Agents Intensive Course.json</code>、<code>DAY 4 Livestream - 5-Days of AI Agents Intensive Course.srt</code>、<code>DAY 4 Livestream - 5-Days of AI Agents Intensive Course.tsv</code>、<code>DAY 4 Livestream - 5-Days of AI Agents Intensive Course.txt</code>、<code>DAY 4 Livestream - 5-Days of AI Agents Intensive Course.vtt</code></li>
+<li>結構化段落數：1186</li>
+<li>導讀段落數：121</li>
+<li>
+<p>代表性原文摘錄：</p>
+</li>
+<li>
+<p>Hello everyone, I'm Kanchana Patlola, I'm one of your co-hosts for the 5 days of AI Agents Intensive Course.</p>
+</li>
+<li>I'm here with Anand Navalgiriya. Anand, why don't you say hi?</li>
+<li>Hi everyone, Anand here. Happy to host you again today.</li>
+<li>Thank you. So, we are in day 4 of the AI Agents Intensive Course.</li>
+<li>Thank you for staying with us over the last 4 days.</li>
+<li>We are super excited and thrilled seeing all the momentum across all the platforms</li>
+<li>In your feedback, in your questions, in your engagements with us</li>
+<li>We really appreciate it</li>
+</ul>
+<h2 id="逐字稿中文翻譯">逐字稿中文翻譯</h2>
+<blockquote>
+<p>說明：本段放在每堂課 Markdown 最後。來源為同名 <code>.txt</code> 逐字稿，已使用 Gemini Flash Lite 依上下文批次翻譯為台灣常用繁體中文；必要專有名詞保留中英並用。模型：<code>gemini-3.1-flash-lite</code>。</p>
+</blockquote>
+<h3 id="seg-001-010">課程開場與 Agent 品質四大支柱介紹</h3>
+<p>大家好，我是 Kanchana Patlola，是本次「5 天 AI Agent 密集課程」的共同主持人之一。今天和我一起的是 Anand Navalgiriya。Anand，跟大家打個招呼吧？大家好，我是 Anand，很高興今天能再次與大家共度。謝謝。我們現在進入了 AI Agent 密集課程的第四天，感謝大家過去四天來的陪伴。看到大家在各個平台上的熱烈迴響、提出的問題以及積極互動，我們感到非常興奮與激動。真的很感謝大家，請繼續與我們互動並踴躍提問，我們都會在這裡為大家解答。如各位所知，這是一個為期五天的課程。</p>
+<p>課程設計由淺入深，涵蓋多種學習方式。你可以選擇閱讀白皮書（whitepaper）、收聽配套的 Podcast，以及進行必修與選修的 Code Labs。明天課程即將進入尾聲，我們會有關於 Capstone 專案以及產品化（production）的精彩公告，強烈建議大家參與。</p>
+<p>所有公告都會透過註冊信箱發送，或是在 Discord 公告頻道發布，你也可以在課程平台上查看。這是一個社群共學的過程，如果沒有協助我們維持互動的版主（moderators），這一切都不可能實現，所以請務必向他們提問，他們都在這裡。</p>
+<p>他們擁有豐富的客戶實戰經驗，能夠協助你更深入理解課程內容。課程設計非常紮實，雖然有些題目很有挑戰性，但我們有研究團隊確保課程內容從基礎到進階循序漸進。今天的主題是第四天的「Agent Quality」。AI 的未來是 Agentic 的，而成功的關鍵就在於品質。</p>
+<p>接下來由 Anand 帶領我們導讀白皮書。Anand，請開始。大家好，感謝 Kanchana。希望大家已經閱讀了今天的白皮書。正如 Kanchana 所提到的，過去三天我們已經為 Agent 建立了大腦，並賦予它手、工具（tools）以及記憶（memory）。</p>
+<p>這樣它才不會產生「失憶」的問題，對吧？但在部署這些複雜的機制之前，我們如何確保它能可靠地運作，並在生產環境中自主或半自主地執行任務呢？這就是為什麼今天第四天我們要探討 Agent Quality。對於像 Agentic 系統這樣本質上具有非確定性（nondeterministic）的軟體來說，這一點尤為重要。如果你讀了今天的白皮書，就會發現我們引入了一個基於四大品質支柱的新框架。</p>
+<p>這四大支柱分別是：有效性（Effectiveness），即它是否達成了目標；效率（Efficiency），衡量 Agent 的成本與速度；穩健性（Robustness），探討如何優雅地處理錯誤；以及安全性（Safety），探討 Agent 是否遵循道德準則。白皮書還提出了一種策略層級，從「黑箱（black box）」視角由外而內驗證最終結果，再轉向「玻璃盒（glass box）」視角由內而外調試實際的推理軌跡，因為 Agent 可能會因為錯誤的原因得到正確的答案。</p>
+<p>因此，過程與結果同樣重要。特別是為了深入「玻璃盒」內部，我們需要建立基於結構化日誌（structured logs）、原始事實（raw facts）以及端到端追蹤（end-to-end traces）的深度可觀測性（observability）。這能讓我們追蹤因果思維鏈，並透過聚合指標來觀察健康趨勢。隨後，我們將探討如何擴展 LLM 評估的判斷標準。</p>
+<p>我們使用 LLM 作為判官（judge），根據理論來解決自動化反應的速度問題，並保持「人在迴路（human-in-the-loop）」的機制，這一切都建立在基礎事實（ground truth）之上。透過這些能力，我們可以利用 Agent Quality Flywheel 將每一次的生產互動轉化為數據點，從而持續改進 Agentic 系統。</p>
+<p>這與我們稍後在問答環節中會聽到的預測性 AI 品質衡量標準有顯著差異。白皮書的部分就到這裡，接下來交給你進行問答，Kanchana。由於這是一個複雜的主題，內容非常豐富，我們邀請了幾位在不同領域擁有相關經驗的專家小組成員來擔任評審。</p>
+<h3 id="seg-011-020">專家小組介紹與LLM作為評審的偏差問題</h3>
+<p>我們今天非常興奮能邀請到幾位來賓上台。這群來賓已經與客戶有過深入合作，其中兩位是白皮書（White Paper）的作者，還有一位來自 Google DeepMind 的研究團隊。請讓他們上台。大家好，謝謝你們參與我們的計畫。</p>
+<p>雖然你們的行程非常忙碌，但還是感謝你們撥冗來到這裡參與問答。這對社群來說非常重要，能聽到你們的分享，我們深感榮幸。Dr. Wafa，為什麼不先從您開始，請簡單自我介紹一下？沒問題，當然，非常感謝 Kansh 和 Anant 的邀請。</p>
+<p>大家好，我是 Google 的 AI 技術專家，目前在巴黎工作。我專精於技術與多模態（Multimodal）AI 的設計，也是本次課程所發布白皮書的共同作者。今天很高興能與我們精彩的社群互動。謝謝 Dr. Wafa。Shawn，要不要接著介紹？嗨，大家好，我是 Shawn Gooding，是 Google DeepMind 的資深研究科學家，專注於自主代理（Autonomous Agents）的研究，很高興能來到這裡。</p>
+<p>謝謝你的邀請。感謝你在百忙之中抽空前來，我很感激，Shawn。Turan，換你了嗎？嗨，大家好，我是 Turan Bulmuş，從阿姆斯特丹連線加入。我是 Google 應用工程部門（Applied Engineering Org）的 Black Belts 負責人，與 Wafa 是同一個團隊，我也是今天這篇論文的作者之一，很高興能參與。謝謝 Turan。Dr. JV，換你了。大家好，我是來自 NVIDIA 的 Jiwen，我是一名資料科學家，也是 Kaggle Grandmaster，我目前致力於資料科學與 LLM 驅動的代理（LLM-powered agents）研究。</p>
+<p>我們很高興能來到這裡。謝謝 Jiwen，我們非常興奮能邀請到你，特別是能有一位 Kaggle Grandmaster 在場，真的是我們的榮幸。那我們趕快進入正題，因為這正是社群所期待的。Turan，要不要由你開始？好的，謝謝。第一個問題是給 Shawn 的：根據您的經驗，當開發者開始依賴模型來評估（Critique）其他模型時，應該關注哪些細微的失敗模式或潛在問題？我們也常討論 LLM 作為評估者（LLM-as-a-judge）與代理人的角色。當然，我覺得這是一個很好的問題，因為我們傾向於快速嘗試，並認為 LLM 作為評估者是有效的。</p>
+<p>但我們知道這些模型在評估時存在偏差，這會影響它們對不同生成結果的判斷。我想談談四個層面的問題。第一個是選擇偏差（Selection Bias），我們在實務中觀察到，也有許多文章討論過這一點：模型通常會偏好選擇自己生成的內容。所以，如果你有一堆模型生成的結果，而你用一個特定的模型去評估這些結果。</p>
+<p>並判斷它們是否正確，如果模型有選擇權，它往往會傾向於選擇自己生成的內容，這是一個很關鍵的問題。第二個原因是冗長偏差（Verbosity Bias），有趣的是，模型通常會對那些看起來非常有自信且篇幅較長的回答給予較高的評價。</p>
+<p>這很令人困擾，因為大多數人都知道，這些模型生成的內容往往非常有自信且篇幅冗長，所以這也是你會看到的常見現象。另一個在多模型評估中常見的是「極端偏見」，有時候當兩個模型在討論或分析同一個輸出是否正確時，如果其中一個模型退讓說：「不，其實我覺得這是一個很好的生成結果」，LLM 作為評估者可能會隨之附和說：「喔，好的，抱歉，也許它是對的」。當這些專家模型在討論生成結果的關聯性時，就會發生這種連鎖反應。最後一個是輸入偏差（Input Bias），通常會有這種現象。</p>
+<p>模型會試圖調整它們的輸出，主要是因為它們想要得到「正確」的答案。所以，如果你有一個模型需要從一到十個選項中進行選擇，不要驚訝模型會不斷選擇第五個選項，因為有時候它們的選擇機制會出現偏差。</p>
+<p>它們有時無法做出正確的判斷。這很有趣，因為你必須考慮你使用的方式或設定這些項目的方式，例如這是一個資料集，還是一個個人的選擇，因為這些因素會影響模型如何判斷結果。我認為最後一點，也比較關鍵的是，我們觀察到的一種現象：你可能會設定一個路徑與結果，並使用 LLM 作為評估者。</p>
+<h3 id="seg-021-030">結果導向評估的盲點與多代理人系統測試策略</h3>
+<p>來檢視這段路徑與結果。如果結果是好的，無論中間的路徑有多糟糕，有些 LLM 作為評估者就會忽略過程，只看結果，而不去關注中途的步驟。這些步驟如果出錯，可能會產生嚴重的長期影響。</p>
+<p>如果你不小心，後果會很嚴重。所以我覺得這是一個很好的問題。我認為我們通常需要改變評估的方式，這非常重要。你必須考慮你的測試基準（Test Bench），確保你有一個可靠的測試設備，不能只依賴單一的 LLM 評估者，你必須親自去驗證這些結果。太厲害了，Shawn。</p>
+<p>我認為有幾點總結對社群非常有幫助：第一是「超訓練 Token（Over-trained tokens）」的影響，特別是如果你使用了特定的模型輸出；第二點是「近期偏差（Recency Bias）」，即最終結果比過程更重要；第三點是關於你的測試基準，特別是與人類評估進行比較時。</p>
+<p>這些是非常好的建議，謝謝你，Shawn。太棒了。好，我們繼續第二個問題，這是給 JV 的。在分析的層面上，你如何看待現在 AI 專案的評估與過去預測模型（Predictive Models）時代的分析有何不同？是的，這是一個很好的問題。AI 專案的評估確實非常困難。在 Kaggle 上，每個預測模型通常都有一個排行榜（Leaderboard）。</p>
+<p>你提交預測後，系統會自動根據指標進行評分。我們希望能將同樣的流程應用於代理人的評估。我認為有四點對於代理人評估很有用：首先是可量化的指標（Fillable/Quantifiable metrics），就像排行榜一樣，是否能設定一個量化指標，讓我們可以直接執行，且代理人無法透過捷徑來獲得正確答案？所以，有時候這樣的測試需要非常嚴謹，我們需要建立基礎。</p>
+<p>LLM 在預訓練階段具備深厚的知識，但我們需要探討如何驗證 LLM 的基礎輸出是否正確。我們希望資源能提供詳細的證據，並在思考過程中呈現所有依據。第三，我們需要將 LLM 作為評審（Judge），因為 Agent 可能會產生大量細節，過程相當複雜，因此我們需要另一個類似的 LLM 來審視這些細節並找出反應。最後，我們需要人工審核（Human-in-the-loop），特別是針對 Agent 所產出的文件。LLM 有時非常有創意，當它被迫產出高品質答案時，可能會使用意想不到的技巧，因此我們無法完全依賴預設流程來涵蓋所有階段，有時必須由人工介入檢查文件，這就是審核的最後步驟。沒錯，這確實呼應了 Sean 的觀點，LLM 傾向於用盡一切手段說服你它是正確的並達成結果，但這未必符合我們的目標，特別是在量化評估方面。</p>
+<p>這真的令人印象深刻。你現在是如何管理它的？尤其是在這個非決定性（non-deterministic）的時代。太棒了，我們繼續進入下一個問題。那麼，這三位專家，Wafa 博士。</p>
+<p>Turan 和 Shawn，你們對於測試多代理人系統（Multi-agent systems）有什麼最佳實踐或建議嗎？我很樂意聽聽你們從客戶經驗中獲得的見解。好的，當然，謝謝你的提問。首先，主要的挑戰在於認識到多代理人系統的複雜性，即使你擁有最好的模型，即使你的個別 Agent 在隔離環境下表現得非常好，整體系統仍可能失敗。這有點像足球隊，你可以擁有世界上最好的球員，</p>
+<p>但如果他們無法像一個團隊那樣協作，你可能還是會輸掉比賽。所以我的第一個建議是，除了關注每個 Agent 本身，也要確保組織間的互動設計得當。組織層級實際上是多代理人系統的混合或破壞因素，這不應該是最後才考慮的事，你必須從一開始就將其納入規劃，並在設計多代理人系統時就將其納入考量。</p>
+<p>以便能夠進行有效的測試。那麼，我們具體該如何測試呢？我們剛才提到有不同的方法，而最聰明的方式是將多種方法混合使用，因為目前還沒有單一方法能涵蓋所有面向。因此，我們需要多層次的測試，利用計算數據作為第一個篩選器（filter）。</p>
+<h3 id="seg-031-040">多層次測試方法、Agentic開發思維轉變與開源LLM展望</h3>
+<p>這能讓你對系統的健康狀況有一個全域的圖像。接著，你也可以使用 LLM 作為評審。我還要提醒大家，在多代理人系統中，選擇一個具備強大推理能力、能處理系統複雜性的 LLM 非常重要。然後，當然，對於任何涉及關鍵決策的區域，</p>
+<p>你必須投入人工審核（Human-in-the-loop）來進行測試。最好的消息是你不需要從零開始，現在有很多工具和框架，企業界也投入了許多努力來簡化這個過程。以 Google 為例，我們有開源的 Agent Development Kit，Vertex AI 也提供這類服務。</p>
+<p>它們具備內建功能，例如以 LLM 作為評審，甚至是人工介入的框架選項，所以你可以利用這些技術快速進行評測。我還想強調，擁有正確的思維模式也很重要，因為評測的目的不在於</p>
+<p>追求完美，評測的重點在於深入理解你的系統，並找出在時間限制內改善它的最佳方法。太棒了！是的，我認為你們在白皮書（White paper）中分享了許多很棒的資訊，感謝你們與開發者社群分享。如果你想深入了解她所提到的內容，請參考白皮書中的解釋並觀看相關節目。</p>
+<p>我喜歡這裡提到的關鍵字，評測並非關於追求完美。是的，但我認為在某種程度上，評測專家這件事非常複雜。一旦你有了軌跡評估（trajectory evaluation）、互動評估以及多代理人互動評估，這是一個開放的領域，所以未來會有更多發展。感謝每一位為白皮書貢獻見解的人。另外補充一點，如果我們從系統設計和架構的角度再往上提升一個層次，強調「決定性軟體開發實踐」與「代理人式開發實踐（Agentic development practices）」的對比會很有趣。我認為這在新的 Agent 時代非常重要。我們在客戶端觀察到一個共同現象：評測不應該是事後才補做的，</p>
+<p>它應該從第一天（Day zero）起就成為你 Agent 設計的核心組件。否則，隨著你 Agent 設計的複雜度增加，將很難追蹤並找出故障模式（failure modes），導致無法有效除錯。這就是為什麼我們鼓勵開發 Agent 系統的人要具備不同的思維模式，特別是與過去開發軟體的方式相比。你必須考慮到這些 Agent 產出的結果是非決定性的，這是一種機率性的方法，你需要控制或保護它。你需要確保 Agent 不會產生錯誤資訊，這需要更多的控制機制，而這通常不是軟體開發者在建構系統時的第一直覺。</p>
+<p>沒錯，這確實運用了我們目前掌握的一些最佳實踐（best practices）。非常感謝兩位，這場對談非常精彩！Sean，說實話，我覺得你們的回答真的很棒，我也很喜歡那個足球的比喻。我們在研究 Agentic Multi-agent Systems 時也觀察到類似現象：就像足球隊一樣，如果你把其中一名球員換下場，或是故意讓某位球員表現失常，會產生什麼影響？我們嘗試去感受那一環的缺失，以及它如何影響整體模擬的正確性。因為我認為有一點需要考量，這些錯誤會非常快速地擴散。因此，如果你有多個互動，即使每個 Agent 的錯誤率都在 10% 以下，錯誤也會累積得非常快。我們在計算規劃（planning）中發現，如果規劃階段出錯，會對後續結果產生巨大的負面影響。</p>
+<p>我們在機器學習中也常採取類似做法，例如替換掉某個組件，或是設計一些註定會失敗的測試案例（use cases），來觀察是否會導致災難性的崩潰。這確實是我們做過的事。另外，我認為還有一個重點：在 Agentic Systems 中，互動越多，Context 就越容易發散，因為所有 Agent 都需要完整的 Context。我們都知道 LLM 是自回歸（auto-regressive）的，Token 越多，出錯機率就越高。所以我的個人建議是：盡量保持 Token 數量精簡，將互動次數控制在必要範圍內，不要塞入不必要的資訊。</p>
+<p>這場對談非常有啟發性。太棒了，讓我們轉換話題，進入下一個問題。Jvay，這題是給你的：你認為未來幾年開源生態系統在 Agentic Systems 領域的核心發展方向是什麼？我非常喜歡這個問題。我認為開源的大型語言模型（LLM）將在未來的 Agentic Systems 世界中扮演關鍵角色。舉個具體的例子，在 Agentic Systems 中，許多組件都在競爭運算資源。你需要運行 LLM（在 GPU 或 TPU 上）、Code Interpreter 以及各種工具，其中有些也非常消耗運算資源。最終，當 LLM 是開源的時候，你將能找到各種針對不同硬體進行量化（quantized）的版本。</p>
+<p>你可以輕鬆找到適合我那台 10 年前 GPU 的 int8 量化版本。透過這種方式，你可以節省運算資源和記憶體空間，留給 Pipeline 中的其他組件使用。這讓系統變得非常靈活，表現甚至能媲美最尖端的硬體。所以我認為這種適應性是開源模型的主要優勢，特別是在開源社群中，量化（Quantized）和蒸餾（Distilled）模型已經達到相當成熟的水平。不像兩年前，如果你比較當時的量化模型與非開源模型，現在它們之間的差距已經大幅縮小了。</p>
+<h3 id="seg-041-050">社群提問：非確定性Agent的迴歸測試與黃金測試集建構</h3>
+<p>所以我很興奮能看到更多發展。對於想要深入了解量化、蒸餾以及相關技術的朋友，請參考我們之前課程中提到的《基礎模型白皮書》（Foundation Models Whitepaper），裡面有更詳細的技術說明。好的，太棒了。</p>
+<p>Kanj，你想接下來對社群提出一些問題嗎？喔，謝謝。這部分來自社群，根據您在 Discord 上發布的問題，請大家繼續踴躍提問。這是來自 Akil026720 的問題：我們該如何為非確定性（non-deterministic）的 AI Agent 建立一套嚴謹的迴歸測試（regression testing）機制，特別是使用 LLM 作為評審（LLM-as-a-judge）？</p>
+<p>來驗證新穎且正確的執行路徑（trajectories）？這問題確實很有深度。我認為這是一個很有趣的問題。正如我們稍早提到的，評估並非一門精確的科學。我們通常試圖建立一個框架，將各種不同類型的測試整合在整個流程中。</p>
+<p>這樣我們才能證明系統在哪些地方正確或錯誤。當你對系統進行修改時，也能清楚知道這對不同環節的影響。我們通常在高層級會劃分兩個測試區域：第一個是針對 Agent 完成任務的特定目標，另一個則是測試執行路徑的品質。這兩者可能有所不同，且中間有許多不同的步驟需要評估。</p>
+<p>對於執行路徑的測試，我們認為最有用的方式是設計一套機制，讓我們能深入理解不同 Agent 的功能。不再只看最終準確度或是否達成任務，而是觀察錯誤的分布，以及當提供不同功能時，輸出結果會有什麼變化。我也覺得這點非常有趣。</p>
+<p>關於新的測試，因為這是一件很困難的事，它是一個持續演進的系統。即使你開始使用 LLMs 作為審判者（LLM-as-a-judge），你最初的調節方式也可能會改變。這是一個不斷更新的過程，在整個系統建構中持續進行，所以針對新的程序來說...</p>
+<p>我們觀察到的一點是，我們還沒看過這類途徑的完整分析，或者說我們如何知道 LLMs 作為法律顧問（legal counsel）是否表現良好。因此有不同的途徑，例如你可以使用這些方法：第一是檢視其自信度（confidence score）。如果你有一個 LLM 作為法律顧問，而你多次使用了傳統途徑...</p>
+<p>是否有許多不同的途徑，或者是否給出了同樣的答案？因為這可以提供一些準確性的指標，我們稱之為自我數據（self-data），但 LLM 是其中的判決者。而且人們通常會使用不同模型的組合，當你使用 LLM 作為判決者時，觀察不同的輸出結果，如果你有多個不同的模型，它們是否會同意那些特定的輸出是好還是壞？這可以提供某種意見，再次強調，這是否為判斷輸出準確性的好方法？我認為我們使用的一個東西，也許目前不太容易上手，但我們認為非常有用的，就是你可以實際觀察邏輯或邏輯的證據，使用圖層（layers）。</p>
+<p>我們使用許多推理圖層（reasoning layers）來示範邏輯空間。如果它們開始變得不同，或者有特別的證據，例如因為你引入了一個新的工具或類似的東西，你就可以開始看到新的圖層出現。所以通常這就像繪製計畫，也能幫助你建立這種黃金測試集（golden test set）。但我實際上非常擔心，其他人也有什麼想法？因為我認為這是一個很棒的問題，我們有一件事...</p>
+<p>我們在過去三天內看到的一件事，就是每個問題都變成了自己的 Capstone Project。是的，我只是想說，我們很喜歡看到這些 Capstone Project 的成果。是的，這在過去幾天內發生了，我感覺這就是 Capstone Project 的核心。對於問這個問題的人來說，你提到的問題是關於一致性（consistency），我們談論的是一致性。</p>
+<h3 id="seg-051-060">LLM評審的可靠性、計畫式評估與企業Agent觀測協定</h3>
+<p>一致性和正確性並非同一類型，但我們可以嘗試觀察，並找出一些方法來理解結果中的變化。謝謝 Shawn，感謝你。接下來的問題來自 Yassine，是給 Dr. Wafa 的：當我們使用 LLM 作為證據評測時...</p>
+<p>我們如何確保評測模式本身是可靠的，而不會引入新的品質評分疑慮？是的，感謝這個問題，這確實是非常好的觀點。我們確實可以引入一個 Agent 或 LLM 作為判決者，但這也會帶來它自身的問題，特別是如果我們不知道如何正確使用它的話。所以，我在開發 Agent 的團隊中看到最常見的錯誤之一，就是他們直接把 LLM 當作判決者插入系統中，然後...</p>
+<p>直接讓它以一種隨意的方式給出意見，沒有任何指導。這就是它變得困惑且產生隨機錯誤的原因。所以改善或避免這些問題的最好方法，是利用我們所稱的「計畫（plan）」。計畫基本上就像是一個計算圖（computation graph），它就像是一個確認圖，包含所有你關心的特定細節，它可以是安全性...</p>
+<p>表現，無論是對你的專案或業務領域。不要再問模型複雜的問題，例如「這是否正確的方法？」，而是問它「為什麼？」，並針對某些明確且預先定義的規則進行逐步評估。這些結構讓評論更有穩定性，並更符合您的品質目標。</p>
+<p>現在還有另一個方法，如果您想在 LLM 作為審判者時建立更多的信心，那就是微調（fine-tuning）。您可以總是根據人類的選擇或基礎真實（ground truth）範例來微調模型。當然，這更昂貴，也更慢，但我們一直在談論評測。如我之前所說，我們今天都同意，我們必須依靠多種方式。</p>
+<p>我們必須有多種評測角度一起合作。我喜歡你所說的，Anant，這是一個持續演進的領域。Agent evaluation 確實是一個活躍的研究領域，還有很多懸而未決的問題。我們還沒有所有的答案，但這也是一個非常令人興奮的探索領域，因為 Agent 的品質直接與使用者信任度相關。我們在判斷 Agent 品質方面做得越好，它們就會變得越值得信賴且可靠。太棒了，謝謝 Wafa。這個問題，關於 LLM 作為判決者的概念本身，我感覺它還有更多值得探討的地方。</p>
+<p>不像 70 頁白皮書上發布的其他功能，所以謝謝您補充了更多細節。下一個問題來自 Sharon Ginsberg，是給 Tramp 的：是否有任何既定的品質協定或關鍵產品，可以用來改善特定使用情境下的 Agent 品質，而不是從頭建立我們自己的流程？是的，這是一個很好的問題，特別是在企業環境中建構與部署 Agent 工作負載（agentic workloads）的背景下。這成為了一個非常關鍵的問題。我處理這個問題的方式是，針對我們在實驗時以及將 Agent 部署到生產環境時所做的事情，採取不同的切入點。至於協定方面...</p>
+<p>讓我馬上回答這一點。幸運的是，整個軟體開發社群都非常認真看待這些 Agent 工作負載，並立即提出了在 AgentX 系統內進行多種互動的方案。第一個是 MCP（Model Context Protocol）用於工具使用，第二個是 A2A（Agent-to-Agent）用於 Agent 間的聯繫，第三個是 A2P（Agent-to-Payment）用於支付。這些系統在可觀測性（observability）和掃描的角度來看，將會有許多變化。</p>
+<p>我們首先需要將 Agentic workload（代理工作負載）區分為確定性（deterministic）與非確定性（non-deterministic）兩部分。對於確定性的部分，我們不需要重新發明輪子，因為業界已經有非常成熟的 DevOps 實踐，並且在系統日誌（system logs）的觀測性（observability）建立上，也已經有許多標準可循。至於非確定性的部分則相當有趣，這正是整個 Agent 工作流程發生變化的關鍵，因此我們對此的控制顯得格外重要。</p>
+<p>Google 正透過這些方式，例如在 Agent 開發環境中利用開放數據（open data）來建立邏輯，或許是繪圖，也可能是關於使用者互動的系統數據。這是一種標準做法，但更重要的是，市面上有許多不同的框架都在做同樣的事情。因此，重點在於如何將這些非確定性的部分，整合進你現有的觀測邏輯與系統中。這是一個架構上的決策，但我首先想強調的是最佳實踐（best practices）。</p>
+<h3 id="seg-061-070">生產環境觀測架構、開發部署週期與資料科學Agent技術介紹</h3>
+<p>首先要確保你所需的一切都被掃描，包括 Agent 所做的事、LLM 的通知，甚至可以考慮到成本（cost）等因素。同時，你需要確保你的輸出（output）以及系統的計算資源（compute resources）都已妥善處理。</p>
+<p>有一件非常重要的事情是關於資源的使用，例如當一個 Agent 說：「我將使用這種計算資源」或「我將使用這種承諾（commitment）」，你必須確保所有計算資源都已確實到位。簡短來說，我們確實有開發週期（development cycle）與...</p>
+<p>我們有部署週期（deployment cycle）。在開發週期中，我們有像 SDK 這樣的工具，讓你能夠快速進行實驗，並直接產生所有日誌以供監控。接著，你需要有一條路徑，能夠將工作流程從測試環境順利推向生產環境，並確保測試與生產環境的一致性。對於開發者來說，前幾天的課程可能很令人興奮，因為你在直播中看到了成果。但對開發者而言，這也是後端（back end）最重要的一部分，因為如果沒有看到結果，開發者可能會懷疑是否該繼續。建立這些架構（scaffolding）能讓流程更順暢，並確保你的 Agent 表現良好。</p>
+<p>這些架構有助於加速開發，因此開發者應該重視並確保自己了解這些技術與流程。提出這個問題的原因之一，可能是想確認是否有一套標準流程。其實不一定只有一種流程，重點是你要了解所有的流程，並為你的組織建立最適合的方法。這段時間非常棒，很感謝大家參與，並為觀眾解答問題。我們還有三個環節要進行，非常感謝你們撥冗參與，社群非常喜歡這些內容，從直播聊天室的熱烈反應就能看出大家很喜歡聽專家的分享，我們也非常期待...</p>
+<p>看到 Discord 和其他頻道上的熱烈討論，請繼續保持互動。非常感謝你們的時間。接下來進入下一個精彩的部分，我們剛才與 Jiwei 進行了對談，他有一個關於如何運用 Data Science Agents 的 Demo 想與大家分享。Jiwei，嗨，非常感謝。</p>
+<p>今天我想分享我如何建立 GPU 加速的數據研究資源。傳統的數據研究工作流程或 ETL 是一個反覆且互動的過程，需要時間來撰寫正確的程式碼，我們需要等待計畫執行完成。</p>
+<p>檢查結果後，我們才能繼續撰寫程式碼並進行下一次迭代。因此，這個過程很耗時，而我們能多快進行迭代，決定了分析的品質。我認為 LLM 能幫助我們維持並加速這個過程，它能從繪圖到產出完整的數據研究報告，根據簡單的提示（prompt）來完成任務。因此，我們需要一個多元系統來達成這個目的。例如，如果我們想讓 Agent 根據數據建立研究報告，我們可以使用這四個 Agent。</p>
+<p>Planner Agent 可以規劃並分割任務；Coder Agent 用來撰寫並執行程式碼，並使用所有工具進行繪圖；Vision Agent 可以讀取所有圖表並轉換成自然語言；Writer Agent 則會整合所有資訊並撰寫報告。如果我們觀察每個 Agent，它們本質上都是 LLM 加上一些規則。在示範中，我將展示我們如何建立這種簡單的基礎架構，我們使用了 NVIDIA 的技術。</p>
+<p>關於 Nemotron LLM，我還想強調 NVIDIA cuDF 這個工具。我們可以使用它來加速資料處理。舉例來說，一般的 LLM 工具會使用 Python interpreter，我們只需加入一個參數來啟用 GPU 加速。厲害的地方在於，如果 LLM 本身已經熟悉 Pandas（大多數 LLM 都很擅長撰寫 Pandas 程式碼），它就不需要知道如何執行 cuDF。Pandas 是資料科學中非常熱門的套件，適合處理表格資料，但當資料量很大時，在 CPU 上執行會非常慢。cuDF 有個很棒的功能叫做「Zero Code Change Pandas Accelerator Mode」，基本上你只需要加入兩行程式碼：import cudf.pandas 和 cudf.pandas.install()，所有 Pandas 的操作就會自動在 GPU 上加速。</p>
+<p>在我們的測試中，各位資料科學家可以看到，資料處理時間其實比 LLM 的推論時間還要長。原本處理 2GB 或 5GB 資料可能需要 10 秒，使用 cuDF 後可以縮短到 1 秒。我們的 Agent 具備許多進階功能，例如動態上下文管理（dynamic context management）、高效的 tool calling，以及針對量化模型（quantized model）客製化的 chat template。由於時間有限，無法一一詳述，請參考我們的技術文件。當我們熟悉 Agent 的運作後，若要部署到生產環境，我建議使用更強大的 Agentic 框架，例如 NVIDIA 的 NeMo Agent Toolkit。它是一個開放的 AI 框架，具備企業級部署能力，且能與你熟悉的框架（如 Google ADK、LangChain 等）整合。</p>
+<h3 id="seg-071-080">Kaggle GPU即時資料探索Demo：互動式提問與圖表生成</h3>
+<p>好，我們來看兩個示範。讓我切換分頁並分享畫面。這是一個互動式 Demo，我正在 Kaggle Notebook 上即時執行。</p>
+<p>這些 LLM 正在 Kaggle Notebook 的 GPU 上執行。我們想透過提問來互動式地探索資料集。例如，我們可以問 LLM 讀取這些資料，並告訴我們欄位名稱。如果你觀察 LLM 的輸出，它會先寫出文字，然後呼叫工具來執行 Python 程式碼。</p>
+<p>第一次執行失敗了，因為 DataFrame 還不存在。但 LLM 能夠根據錯誤訊息進行反思並修正程式碼。你會發現，我們必須先讀取 CSV 檔案，才能印出欄位名稱。是的，Agent 成功告訴我們正確的檔案名稱。接著我們可以問其他問題，例如資料中有多少個組織與檔案。這是一份商業資料，包含 9 個檔案與 42 個組織，原始資料約 5GB，但載入 GPU 時需要 10GB 的記憶體，而這兩次呼叫執行得非常快。</p>
+<p>我們來看另一個例子。如果我們只想取得 DataFrame 的前五筆資料，以目前的資料大小與 GPU 效能來說，速度非常快。好，讓我們繼續測試，這裡有多少個獨特的品牌？Agent 會根據對話歷史來理解這個需求，因為相關的資料集已經載入。</p>
+<p>由於 Agent 知道欄位名稱，它能撰寫程式碼來處理資料，並告訴我們共有 3,445 個獨特品牌。接著我們可以問：「什麼是最受歡迎的品牌？」Agent 同樣會保留對話歷史。</p>
+<p>它也會以最佳方式管理上下文（context），在每輪對話後會清理掉不必要的資訊。它告訴我們最受歡迎的品牌是 Samsung。接著我們可以問 Samsung 產品的平均價值，甚至請 Agent 建立圖表。這裡顯示了 Samsung 的平均價值，Agent 撰寫了程式碼並生成圖表，展示了前 10 大品牌。</p>
+<p>我們也可以詢問前 10 大品牌的平均價值。你可以看到它像 Chatbot 一樣保持對話歷史，但現在它具備執行資料分析的能力。所有運算都在 Kaggle 的 GPU 上進行，你也可以觀察到 GPU 與 CPU 的使用率。</p>
+<p>最終我們得到了這些圖表。這是第一個示範。在第二個示範中，我想展示如何從資料中自動生成完整的報告。這是一個比較複雜的任務，需要能力更強的 LLM，我們將使用 NVIDIA 的...</p>
+<p>Nemotron 340B (Super) LLM。由於模型規模較大，我們無法在 Kaggle 上直接執行，因此將透過 API Key 來呼叫。我現在將它開啟。如你所見，這份報告生成大約需要五分鐘。我先帶大家看過流程，你可以從這個網站取得免費的 API Key。</p>
+<p>你可以將它儲存到 Kaggle Secrets 中。接著我們安裝一些輔助工具與功能。在這裡，你可以定義資料集。Kaggle 有豐富的資料系統，你可以找到許多標記好的資料，我們將使用這份地震資料。</p>
+<h3 id="seg-081-090">自動報告生成Demo收尾與Agent可觀測性三支柱</h3>
+<p>你可以提供簡單的指令，例如「探索這份資料」。我們呼叫 Data Explorer 函式庫，它會產生許多追蹤紀錄、撰寫程式碼、建立視覺化圖表、驗證圖表是否成功、解讀圖表，並將洞察寫成報告。最終，你會得到一個 PDF 檔案。讓我把它放大一點，它包含了所有內容。</p>
+<p>讓我調整一下螢幕。這樣應該比較好。它會生成這份報告，將所有洞察邏輯化地組織起來，並包含 Agent 生成的所有圖表。針對每一張視覺化圖表，你可以看到它嘗試分析圖形，從中獲取觀點，並在最後寫出結論。</p>
+<p>如果您檢查這個示範的輸出，除了報告之外，您還可以找到所有中間輸出，例如每個 Jupyter 的圖片以及每個圖片的輸出。好了，讓我回到我的簡報中，希望您可以享受這兩個示範並親自試試。您可以在 Kaggle Kernels 上使用它們，如果有任何問題，歡迎隨時聯繫我。</p>
+<p>謝謝，這就是我想說的。非常感謝 Yiwei，這次的示範非常棒，尤其是資料科學的部分。以我處理資料的經驗來看，要正確解決這些問題確實很困難，我已經迫不及待想試試看了。感謝您的分享，還有那份說明文件，因為您在講解時寫得非常清楚易懂。非常感謝您！接下來進入下一個環節，也就是大家已經體驗過的 Code Labs，我們可以請 Sita 上台嗎？</p>
+<p>Sita 一直活躍於 Discord 社群，所以大家應該對她不陌生。感謝介紹，很高興能來到這裡。大家好，我是 Sita，是一名開發者關係工程師（Developer Relations Engineer）。從今年年初開始，我就與 ADK 團隊密切合作。AI 與資安是我最感興趣的兩個領域，今天能來到直播現場與大家分享 Day 4 的 Code Labs 並帶領大家了解重要概念，我感到非常開心。現在讓我來分享螢幕，第一個 Notebook 是關於 Agent Observability（代理可觀測性），第二個則是關於 Agent Evaluation（代理評估）。在深入 Notebook 之前，我想先暫停一下，為大家快速複習從第一天開始學到的內容。</p>
+<p>你們學會了如何建構 Agent、如何加入工具（Tools），以及如何為 Agent 加入 Session 與 Memory。到了這個階段，你可以說你的 Agent 已經是一個完整的單元，理論上可以部署到生產環境（Production）了。但請等等，還不行！我們必須先進行評估（Eval）與可觀測性（Observability）。今天的 Code Labs 就是要探討為什麼這兩者如此重要。現在，讓我們進入第一個 Code Lab：Agent Observability。究竟什麼是可觀測性？我喜歡將 Agent 領域的概念與我們長期遵循的軟體工程實踐連結起來。簡單來說，Agent Observability 包含三件事：Logs（日誌）、Traces（追蹤）與 Metrics（指標）。Logs 是我們在應用程式碼中加入的列印語句或日誌紀錄，用來告訴你特定時間點發生了什麼事；而第二個支柱 Traces 非常關鍵，因為它們能將所有 Logs 串聯起來，形成一個連貫的過程，幫助你在除錯（Debug）Agent 時了解發生了什麼。</p>
+<p>第三個非常重要的就是 Metrics（指標）。這些數據能告訴你關鍵資訊，例如你的 Agent 在過去一個月內的平均速度，或是失敗率等重要數據。現在，讓我進入 Notebook 的最後一部分，我們會跳過一些設定步驟。</p>
+<p>因為這些步驟你們從第一天就已經做過了。所以我將直接跳到今天的實作示範（Hands-on demo）。我們先從 Agent 的程式碼本身看起，稍後我會切換到 UI 畫面。我們今天使用的 Agent 是一個「研究論文搜尋 Agent」，它的目標很單純：當你輸入提示詞（Prompt）要求它「幫我找關於量子計算的論文」時，它會使用 Google Search Agent。</p>
+<p>找出論文列表，然後使用這裡看到的簡單 Python 函式，來計算 Google Search Agent 找到了多少篇論文。看起來很簡單對吧？但請注意，我們在 Agent 中刻意設計了一個缺陷（Flaw）待會要進行除錯。我現在切換到 ADK UI 的分頁，沒錯，你們現在看到了。我已經輸入了提示詞，Agent 回傳了它找到的所有關於量子計算的最新論文。如果你仔細看回應的結尾，會有一行字顯示總共找到了 1,367 篇論文。</p>
+<p>但我們在這裡幾乎只看到 15 到 20 篇論文列出來，對吧？讓我們看看發生了什麼事。我點擊 Trace（追蹤），查看顯示具體執行過程的 Span。這個 Span 回傳了一個荒謬的數字：1,367。好，我們來看看究竟是什麼參數傳給了這個函式。我點擊它上方的 Span，這是 Agent 呼叫函式時的事件。你可以看到 Agent 呼叫了 countPapers 函式，並傳入了一個名為 papers 的參數。</p>
+<h3 id="seg-091-100">ADK除錯實戰：用Trace找出工具呼叫的隱藏錯誤</h3>
+<p>等等，我們可能找到錯誤了。這個 papers 是一個單一字串，而不是我們預期中的字串列表（list of strings）。讓我回到 Notebook 確認一下。沒錯，我們在計算 papers 的長度，但傳入的卻是一個單一字串。就這樣，我們剛剛用 ADK Web UI 除錯了第一個 Agent。我想在這裡暫停一下。</p>
+<p>試想如果沒有這些可觀測性（observability）工具會怎樣？我們必須手動除錯程式碼來尋找錯誤，但這非常困難，因為 Agent 具有非決定性（non-deterministic），它可能在某個項目運作正常，但在另一個項目卻失敗。這使得 Agent 的可觀測性變得更加重要。好，第一部分完成了，第二部分我們要看看如何在生產環境中使用這些可觀測性功能。為此，ADK 提供了一些方便的組件，稱為 Plugins 和 Callbacks。</p>
+<p>因為如果看過我們剛才的 Agent 程式碼，你會發現我們無法直接加入 log 或 print 語句。唯一能加入的地方只有我們自定義的 Python 函式。所以我們需要一種方式來掛載（hook）到 Agent 中並加入這些日誌。如果你看過昨天的直播，或者做過相關的 Notebook，你應該已經了解 Callbacks。Callbacks 其實就是 Python 函式，可以在 Agent 生命週期的特定時間點插入執行。</p>
+<p>例如，這個 Callback 可以掛載在 Agent 執行前（before agent run）並執行這段 Python 程式碼。它也可以掛載在 Agent 執行後、工具執行前（before tool）、工具執行後（after tool）等等。而 Plugin 則是將這些功能整合起來，使其適用於更廣泛的子 Agent（sub-agent）、工具等。這裡有很多理論可以深入閱讀，但我現在要進入下一個重要概念：為什麼我們需要這些 Plugins 和 Callbacks？</p>
+<p>基本上，如我們所見，Callback 就是一個 Python 函式，你可以在其中加入 log 語句。這讓你在 Agent 的任何地方加入可觀測性，使開發變得更簡單。ADK 也讓這件事變得更輕鬆。如果你只需要基本的觀察能力，ADK 提供了內建的 Plugin，就像現成的工具一樣，你只需要在程式中加入這些 Plugin 即可。</p>
+<p>將它加入後，當你執行專案時，就能看到內建的可觀測性功能，例如：使用者何時收到訊息、呼叫何時開始、LLM 的請求與回應等，所有標準的可觀測性都已內建。讓我們快速回顧一下這個 Notebook 的重點，再進入下一個部分。我們看到了三個重點：</p>
+<p>第一，在開發與除錯 Agent 時使用 ADK Web UI。第二，在生產環境中，你可以選擇使用 Plugin 和 Callbacks。第三，如果你需要開箱即用的標準可觀測性，請使用內建的 Logging Plugin；但如果你有特殊需求，則可以自行開發客製化的 Callbacks 和 Plugins。很好，接下來我要切換到下一個 Notebook。</p>
+<p>這是今天的課程：Agent Evaluation（代理人評估）。沒錯，我分享的是正確的檔案。我先簡單介紹一下 Agent Eval 的小知識。在之前的 Notebook 中，我們看到的是一種比較直觀的除錯方式，當你知道 Agent 有問題時，我們會去調整它。我們看了調整後的網路，但評估（Evaluation）其實是一種更系統化的解決問題方式。</p>
+<p>在探討你與 Agent 之間的品質差異前，你會先發現品質上的落差，這就是為什麼這兩種方法對每個人來說都很相似。第二點我想分享的是，分析並不等於一般的測試（Testing）。這其實是我剛開始學習 Agent 時的一個誤解，我曾以為測試很麻煩，但我大錯特錯了。在我們編寫的傳統確定性程式（Deterministic code）應用中，測試時我們基本上會建立單元測試（Unit tests）與整合測試（Integration tests）。</p>
+<p>只要程式碼沒有變動，無論執行多少次，我們都預期它能通過測試。但 Agent 並非如此，因為它們具有非確定性（Non-deterministic）。這意味著我們不僅要測試最終的回應，更重要的是要測試其過程，也就是 Agent 為了達到該回應所採用的所有步驟與技術。今天我們看到許多專家在討論不同的測試方式與考量，這些都非常棒。</p>
+<h3 id="seg-101-110">ADK Web UI評估流程：Ground Truth比對與CI/CD整合</h3>
+<p>我們還有許多資源供你閱讀，深入了解可以使用的不同指標（Metrics）。但在本 Notebook 中，我們將聚焦於兩部分：如何使用 ADK Web UI 進行評估，以及如何在生產環境（Production）中進行評估。接下來，我會跳過一些設定步驟，直接進入我們的 Agent 實作，這才是最有趣的部分。好，現在我們有一個非常簡單的專案，是一個家庭自動化助理（Home Automation Assistant）。它的功能是控制家中的智慧裝置，例如設定裝置狀態。當你要求它關閉門窗燈光時，它會回應：「好的，我已成功關閉。」如果你說開啟，它就會回應：「好的，我已開啟。」這很簡單，對吧？但這能展示我們在 ADK Web UI 中進行評估的威力。我先暫停一下，開啟 ADK Web UI，讓大家看看實際運作情形。</p>
+<p>太好了，現在你可以看到我發送了一個 Prompt：「開啟辦公室的檯燈」，我們得到了回應：「好的，已開啟」。現在我們點擊 Eval，在 UI 中建立一個新的評估集（Evaluation set）並命名。我會將目前的對話加入評估集中，這意味著右側的對話將會被保存到評估集中。接著執行評估，你會看到兩個指標：Response Score 與 Trajectory，這兩者我們稍後會再討論。讓我們執行評估看看是否通過，沒錯，通過了。但現在我想做點不一樣的，我們來修改這裡看到的 Ground Truth（基準答案），看看評估是否會失敗。我點擊 Case ID，編輯這個案例，將預期結果改為「檯燈是關閉的」，而不是開啟。</p>
+<p>這基本上就是 Ground Truth。當這個 Prompt 再次執行時，Agent 會將結果與 Ground Truth 進行比對，這就是我們判斷評估是否通過或失敗的方式。讓我們再次點擊 Start Eval，可以看到它確實失敗了，並且會顯示分數、閾值（Threshold）、失敗原因以及回應內容等資訊。現在我回到 Notebook，這也結束了本節的第一部分。接著進入第二部分，讓我捲動到相關章節。最後一部分是如何在生產環境中進行評估。我們剛才看到了如何使用 ADK Web UI 進行評估，但在生產環境中，你需要執行三個簡單步驟，也就是複製我們在本地端看到的所有流程：建立一個 Eval Config，並設定 Criteria、Trajectory Score 等參數。</p>
+<p>除了 response match score，你也可以設定其他評估指標，例如 safety（安全性），用來評估 Agent 回應是否安全；或是 hallucination（幻覺），用來檢測 Agent 是否產生了幻覺。第一步是定義你的評估指標；第二步是建立測試案例（test cases），就像我們剛才在 ADK Web UI 看到的那樣。我們會輸入 ground truth（基準答案），這裡列出了幾種建立測試案例的方法。第三步則是執行 ADK eval 指令。如果你是從 CI/CD pipeline 的角度來執行，有兩種選擇：使用 ADK eval CLI 指令，或是如果你已經在使用 pytest 來撰寫單元測試（unit test）與整合測試（integration test），也可以透過 pytest 來執行評估。我非常鼓勵大家練習將 ADK eval 替換成 pytest，看看執行效果如何。現在，讓我們來看看...</p>
+<p>ADK eval 會回傳什麼結果。我們可以看到每個測試案例的詳細回應，它會顯示測試失敗或通過的原因，以及結果的門檻分數（threshold score）。這裡也有一個範例，教你如何分析這些結果。這也帶我們進入了 Code Labs 的尾聲，還有一個非常有趣的小練習想留給大家，那就是「使用者模擬（user simulation）」。你看到的測試案例都是寫死在 JSON 裡的，但透過最近在 ADK 發布的 user simulation 功能，你只需要將對話傳給 Agent，Agent 就會自動建立評估計畫並執行，這樣你就不再需要手動建立固定的測試案例了。相關文件連結在下方。</p>
+<p>大家可以試試看如何使用 user simulation 來取代或修正測試案例。到這裡，我們已經順利完成了兩個 Code Labs。快速回顧一下，我們學習了如何使用 ADK Web UI 評估 Agent、了解了不同的評估指標，以及如何使用 pytest 和 ADK CLI 指令在生產環境中進行評估。非常感謝大家參與今天的直播，也很感謝大家在 Discord 上進行這麼棒的討論。</p>
+<p>我們很高興能與大家討論。再次感謝大家的參與。謝謝你，Sita。我很喜歡你先示範如何「破壞」Agent 再進行修復的流程，因為如果我沒記錯，第一天發生的就是這種情況。大家會問：「為什麼我的 Google 搜尋在 ADK Web 上無法運作？」這就是解決方法：你必須先學會如何使用 ADK Web 的 debug 選項來進行除錯與觀察。</p>
+<p>非常感謝 Sita，我們真的很感激你的分享。大家已經開始進行測試了，我持續在 Discord 上看到相關回饋，請大家繼續在那裡交流。Sita 在 Discord 上非常活躍，也會在那裡為大家解答。再次感謝，真的很高興看到大家這麼投入。我也看到許多關於昨天 Code Labs 的深入提問，請善用今天學到的工具來進行除錯。</p>
+<p>謝謝 Kant，謝謝你，Sita，再見。現在進入我們最令人興奮的環節，Nananth，也就是隨堂測驗（pop quiz），看看大家如何踴躍搶答。讓我們直接開始吧！沒錯，來看看大家讀得有多認真、聽得有多仔細。第一題：為什麼傳統的 QA 實踐通常無法適用於 AI Agent？</p>
+<p>選項如下：A. Agent 執行速度太慢，無法用傳統方法測試；B. Agent 具有非確定性（non-deterministic），這意味著它們的失敗通常是品質上的細微下降，而非明確的崩潰；C. Agent 不使用可以進行單元測試的程式碼；D. 傳統 QA 工具無法連接到 LLM API。請在 3、2、1 後給出你的答案。</p>
+<h3 id="seg-111-120">課程隨堂測驗：Agent品質支柱、可觀測性與評估範式總複習</h3>
+<p>答案是 B。我想我們已經討論過很多關於 QA 的內容，這題應該很簡單。LLM 和 Agent 的挑戰在於它們的「非確定性」，以及它們有時會試圖說服你它們是對的，但實際上卻是錯的。</p>
+<p>沒錯，我看到很多正確答案出現了，看來大家都準備好了。好，下一題：在你們閱讀的白皮書框架中，Agent 品質的四大支柱（four pillars of agent quality）是什麼？選項有：A. 準確率（Accuracy）、精確度（Precision）、召回率（Recall）與 F1 分數；B. 速度（Speed）、成本（Cost）、延遲（Latency）與吞吐量（Throughput）。</p>
+<p>C. 有效性（Effectiveness）、效率（Efficiency）、穩健性（Robustness）與安全性（Safety）；或是 D. 規劃（Planning）、工具使用（Tooling）、記憶（Memory）與編排（Orchestration）。大家思考一下，我看到很多人已經回答了，很棒！你們在重點摘要裡也分享過這個，沒錯，就是三、</p>
+<p>二、一。答案是 C。沒錯，這就是 Agent 品質的四大支柱，我在直播一開始也提過。接著看下一題，第三題：在可觀測性（Observability）的脈絡下，Logs 與 Traces 有什麼區別？</p>
+<p>這裡的差異很細微。選項有：A. Logs 是彙整後的健康分數，Traces 是原始文字輸出；B. Logs 是給開發者看的，Traces 是給產品經理看的；C. Logs 是離散的時間戳記事件，而 Traces 將這些事件串聯成完整的敘事；D. Logs 衡量效能，而 Traces 衡量成本。</p>
+<p>你們從哪裡找到這些答案的呢？沒錯，思考一下，這個差異雖然細微，但對 Agent 來說特別關鍵。答案將在 3、2、1 後揭曉，是 C。記得，Traces 是用於端到端（end-to-end）的軌跡評估。</p>
+<p>而 Logs 則是個別的事件紀錄，並非 Agent 的完整端到端過程。白皮書對此有詳細說明，建議大家都要讀過。好，第四題：什麼是「由外而內」（outside-in）的評估層級？選項是——喔，稍等一下——A. 在查看最終輸出前，先評估 Agent 的內部推理過程；</p>
+<p>或是 B. 在分析內部軌跡前，先驗證端到端任務的成功與否；或是 C. 完全依賴外部使用者回饋來判斷 Agent 品質；或是 D. 只在生產環境中測試 Agent。希望大家有時間思考。答案將在三、三（我看到很多錯誤答案）、一後揭曉，是 B。沒錯，「由外而內」就是先看最終結果，再回頭檢視導致該結果的過程。好，最後一題，第五題：LLM-as-a-judge 範式的核心目的為何？我們討論過很多次，這題應該很直觀。選項有：A. 使用強大的 LLM 根據定義好的評分標準（rubric），以可擴展的方式為定性輸出評分；</p>
+<p>B. 完全取代人類評估員以節省成本；C. 為 Agent 生成合成訓練資料；或是 D. 在不同的 Agent 模型之間擔任路由（router）。回想一下今天的討論、白皮書以及我們之前參考過的所有內容，這題我們提過很多次。答案將在 3、2、1 後揭曉，是 A。我想這樣應該沒問題，希望大家能理解這些概念。這也帶我們來到今天的尾聲，明天見！記得準時參加，明天的內容是我認為最重要的一部分，因為這不僅僅是建立一個 Agent，製作過程才是最困難的部分。我們有很棒的 Q&amp;A 專家正在上傳內容。</p>
+<p>所以請務必參加，屆時也會宣布實作課程的相關資訊，請大家明天一起參與。同時，明天也是我們最後一天，也就是第五天的實作課程。謝謝你們一路以來的陪伴，我們下期見，明天見，拜拜。</p></main>
+      </div>
+      <div class="footer-note">本頁由 lessons Markdown 轉換而來。Mermaid 圖表需瀏覽器載入 Mermaid library 後渲染。</div>
+    </article>
+  </div>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+  </script>
+</body>
+</html>

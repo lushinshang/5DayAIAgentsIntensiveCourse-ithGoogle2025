@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY 5 Livestream - Production Agents and Capstone</title>
+  <style>
+:root{
+  color-scheme: light;
+  --bg:#f7f4ed;
+  --paper:#fffdf8;
+  --ink:#22201c;
+  --muted:#5a534a;
+  --line:#e3dccf;
+  --accent:#2563eb;
+  --accent-soft:#e8f0ff;
+  --code-bg:#1f2937;
+  --code-ink:#f8fafc;
+  --table-head:#f1eadc;
+  --shadow:0 18px 48px rgba(63,50,33,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34rem),
+    linear-gradient(180deg,#fbf8f1 0%,var(--bg) 36rem);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;
+  line-height:1.72;
+  letter-spacing:0;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-shell{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  color:var(--muted);font-size:14px;margin-bottom:24px
+}
+.back-link{font-weight:700}
+.article{
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(227,220,207,.8);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero{
+  padding:48px 48px 30px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,240,255,.72));
+}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+  color:#1d4ed8;font-size:13px;font-weight:700;margin-bottom:18px
+}
+h1{
+  max-width:860px;margin:0;
+  font-size:clamp(2.2rem,5vw,3.45rem);
+  line-height:1.12;
+  text-wrap:balance;
+}
+.meta{margin-top:16px;color:var(--muted);font-size:15px}
+.layout{padding:32px 48px 54px}
+.content{max-width:760px;width:100%;margin:0 auto}
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;
+  border-bottom:1px solid var(--line);
+  padding:0 0 18px;margin:0 0 28px;font-size:14px
+}
+.toc-title{display:none}
+.toc a{white-space:nowrap;color:var(--muted);padding:6px 12px;border-radius:999px;background:#f2eadf;line-height:1.35}
+.toc a:hover{color:var(--accent);background:var(--accent-soft);text-decoration:none}
+h2{font-size:1.72rem;line-height:1.28;margin:2.2em 0 .7em;padding-top:.2em;text-wrap:balance}
+h3{font-size:1.22rem;margin:1.65em 0 .45em;color:#37322b}
+p{margin:0 0 1.05em}
+ul,ol{padding-left:1.35em;margin:0 0 1.1em}
+li{margin:.28em 0}
+blockquote{
+  margin:1.2em 0;padding:14px 18px;border-left:4px solid var(--accent);
+  background:#f5f8ff;color:#383f4a;border-radius:0 10px 10px 0
+}
+code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:.92em;background:#eee8dc;padding:.16em .36em;border-radius:5px
+}
+pre{
+  overflow:auto;background:var(--code-bg);color:var(--code-ink);
+  padding:18px;border-radius:12px;line-height:1.55;font-size:14px
+}
+pre code{background:transparent;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;min-width:8rem}
+th{background:var(--table-head);text-align:left}
+.mermaid-card{
+  margin:1.4em 0;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:#fff;overflow:auto
+}
+.mermaid-card .caption{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.mermaid{min-width:560px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.footer-note{padding:22px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:#faf6ee}
+@media (max-width:900px){
+  .site-shell{padding:16px 12px 36px}
+  .hero{padding:34px 24px 24px}
+  .layout{padding:26px 22px 40px}
+  .content{max-width:none;margin:0}
+  .mermaid{min-width:0}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← 課程目錄</a>
+      <span>5-Day AI Agents Intensive Course with Google</span>
+    </div>
+    <article class="article">
+      <header class="hero">
+        <div class="eyebrow">AI Agents 教材 HTML 版</div>
+        <h1>DAY 5 Livestream - Production Agents and Capstone</h1>
+        <div class="meta">來源 Markdown：DAY 5 Livestream - Production Agents and Capstone.md</div>
+      </header>
+      <div class="layout">
+        <nav class="toc" aria-label="章節導覽"><div class="toc-title">章節導覽</div><a href="#學習目標">學習目標</a>
+<a href="#一句話總結">一句話總結</a>
+<a href="#這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</a>
+<a href="#核心觀念">核心觀念</a>
+<a href="#課程重點整理">課程重點整理</a>
+<a href="#mermaid-概念圖">Mermaid 概念圖</a>
+<a href="#mermaid-流程圖">Mermaid 流程圖</a>
+<a href="#實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</a>
+<a href="#常見誤解與正確觀念">常見誤解與正確觀念</a>
+<a href="#字彙表">字彙表</a>
+<a href="#導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</a>
+<a href="#小練習與思考題">小練習與思考題</a>
+<a href="#本堂課檢核清單">本堂課檢核清單</a>
+<a href="#來源與處理紀錄">來源與處理紀錄</a>
+<a href="#逐字稿中文翻譯">逐字稿中文翻譯</a></nav>
+        <main class="content">
+<h2 id="學習目標">學習目標</h2>
+<ul>
+<li>理解本堂課在「5-Day AI Agents Intensive Course with Google」中的位置。</li>
+<li>掌握 端到端專案、部署策略、Capstone、持續改善 的核心概念。</li>
+<li>能把課程觀念轉成台灣 AI/資訊現場可用的設計檢查項目。</li>
+</ul>
+<h2 id="一句話總結">一句話總結</h2>
+<p>收束五天課程，連接前面所學到的工具、記憶、評測與部署，形成可落地的 Agent 專案觀。</p>
+<h2 id="這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</h2>
+<p>本堂課連接「模型如何推理」與「系統如何可靠執行」。對新手而言，最重要的是不要把 Agent 只理解成會聊天的模型，而要理解成由模型、工具、上下文、記憶、評測與治理共同組成的任務型系統。</p>
+<h2 id="核心觀念">核心觀念</h2>
+<ul>
+<li><strong>端到端專案</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>部署策略</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>Capstone</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>持續改善</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>資安觀點</strong>：把 capstone 當成真實系統演練：從資料、工具、權限、日誌到 incident response 都要被設計。</li>
+</ul>
+<h2 id="課程重點整理">課程重點整理</h2>
+<ul>
+<li>Agent 的價值來自多步驟任務處理，不只是單次文字生成。</li>
+<li>工具、記憶與上下文會擴大能力，也會擴大攻擊面與治理需求。</li>
+<li>正式環境需要評測、監控、權限控管、人類確認與失敗復原。</li>
+<li>學習本課時，應把每個概念放回「目標 -&gt; 規劃 -&gt; 工具 -&gt; 觀察 -&gt; 修正」的迴圈中理解。</li>
+</ul>
+<h2 id="mermaid-概念圖">Mermaid 概念圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">mindmap
+  root(Agent 學習地圖)
+    端到端專案
+      觀念釐清
+      實作限制
+    部署策略
+      工程取捨
+      安全邊界
+    品質治理
+      評測
+      監控
+      稽核
+</div></figure>
+<h2 id="mermaid-流程圖">Mermaid 流程圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">flowchart TD
+  A[使用者目標] --&gt; B[模型理解任務]
+  B --&gt; C[上下文與記憶整理]
+  C --&gt; D{需要工具嗎}
+  D -- 是 --&gt; E[工具呼叫與權限檢查]
+  E --&gt; F[取得觀察結果]
+  D -- 否 --&gt; G[產生回應或計畫]
+  F --&gt; H[評估結果是否足夠]
+  H -- 不足 --&gt; B
+  H -- 足夠 --&gt; I[輸出並留下紀錄]
+  G --&gt; I
+
+  classDef goal fill:#e8f0ff,stroke:#2563eb,color:#1d4ed8,stroke-width:2px
+  classDef process fill:#fff7e6,stroke:#d97706,color:#92400e,stroke-width:1px
+  classDef decision fill:#fef3c7,stroke:#d97706,color:#92400e,stroke-width:2px
+  classDef tool fill:#dcfce7,stroke:#16a34a,color:#166534,stroke-width:2px
+  classDef output fill:#f3e8ff,stroke:#9333ea,color:#6b21a8,stroke-width:2px
+
+  class A goal
+  class B,C,F,G process
+  class D,H decision
+  class E tool
+  class I output
+</div></figure>
+<p class="meta">圖例：<strong style="color:#1d4ed8">藍＝目標/輸入</strong>・<strong style="color:#92400e">橘＝推理與決策</strong>・<strong style="color:#166534">綠＝工具呼叫與權限檢查</strong>・<strong style="color:#6b21a8">紫＝輸出與紀錄</strong></p>
+<h2 id="實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</h2>
+<p>在企業、政府或 SOC 情境中，Agent 通常會碰到內部知識庫、票務系統、雲端資源、弱掃報告、端點紀錄或 SIEM 查詢。這些工具一旦接上 Agent，就必須把資料分級、權限控管、操作稽核與異常告警列為設計的一部分。</p>
+<h2 id="常見誤解與正確觀念">常見誤解與正確觀念</h2>
+<table>
+<thead>
+<tr>
+<th>常見誤解 ❌</th>
+<th>正確觀念 ✅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型夠強就等於 Agent 可靠</td>
+<td>Agent 可靠性來自模型、工具、流程、評測與治理的整體設計</td>
+</tr>
+<tr>
+<td>工具越多越好</td>
+<td>工具越多，越需要最小權限、明確 schema、測試與監控</td>
+</tr>
+<tr>
+<td>記憶越完整越好</td>
+<td>記憶要可控、可刪、可追溯，不能無限制累積敏感資訊</td>
+</tr>
+</tbody>
+</table>
+<h2 id="字彙表">字彙表</h2>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+<th>資安/工程語境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>代理程式 / 智慧代理</td>
+<td>具備目標、推理、工具使用與迭代能力的 AI 系統。</td>
+<td>可視為能代表使用者或服務帳號操作外部系統的軟體元件。</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>會話</td>
+<td>一次互動或任務過程中的狀態容器。</td>
+<td>需要明確生命週期與使用者隔離。</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>記憶</td>
+<td>跨回合保存可重用資訊的機制。</td>
+<td>要設計保留期限、刪除、分類與存取控制。</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>檢索增強生成</td>
+<td>先檢索相關資料，再讓模型基於資料回答或行動。</td>
+<td>檢索來源要可驗證，並防範文件型 prompt injection。</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>模型上下文協定</td>
+<td>Model Context Protocol，用一致介面連接 AI 應用與外部資料、工具、工作流。</td>
+<td>降低整合成本，也引入 MCP server 信任、權限與供應鏈風險。</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>評測</td>
+<td>用資料集、指標與測試流程衡量 Agent 表現。</td>
+<td>應包含越權、注入、資料外洩與工具誤用測試。</td>
+</tr>
+<tr>
+<td>API key</td>
+<td>API 金鑰</td>
+<td>呼叫雲端模型或服務的憑證。</td>
+<td>不可寫死在公開 Notebook 或原始碼中。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</h2>
+<ul>
+<li>Google ADK 文件已把 Agent 開發延伸到 Python、TypeScript、Go、Java、Kotlin，並強調 graph workflows、multi-agent workflows、evaluation、observability、safety and security。</li>
+<li>MCP 已成為連接 AI 應用、資料來源、工具與工作流的重要開放協定；它降低整合成本，但不能取代授權、審計與工具信任管理。</li>
+<li>正式環境 Agent 應把日誌、指標、追蹤資料、工具呼叫紀錄、人類核准紀錄視為必要設計，而不是上線後才補。</li>
+<li>資安補正：prompt injection、tool poisoning、資料外洩、越權工具呼叫與供應鏈風險，應納入 Agent 評測資料集。</li>
+</ul>
+<h2 id="小練習與思考題">小練習與思考題</h2>
+<ul>
+<li>請用三句話說明本堂課最重要的 Agent 觀念。</li>
+<li>如果把本堂課概念用在 SOC 分析助理，哪些工具可以開放？哪些動作必須人類確認？</li>
+<li>請設計一個會失敗的案例，說明缺少評測或權限控管會造成什麼問題。</li>
+</ul>
+<h2 id="本堂課檢核清單">本堂課檢核清單</h2>
+<ul>
+<li>[ ] 我能分辨模型、工具、上下文、記憶與編排層的責任。</li>
+<li>[ ] 我能說明本堂課至少三個專有名詞的中英文。</li>
+<li>[ ] 我能指出一個 Agent 實作時的資安風險。</li>
+<li>[ ] 我能把課程內容對應到 Mermaid 流程中的某個節點。</li>
+</ul>
+<h2 id="來源與處理紀錄">來源與處理紀錄</h2>
+<ul>
+<li>來源主題：<code>DAY 5 Livestream - 5-Days of AI Agents Intensive Course</code></li>
+<li>使用檔案：<code>DAY 5 Livestream - 5-Days of AI Agents Intensive Course.json</code>、<code>DAY 5 Livestream - 5-Days of AI Agents Intensive Course.srt</code>、<code>DAY 5 Livestream - 5-Days of AI Agents Intensive Course.tsv</code>、<code>DAY 5 Livestream - 5-Days of AI Agents Intensive Course.txt</code>、<code>DAY 5 Livestream - 5-Days of AI Agents Intensive Course.vtt</code></li>
+<li>結構化段落數：1423</li>
+<li>導讀段落數：147</li>
+<li>
+<p>代表性原文摘錄：</p>
+</li>
+<li>
+<p>大家好，我是Kansh，我是AI Agents Intensive Course的五天的主持人。</p>
+</li>
+<li>我与Anand Navalgiriya在这里，Anand，你为什么不说嗨？</li>
+<li>大家好，我是Kansh的主持人，这是这个课程的创建者，</li>
+<li>我期待今天第五天的最后一个课程，最后一个课程。</li>
+<li>谢谢Anand。</li>
+<li>今天是AI Agents Intensive Course的五天的最后一个课程。</li>
+<li>这是一个很棒的旅程</li>
+<li>我们看到了您所有的</li>
+</ul>
+<h2 id="逐字稿中文翻譯">逐字稿中文翻譯</h2>
+<blockquote>
+<p>說明：本段放在每堂課 Markdown 最後。來源為同名 <code>.txt</code> 逐字稿，已使用 Gemini Flash Lite 依上下文批次翻譯為台灣常用繁體中文；必要專有名詞保留中英並用。模型：<code>gemini-3.1-flash-lite</code>。</p>
+</blockquote>
+<h3 id="seg-001-010">課程開場致謝與生產化白皮書概覽</h3>
+<p>大家好，我是 Kansh，是 AI Agents Intensive Course 五天課程的主持人。我與 Anand Navalgiriya 在這裡，Anand，你不跟大家打個招呼嗎？大家好，我是 Kansh，這是本課程的創辦人，我很期待今天第五天，也就是最後一天的課程。謝謝 Anand。今天是 AI Agents Intensive Course 五天課程的最後一天，這是一段很棒的旅程，我們看到了大家非常厲害的提問與回饋。</p>
+<p>在所有社群平台上，我們真心感激，這是一個社群。正如我們之前所說，這次活動在幾個月內動員了數百名志工（volunteer）才得以實現。我特別想感謝在過去幾個月內...</p>
+<p>在過去幾個月裡不懈努力的夥伴們。Kinder Parrot，如果沒有妳，我們真的不知道該怎麼辦，感謝妳在行銷與協助我們站上舞台的付出；Brenda Flynn，妳是理性與決策的推手，也負責整個專案的管理；Prolong Lin，感謝妳帶領 Code Labs，確保所有細節都安排妥當，讓大家有流暢的體驗；Anand，作為這次活動的創辦人與領導者，總能給我們帶來驚喜。這是一段很棒的旅程，如果沒提到 Sarah Wally 就太失禮了，感謝妳負責現場物流與確保流程順暢；最後但同樣重要的是 Ray Harvey，感謝妳在白皮書（white papers）、Code Labs 與溝通協調上的全面管理。謝謝，謝謝，真的非常感謝。相信到現在，你們已經了解...</p>
+<p>我們投入的密集工作與各項準備。提醒大家，有些學員問到課程結束後是否還能觀看，是的，影片將會發布在我們之前提到的頻道上，這絕對是讓我們能完成這項計畫的關鍵。Anand，你有什麼要補充的嗎？是的，謝謝大家。感謝你的介紹，沒錯，我很期待。希望大家在討論這些議題時能有所收穫。我也想鼓勵所有負責人，包括 Allison Wagenfeld、Ricky Robinette、Will Grannis、Saurabh Tiwari、Brian Delahunty、Michael Kolig，</p>
+<p>以及所有其他負責人與支持我們的夥伴，即使沒有一一唱名，也非常感謝大家。謝謝你們。這些主持人在這五天過程中，特別要感謝 Brenda 協助我們隨時掌握進度，確保溝通管道暢通。非常感謝。正如我們稍早提到的，關於 AI Agents 有很多可以討論的，我們設計這門課程時，特別考慮到大家如何上手、如何開始實作，以及立即應用工程技巧。現在我們來到第五天，</p>
+<p>要來談談產品化（Production）。Anand，你為什麼不參與第五天課程的評論呢？完美，感謝 Kansh。所以大家，</p>
+<p>很高興你們堅持到這裡。今天我們要談的是產品化。過去四天，大家設計了專業的 AI Agents，運用了工具（tools）與記憶（memory），並學習如何進行選擇。現在我們面臨最後的挑戰，也就是如何跨越從你在 Kaggle Code Labs 建立的本地原型（local prototype），到打造一個安全生產環境系統（production system）之間的鴻溝。</p>
+<p>第五天的白皮書《Prototype to Production》以及對應的 Code Labs，就是你跨越這最後一哩路（last mile gap）的操作指南，而這往往佔了實際工作量的 80%。白皮書從人員與流程的角度出發，解決了專業角色必須面對的問題，從 AI 工程師設計防禦機制，到平台團隊負責執行與維運。白皮書的核心團隊在這一部分著重於 CI/CD 與測試區域，我建議大家詳細閱讀，在我看來非常有趣。這很簡單但強大：沒有任何 Agent 版本在未經過以下流程前應該進入生產環境：</p>
+<p>必須自動通過嚴格的評估套件（evaluation suite），以證明其品質與安全性。我們涵蓋了安全的發布策略，例如金絲雀部署（canary deployments），從 1% 的使用者開始，以及藍綠部署（blue-green deployments），以最小化影響範圍（blast radius），並在發生問題時能立即回滾（rollback）。一旦上線，你需要建立一個持續觀察、行動與演進的循環，利用即時監控來觸發立即修復，例如斷路器（circuit breaker）機制，在工具失效時發揮作用，並將洞察回饋給開發端以進行長期優化。白皮書最後探討了如何超越單一 Agent 的規模，使用我們稱為 Agent-to-Agent (A2A) 的協定，建立協作生態系統，讓 Agent 可以發現專業的同儕並委派複雜的目標。以上就是白皮書的總結，對於那些還沒有機會閱讀的人...</p>
+<p>若想完整閱讀，我建議先從 NotebookLM 生成的 Podcast 摘要開始。接著，若你有興趣，可以將該論文載入 NotebookLM 並進行提問，同時利用心智圖（Mind Map）來導覽，並透過影片與音訊總覽來互動式地閱讀這份白皮書。好的，Conch，接下來交給你主持精彩的 Q&amp;A 環節。謝謝 Anand，這份論文的優點之一是非常精簡，大家很容易就能掌握重點，很期待接下來的討論。現在進入本次環節的重頭戲——Q&amp;A。我們可以請 Will、Saurabh、Socrates、Karthik、Elia 和 Sarah 上台嗎？謝謝大家，感謝各位在百忙之中抽空回答問題，社群成員們一直很期待這次直播。</p>
+<h3 id="seg-011-020">與談人自介與推理能力對速度取捨</h3>
+<p>我們看到了大家互動的過程，他們非常感謝您的參與。非常感謝各位來到這裡，要不要先簡單自我介紹一下？我們從 Elia 開始吧，你在我的螢幕上是第一個。謝謝 Conch，很高興見到線上的各位。我是 Elia，是 Cloud AI 的電子郵件專家，主要協助開發者客戶將 AI Agent 導入生產環境。</p>
+<p>同時也是這份白皮書的作者之一。沒錯，大家可以試試他的 Agent Starter Pack，非常實用，我相信你們會喜歡這個產品。謝謝，Will，換你了。好的，很榮幸能參與。大家好，我是 Will，是 Google Cloud 的 CTO。非常興奮能參與這場 Agent Intensive 的第五天課程，也要向所有籌備這次活動的人致敬，內容真的很棒，很榮幸能在此。謝謝，非常感謝。Sarah，換你了。嗨大家好，很高興能參與，也謝謝所有線上收看的觀眾。我們正與各位一同經歷這段很棒的旅程。我負責 Cloud AI 部門，包含 Vertex AI、Colab、Kaggle 以及其他幾項業務。</p>
+<p>順帶一提，我也是這門課程的追隨者，因為我的孩子們也在跟著學，所以我也有在看。我們很喜歡這門課，也會提供一些坦率的回饋。沒錯，他們獲得的是專家級的建議。這太不公平了，我們有內線消息。</p>
+<p>好的，Socrates，請說。大家好，我是 Google Cloud 的 Gen AI Black Belt。我協助企業客戶將數以百計的 AI Agent 導入生產環境。我的專長涵蓋 MLOps 以及整個 Ops 領域，很高興今天能來幫忙。還有我最喜歡的一位創業家。</p>
+<p>還有前兩位，謝謝你們來到這裡。我們在直播中看到，自從二月份發布以來，Discord 社群裡已經有兩百多人一直在提問，我們很興奮能看到大家今天的參與。Anand，要不要先開始？謝謝 Conch。</p>
+<p>很興奮能問 Saurabh 這個問題。Saurabh，你認為在模型中，更重要的是深入的推理能力（Reasoning Capability），還是極致的運算效率與速度，以便能即時處理市面上多元的應用需求？這是一個很棒的問題。我認為在高層次上，這兩者都很重要。</p>
+<p>這取決於應用程式。如果從理論角度來看，推理能力必須非常強，讓模型能做出正確的選擇。在專業應用程式中，當模型面對不確定的結果時，該如何採取行動？</p>
+<p>如何決定路徑等等，這些都很重要。但在許多應用程式中，如果延遲（Latency）不夠低，可能就無法實際運作，因為使用者通常不願意等待太久。所以我認為這是一個需要權衡的過程。讓我補充一下研究的方向：隨著基礎模型（Foundation Models）不斷進步，許多推理過程變得更加輕量化，因為系統內部已經處理了許多邏輯選項。所以隨著我們持續推進，你會看到……</p>
+<p>許多任務所需的推理量將會減少。這讓我們能處理更複雜的任務，例如，以前你可能與三個協作者合作，現在你可以同時與 5 個、15 個甚至 50 個協作者共事。我們的目標很高，我們預見一個 AI Agent 能夠在許多複雜結構中運作的世界。</p>
+<p>另一方面，從實踐者的角度來看，當我們在建立 AI Agent 時，必須盡可能簡化任務。如果我們能將任務拆解並組合在一起……</p>
+<h3 id="seg-021-030">多代理層級化與評測信任架構</h3>
+<p>而不是試圖打造一個什麼都能做的超級 AI Agent，這將有助於提升系統的延展性與品質。太棒了，謝謝 Saurabh，這真的很感人。</p>
+<p>理論並非只存在於模擬中，現在我們有了理論，且著眼於長遠。我們回到了「慢思考（Slow Thinking）」的循環，人生就是循環，AI Agent 也是如此。關於 Agent 的子代理（sub-agents）機制很有趣，因為在第一天時，有人問過一個問題：</p>
+<p>「如果我有一個擁有 50 個工具的 Agent 會怎樣？」這確實是當時提出的問題。事實上，觀察目前的商業系統，我們發現許多開發者在構建 Agent 時，起初可能只用一兩個工具作為玩具範例（toy example），但很快地，隨著這些 Agent 開始執行他們預期的任務，其預期達成率也會隨之上升。</p>
+<p>接著人們開始加入更多的工具，這基本上就變成了挑戰。如果你要導入 50 或 100 個工具，就需要某種層級（Hierarchy）或組織架構來協助。我們需要將組織與多代理系統（multi-agent systems）處理得像微服務（microservices）一樣，原因與我們組織微服務時相同：</p>
+<p>就是為了將問題複雜度降到最低。是的，但我認為關於政府缺乏能力的部分不一定正確。對於 Agent 來說，你可能需要與政府分享權限，但除此之外，絕對沒錯。對於模擬設計來說，這非常棒。</p>
+<p>謝謝，謝謝大家參與這場有趣的討論。好，我們進入下一個問題。這個問題是給你的，Bill。你目前在企業工程中，看到技術層面執行企業級應用時最大的障礙是什麼？另外，你認為該如何解決這些問題？</p>
+<p>當然。在本週的 Agent Intensive 課程中，其實涉及了一個理論，就是使用 E-VALS 作為品質評估架構，在企業正式執行前進行驗證。我認為可以合理地說，以目前的工程狀態來看，人類本身就是企業執行時的評估架構。所以我看到的是：</p>
+<p>一個我們在架構上有如此多資源的世界。你知道，正如 Saurabh 所談到的信心架構（confidence architecture），在各個組織與開發團隊之間，越來越多資源需要進入生產環境，它們將會相互執行。你甚至會有資源在執行過程中呼叫其他資源，這將會非常難以維持人類的專注。</p>
+<p>以及人類對預測的連結。因此，我所看到的技術趨勢，真正集中在這種持續性的資源測試，以及如何形成評估機制。讓我看看，我認為你必須從整個組織的關係來考慮。在任何一定規模的組織中，大約 80% 的使用案例或投資人員的應用程式屬於低風險、較小規模，且屬於內部流程，是使用者完全不需要去觀察的東西。</p>
+<p>所以，我看到一個世界，投資人員的評測能夠支援觀察能力與信任原則。你知道，Saurabh 和團隊進入我們的 Cloud 與 AI 平台，今天你可以擁有這些，然後你會有模擬與離線（offline）Agent 的改善。這些計畫中的 Agent 是 AI 測試人員的進化，AI 測試人員將會讓這些低風險的應用更快、更自動地進入生產環境。這會給每個人更多信心，並提升速度。這種大型專案與人員架構正在進行試驗，但最複雜且高風險的執行，將會成為 CTO、CIO、CISO 等企業領導者的焦點。</p>
+<h3 id="seg-031-040">代理市集信任機制與身份委派安全</h3>
+<p>他們會被視為工程師，因為他們有時間真正去探索這些更複雜或可能更高風險的資產。因此，我所提到的這種架構原則已經在 Google Cloud 與資產平台上部署，例如 Cloud Trace 與 Sessions，這些都能讓你預測這些 EVAL 評估結果，然後你可以使用無法實現的評估行為，將這些全部混合在自動化的反應機制中。當你真正成功建立這些 AI 評估器，隨著時間推移，它們會更有能力，這將能運用探索模型與這些圖表涵面，而另一方面，那才是關鍵。</p>
+<p>發布 Agent 本身確實存在風險，特別是針對特定使用案例的邊界條件（boundaries），這對現在每一位領導者與組織來說都是實作上的考量。部署 Agent 很驚人，特別是在小夥伴、大夥伴或企業之間，不同的人都在建立 Agent，也有類似「應用程式商店（App Store）」的概念，例如：我該信任哪一個企業的 Agent？</p>
+<p>因為我可以使用足夠高品質的 Agent 作為架構鏈或單獨的企業應用。因此，這種資產管理、評估過程中的品質控管變得越來越普遍。另一個我們看到的事情是「資產市場（Agent Marketplace）」的概念，人們可以在上面發布 Agent，你可以修改它們，或者直接使用它們。但話說回來，信任的水平開始出現了。我們也在 Vertex AI 中進行了一些專業研發，是的，這些信任的建立，是因為在這些企業中，信任的價值實際上不僅在於他們所開發的 Agent，也在於他們開發的專業研發歷史。我認為今天很多的標準是關於品質、表現或效率。</p>
+<p>但也會出現一些新的標準，關於均衡與實際地保持相應的政策，尤其是在長期任務中。就像 Saurabh 剛才提到的，這些多元系統會更加複雜。是的，另一件事是關於安全。當你開始將東西放進生產環境中，安全成為一個大挑戰，因為你可能會面臨相當細膩的攻擊，這些攻擊可以在機構圖形上發生。</p>
+<p>Agent 可以做所有該做的任務，但它也可能做一些不應該做的項目。因此，當一個 Agent 發布時，你如何監控它？你如何給它執行權限？你應該使用什麼樣的身份驗證（identity）？這樣我們才能追溯這些步驟。還有一些要求，我們應該有一個阻斷步驟作為 Agent 的一部分，這樣我們就可以重新追溯這些步驟，就像之前的經濟管理那樣。</p>
+<p>例如，在你的 Colab Notebook 中，我認為有一個設定全部的選項，在設定選單裡面，這些都非常重要。當我們的 Agent 成為業界標準，在其他地方也成為業界標準的時代，在安全方面，如何實現公司承諾也非常重要。我的意思是，你擁有一個 Agent，你允許這個 Agent 使用你的憑證（credentials）去做任何你想做的事，然後這個 Agent 需要呼叫另一個 Agent，那個 Agent 又需要呼叫另一個 Agent。</p>
+<p>你如何將這些證據傳輸給所有的 AI Agent？沒錯，絕對可以。哇，我覺得這些回答非常呼應我們這五天以來討論的所有論點。這讓我想起電影《全面啟動》（Inception），由 Agent 來評估其他 Agent，內部再進行層層評估，同時也兼顧了安全性，真的很棒。謝謝大家，這些見解非常深刻。太棒了，Khan，我們進入下一個問題吧。這個問題同時問 Saurabh 和 Will：鑑於企業在歷代 IT 發展中的爭執，你們是否認為 Agentic 系統透過 A2A（Agent-to-Agent）類型的流程，將成為這些系統的新標準？</p>
+<p>還是您認為這單純只是技術深度增加，需要更多人力維護的問題？對我來說，簡單的答案是：沒錯，Agentic Interfaces and Architectures（代理介面與架構）將成為現代化的標準。雖然這確實會帶來一些技術債（tech debt），但這不見得是壞事。我們稍後會深入探討，但請試想 Agentic workflows（代理工作流）所帶來的開發速度與規模化能力，這將徹底改變企業對於內部服務交付以及外部客戶體驗的思維模式。</p>
+<p>這已經在發生了。我目前正在使用由 AI Agents 所建立的 Agents Development Kit 來開發健康系統，這套系統已經推廣給超過 30,000 名工作人員使用，讓他們能夠全面且直接地存取所有的政策與組織資訊。</p>
+<p>接著，我們繼續往下看。</p>
+<h3 id="seg-041-050">代理支付協議與舊系統現代化</h3>
+<p>隨著 AI Agent 工作流（workflows）的投資報酬率（ROI）持續提升，這將會鼓勵更多現有的應用程式、資料庫與系統接入這些 Agent 工作流。諷刺的是，過去累積的技術債（tech debt）反而能透過這些 Agent 同步解決，因為它們能執行程式碼審查（code reviews）、修復 Bug 等任務。這可能是我們第一次有機會擺脫技術債的束縛。另外，我現在非常看好一個協議，那就是 Agent 支付協議（agent payments protocol）。回顧現代網路的發展，其基礎是一套實現高速、可靠通訊的標準與協議，但直到網路成為商業交易與價值交換的載體後，它才真正蓬勃發展。</p>
+<p>支付功能的加入，使其成為今日各行各業數位轉型的核心。我認為 Agent 的發展路徑也會如出一轍。試想一下，Agent 能協助財務人員根據你提供的標準進行採購，不僅能挑選出更適合你的產品，還能優化財務流程，讓效率大幅提升。這將使你的日常生活彷彿擁有了超能力。</p>
+<p>在相互協作方面，我認為未來企業間的商業交易（B2B）將會被 Agent 完全重塑，包括通知、談判、交易、審核，甚至代表供應商與生產系統進行溝通。這將創造巨大的價值。感謝 SARB 與團隊在自然語言處理上的貢獻，這將讓更多人參與到創新過程中。未來，你將會看到多個 Agent 團隊在線上協作，而這一切的基礎，就是你現在必須跨出的第一步。</p>
+<p>能夠建立 AI Agent，你知道，這是 ADK 的第二步，你必須能夠達成多個 Agent 之間的互動策略（interaction policy）。但長遠來看，是能夠讓價值交易發生，無論是在公司內部還是跨公司之間的多個 Agent 協作，我認為這就是你會看到突破與轉型的地方。我完全同意 Will 的看法，針對這個問題，如果你思考企業 IT 系統，許多挑戰之所以存在，是因為投資力道不夠重。因為非常小的團隊必須管理各種不同的應用程式，他們在這些領域能做的有限，對吧？這就是為什麼一些技術債（technical debt）等等開始累積。我會說，如果從正面來看，因為運算能力……</p>
+<p>電腦模型，以及這些經濟系統，我實際上期待的是更好的 IT 系統。從基礎上來說，這可能會出現，因為你現在基本上有非常純粹的設計工程師在打造應用程式，而不是根據投資報酬率（ROI）來做選擇，這就是 AI 的大承諾，對吧？這是一種高品質的研發素材，這只是其中一個面向。專家們正在提供的是電腦使用原則（computer use principles），即使你有傳統企業系統，這些系統的設計通常比較粗糙，而且很難使用，只有專業人員才知道要在哪個頁面按哪個按鈕。透過電腦使用（computer use），這些人員可以在這些頁面上創造合理的結構。</p>
+<p>使用這些傳統企業應用程式的時間會變快。當然，我談的除了 SaaS 供應商之外，也包含企業內部自行開發的應用程式。所以你可以在現有的應用程式之上，透過更簡單的方式進行互動，讓它們更容易使用，並達到足夠高的品質，特別是當你將許多應用程式串接在一起時。</p>
+<p>這種簡單性的改善會帶來顯著提升，對吧？現在，你打算做什麼？是的，請說。我想補充一點，對於傳統系統，我們看到一個非常出色的應用是 AI 與 agentic workflows，它們能夠理解企業內部的 legacy code bases（舊有程式碼庫）或專有程式碼庫，並能針對如何重構（refactor）進行推理，或者像 Socrates 稍早提到的，我們該如何著手處理。</p>
+<p>關於依賴關係映射（dependency mapping），以及將大型單體架構（monoliths）拆解為微服務（microservices），這是另一個非常令人興奮的湧現行為（emergent behavior）。沒錯，還有一個挑戰在於技術債（technical debt），因為這些資產具有數據屬性，我們必須以正確的方式來設計它們。從思考角度來看，我們在研究室進行加密貨幣資產轉移等專案時，如果你在處理這些資產，必須非常謹慎地建立它們，確保它們不會產生非預期的風險，因為我們必須對用戶負起責任，將責任轉移到系統設計上，而不是讓用戶承擔風險。</p>
+<p>剛才 Will 提到的設計系統與用戶互動等變化變得非常重要。你不會只想著用戶的圖像，或是讓每個用戶都在某個示範中各自運作，你不能只是把東西拼湊在一起，而是希望它能持續穩定運作，所以我們需要建立更深層的關係。太棒了，Orbi，這涵蓋了許多我最喜歡的主題，像是程式碼現代化（code modernization）、使用 AI Agent、親自參與這類專案，以及電腦使用（computer use）、串接工作流程（workflows）並進行端到端（end-to-end）評估。儘管今天是第五天，但我認為未來還有很多令人興奮的發展，非常精彩的回答。</p>
+<p>謝謝 Saurabh 和 Will。Kanj，我們現在要進入社群提問環節嗎？沒問題。Saurabh，我很喜歡你主動測試 Code Labs 的做法。幸好我們事前不知道，不然我們可能會更緊張。下次我們應該把你列為測試人員，一個非常公正的測試人員。確實很公正，但我也是在這次通話前才知道這件事，所以我很高興我們事前並不知情。</p>
+<h3 id="seg-051-060">不可信第三方A2A安全模式設計</h3>
+<p>非常感謝。現在進入社群提問，特別是來自 Discord 頻道的提問。這是來自 Discord 用戶 Octal Lassery 的問題：對於 AI 與設計師來說，在缺乏內建身份驗證（built-in authentication）或零信任機制（zero-trust mechanisms）的情況下，針對不可信的第三方進行 A2A（Agent-to-Agent）通訊，有哪些建議的安全模式？</p>
+<p>Telia，要不妳先開始？其實 Socrates 準備好了。沒問題，我讓他先講，我再補充。好，首先我想從「不受信任（untrusted）」這個詞談起。如果我還沒測試過該 AI Agent、還沒通過安全性審核，也還沒評估過它的效能並產出我想要的指標，我是絕對不會在系統中使用它的。</p>
+<p>這就像是讓陌生人進到你家，還對他說：「拿走我的信用卡，幫我處理事務」，這是不可能的，對吧？即使在我們稍早提到的 Agent Payment Protocol（A2P）中，我們引入了「授權（mandates）」的概念，並結合可驗證的數位憑證（verifiable digital credentials）。實際上，使用者需要簽署一份文件來確認：「是的，我批准這些操作」，接著才能繼續。AP2 或 Agent Payment Protocol 是建立在 A2A（Agent-to-Agent）架構上的，我必須強調這點，之後我們才能執行任務並進行各種操作。現在，我想談談這方面的執行層面，我們看到不同的使用者或發行者，會透過某個 Agent 去調用另一個 Agent。</p>
+<p>來執行他們的任務。我不建議這樣做，這並不安全。第二種選擇是每次都使用一個新的專業代理人，雖然這能確保專業性，但對使用者來說體驗很差，因為每次都要重新進行驗證。我認為未來會出現像是一個「中心化代理人執行公司」，你所有的 Agent 都會與你溝通，並掌握所有使用者的詳細資訊。</p>
+<p>我們已經驗證過哪些 Agent，你就不需要重複這些流程。所有資訊都會存在秘密管理員（secret manager）中，你不需要交換區塊鏈金鑰。這些權限就像警察的角色，也像是一道門檻，確保所有事情都能在非常安全的方式下完成。從 A2A 的角度來看，使用者可以使用我們那邊的增強功能，搭配他們喜歡的任何安全方案，再加上保護機制。Telia，妳怎麼看？</p>
+<p>我們需要將 A2A 視為一種基礎架構策略，所以你不必只用 A2A 來解決所有問題。你可以利用現有的技術，結合其他解決方案，例如微軟的服務系統（Microsoft service systems），如果你將其視為整體架構的一部分。</p>
+<p>你會考慮將 API 連結、access tokens、API keys 作為一種驗證與授權的方法，或是用來進行速率限制（rate limiting），以確保交易只在授權的時間內，透過組織的確認後才執行。這是一種設計方法，用來防止我們在 A2A 架構上出現問題。</p>
+<p>每個安全設施都是重新建立的，而我們實際上是在既有的基礎上進行開發。因此，你可以使用像 Battletest 這樣的環境，或是像 Google Cloud 這樣的基礎設施，來實際建立這些技巧與韌性（resilience）。這是一個簡單的參考，在過去幾天內，研究一個適合你 Capstone Project 的 MCP（Model Context Protocol）似乎是一個很棒的想法。</p>
+<p>所以我們將會考慮這些新技巧。聽眾們可能會有這樣的想法：「沒錯，而且上週我們也在 Vertex AI 中發布了一些這類架構能力。」所以我認為當你在規劃 Capstone Project 時，這些就是你可以自行運用的實證。謝謝 Elia 和 Socrates。接下來的問題來自 Daniel，關於自動化生產排程系統，我們該如何限制它們符合行業規範？</p>
+<p>關於如何限制它們符合行業規範，這很有趣，我認為這與上一個問題有些關聯。在許多方面，我們將會看到 Zero Trust Security（零信任安全）的原則應用在 AI Agent 上。也就是說，你的 Agent 不僅僅是獲得公司功能。</p>
+<h3 id="seg-061-070">零信任分層與多代理治理政策</h3>
+<p>而是來自於它們在交易中所代表的業務功能或個人。因此，這將會是基於每個任務與每個系統的身份驗證（identity authorization）與遙測（telemetry）層級。市面上有一些工具可以協助大家，例如 Agent Identity 與 Agent Registries 就是很好的起點，因為它們能提供初步的防護機制（guard rails）。最終，這將會演變成風險管理、策略即程式碼（policies as code），或是針對你的 Orchestrator Agents（編排代理）的指令。因為當你開始擁有執行更複雜工作流程的多個 Agent 時，你就會需要這些管理機制與組合式 Agent，正如剛才提到的。</p>
+<p>你會希望能夠依賴這些 Agent，並結合你所持有的政策與信任政策。在企業環境中，我們剛才談到了零信任架構，我們將會再次看到類似的模式。例如，在組織內實施零信任時，我們使用最小權限原則（Principle of Least Privilege）。你也可以建立信任等級（trust tiers），讓不同信任等級的實體存在。就像今天，組織內的人員與系統會根據其風險承受度、電腦權限、所持有的憑證或認證來進行區分。</p>
+<p>此外，由於目前處於非常早期的階段，在大多數情況下，我們甚至不知道這些大型多組織架構會如何運作，因此還有很多需要建立的部分，包括成員簽章（member signing）以及我們剛才介紹過的組織、存取控制與運算資源。這些機制能讓你驗證成員之間發生的互動，這些都將成為我們發揮的基礎與信任鏈。我認為最終我們將會在自動化系統中，定義出危機處理與系統執行的規範。</p>
+<p>參考自動駕駛的自動化等級，很多事情要從資料收集與建立信任的組織專案開始。最終，組織需要自行定義他們認為的信任項目，並透過這些項目來規劃工作流程。在進入正題前，我想先解釋一下我們所說的定義。</p>
+<p>我完全同意。首先，我們需要降低所謂的「構圖（Composition）」門檻。我們該如何執行這些信任項目？包含行動構圖、信任紀錄與信任認知。正如你提到的，在信任紀錄中，我們會存放所有相關資訊。</p>
+<p>這些紀錄包含了各種能力與信任指標，但這並不代表所有應用程式都需要使用完整的項目。或許我們只需要儲存部分資訊，讓應用程式僅調用所需的項目。之後，我們會縮小這些項目的目標範圍，限制其可使用的資源或存取權限。當然，在整個過程中，我們必須遵循專案的構圖原則。</p>
+<p>我們需要記錄所有事項以進行對接。另一方面，我們可以將其想像成一群 AI Agent，或是讓它們與真實的社群或企業環境協作。在某種程度上，你會擁有管理員或執行官的角色，並致力於任務的拆分與指派。也就是說，你可以擁有小型組織，讓它們僅負責操作特定的任務。</p>
+<p>這些小組織有特定的目標與 KPI。我們會看到 Agent、觀察者與認知模組開始規劃並執行任務。我已經看到客戶在使用這種階層式模型（Hierarchical Model），例如建立一個規劃器（Planner）。在執行任務前，系統會先確認：「誰是合適的 Agent？」接著規劃執行順序，將資料傳遞給 Agent，並由評判機制（Evaluator）確認任務是否正確執行。當然，即使我們擁有許多能完全自動運作的 Agent，也不能忘記它們是由人類所創造的。這意味著人類在流程中依然至關重要，我們總需要有人在關鍵節點做出決策。</p>
+<p>也就是說，必須有人進行批准。透過這種方式，人類能掌握關鍵決策。再補充一點，關於你提到的架構，我認為整個組織會變得更安全。因為組織必須先發布明確的政策，而為了讓 Agent 能執行任務，你必須提供非常具體且明確的指令。這呼應了 Sara 提到的觀點，你必須具備非常精確的規範。在許多公司中，他們過去是依賴人類來執行政策，並處理現實世界中發生的狀況。</p>
+<h3 id="seg-071-080">多代理容錯設計與降級回應策略</h3>
+<p>因此，當這些政策被寫入軟體中，將能提升企業整體的安全水準，這也是企業邁向安全升級的必經之路。非常感謝 Will 與 Socrates。正如你們剛才所分享的，華麗的展示（Flashy demos）很容易製作，任何人都能做到；但真正能帶來差異的，是你們提到的那些困難的議題，例如評估（Eval）、安全性、治理、風險與合規（Governance, Risk, Compliance）。</p>
+<p>當你將自己定位為專家時，感謝 archi6170 提出的問題。關於如何解決安全變更計畫，這是一個針對 Vertex AI 引擎開發者，專注於即時變更、與業務人員協作以及動態能力下降（degradation）的專案。非常完美，康琪。</p>
+<p>這是一個很好的問題，我試著解釋一下。在建立多代理人（Multi-agent）系統時，我觀察到兩個常見的挑戰：第一是控制的需求，第二是系統在人員或代理人能力下降時保持穩定的能力。針對第一個問題，我們想避免產生「同溫層效應」（Echo chambers）。當多個代理人串聯在一起時，可能會互相強化錯誤的觀點並持續執行。為了避免這種情況，你可以選擇一種執行模式，例如設定一個主要代理人（Primary Agent）。</p>
+<p>這個主要代理人可以監控討論的走向，並在出現錯誤跡象時介入。你也可以選擇一個獨立的、完全無關的「批評代理人」（Critic Agent），它能自動介入並專注於事實查核，甚至在工具（Tool）允許的情況下，將工具執行作為驗證方法。此外，我也會考慮使用多種模型（Model diversity）。</p>
+<p>你可以考慮在關鍵步驟使用更大或不同的模型，與系統的其他部分做出區隔。例如，系統的一部分可以使用 Gemini Flash，而在處理複雜任務的部分則使用 Gemini Pro。</p>
+<p>這能避免共同偏誤（Common bias），因為不是由同一個模型來做所有決定，代理人之間就不會盲目地互相附和。第二點是關於穩定性，例如處理邏輯策略的容錯能力。實際的問題是：如果某個代理人故障了，而我使用 Agent-to-Agent (A2A) 架構，我們該如何適應？目標是在即使發生故障的情況下，仍能為終端使用者提供價值。常見的做法是使用強健的重試機制（Retry mechanism），例如考慮漸進式重試，確保即使部分代理人失敗，系統仍能運作。</p>
+<p>你也可以考慮「降級處理」（Fallback）。例如，當負責處理複雜任務的代理人失敗時，雖然無法提供深入的服務，但你可以切換到一個較簡單的代理人，至少能提供部分價值。此外，我會考慮明確的 UX 設計。假設你有一個負責訂機票的代理人，如果它失敗了，你不應該讓使用者卡住，而是應該透過 UX 告知使用者：「目前無法預訂航班，但您可以選擇其他方式處理。」</p>
+<p>這就是 UX 的指引。根據你正在開發的產品，你可以適當地應用這些策略。設計的目標是即使某個代理人失敗，甚至有幾個代理人完全失效，你仍然能為終端使用者提供價值。</p>
+<p>透過部分完成請求來提供價值。沒錯，我會建議回頭參考作業中的說明，其中有提到在定義代理人時，務必清楚規劃錯誤訊息（Error messages）的呈現方式。</p>
+<p>關於失敗模式（failure patterns），不要只是讓系統默默地失敗。舉例來說，如果你有一個負責特定任務的子代理（sub-agent），如果因為任何原因導致伺服器無法連線，它應該要能回傳 429 或 503 等錯誤代碼，並給出明確的回應。這樣其他代理才能根據失敗原因進行自我調整，並將這些資訊回饋給使用者，甚至能針對失敗訊息或趨勢進行測試。我認為，憑藉這些代理的自然語言處理能力，這類系統能比傳統的設備系統更具韌性，不會因為單一環節失敗就導致整個流程崩潰。</p>
+<h3 id="seg-081-090">成本延遲優化與快取量化防護欄</h3>
+<p>這確實是一個非常深入且關鍵的問題。相較於最終使用者的理想預期，系統在錯誤復原（recovery）上的機會其實非常多。另外，當我們討論到專業級的執行與失敗模式處理時，別忘了「人類」在其中的角色。ADK（Agent Development Kit）也提供了讓人類介入控制流程或進行風險管理的方法，避免讓人類處理過於繁瑣的決策。我其實也在思考 Bill 提到的觀點。</p>
+<p>關於人類建立自己的驗證機制來處理這些問題，或許未來會有相關的工具出現，讓系統能自動解決問題。這會非常有趣，隨著 AI 技術的發展，這也是我們在課堂專案中觀察到的成果，我們對此充滿期待。</p>
+<p>下一個問題來自瓊巴尼博物館（Jumbani Museum）的薩維爾（Saville）。代理人可能會因為不同的運算方式導致費用難以預測，在生產環境的工作流程中，您建議什麼架構策略或硬體調整方法，來維持代理人的執行效率與費用穩定？這與我們剛才討論的問題很相關。從個人使用者的角度來看，有幾種策略可以控制費用與執行長度，避免因幅度過大而導致應用失效。首先，我們發現很多人還沒意識到「快取（Caching）」的重要性。</p>
+<p>作為代理開發者，你可能會發現 Prompt 的長度不斷增加，因為你需要捕捉各種條件、描述工具（tool calling）、提供詳細的錯誤訊息，並向模型解釋這些問題。目前大多數的大型語言模型供應商，包括 Vertex AI 等，都提供了快取功能。透過快取，你不需要重複處理相同的內容，這有三個好處：第一個是能顯著降低成本。</p>
+<p>因為我們使用了快取，不需要重複處理，這不僅提升了擴充性，也讓執行時間與成本變得更具預測性，減少了不確定性。第二個好處與模型路由（model routing）有關，正如其他人（例如 Safratis）所提到的，根據任務的複雜度，你可以選擇使用非常精緻的高階模型。</p>
+<p>相較於像 Gemini Flash 這種適合處理特定任務的輕量化模型，我們內部常討論一個例子：如果使用者只是打聲招呼，根本不需要動用到兆級參數的模型來決定如何回應。這類簡單的任務，我們有更合適的處理方式。第三種則是較為複雜的限制測試（constrained testing），如果你預期模型只在特定領域內運作，正如 Will 之前提到的，我們可以明確指示模型。</p>
+<p>讓模型僅在該領域空間內進行測試，而不是針對所有國際語言進行全面測試，這樣不僅能提升表現、降低成本，還能提高品質，帶來所有你能想像到的好處。至於硬體方面，目前有更多技術參與其中，例如 KV Caching，這就是用來提升效能的技術。</p>
+<p>這就是我們提供給使用者的方式，以及我們在底層（under the hood）所做的優化。此外，還有所謂的推論加速（speculative decoding）來加快解析速度，以及量化（quantization）技術，這是一個非常強大的方法。我們現在不再完全依賴 64-bit 或 32-bit，大多數開發都轉向 16-bit、8-bit 或 4-bit 等，這能顯著提升效率，因為需要處理的數據量變少了。另外，我想補充一點，設置防護線（guardrails）來防止不當互動也非常重要。在 Code Labs 中，你已經可以看到我們如何串接代理（Agent）、模型與工具。</p>
+<p>透過這些防護線，你可以立即停止不當互動。我們在 SDK 中提供了相關功能，讓你能在所有的 Agent 上設置這些防護線。當然，你也可以將所有東西與模型串接，當遇到敏感問題時，模型能立即回應說：『抱歉，我無法回答這個問題』，這才是正確的做法。</p>
+<p>關於 Sorab 提到的技術細節，例如推論加速（speculative decoding）、量化（quantization）等，在我們之前的課程中都有介紹。對於正在觀看的學員，請務必去參考看看，我們之後也會持續更新。</p>
+<h3 id="seg-091-102">課程總結與持續學習文化期許</h3>
+<p>我會將連結放在 YouTube 說明欄中。好的，謝謝。社群成員很想知道你們對於未來發展的看法，我們已經進行了很棒的討論，但我很想聽聽你們最後想對社群說的話。老闆，為什麼不先開始呢？當然，正如你們從這次討論以及過去五天的課程中所看到的，這一切都還在早期階段。我們在這裡為各位開發技術，我們非常依賴你們，希望你們能扛起重任，並讓我們知道哪些地方做得好、哪些地方還有待改進。</p>
+<p>所以這週的合作、學習、互動以及你們的回饋，對我們來說至關重要。Sarb 和團隊創造了非常厲害且高階的技術，但還有很多工作要做。所以我的最後想法是：請持續探索 Cloud、AI、Vertex AI 以及 Agent 的快速發展能力，並將你們的回饋提供給我們。</p>
+<p>因為這就是我們學習的方式。就像 Sarb 剛才提到的，他這週忙得不可開交，甚至還要照顧兒子，他兒子還不小心按到了刪除鍵，所以我們都在經歷這些過程。你們提供的訊息真的能讓我們的產品越來越好，謝謝你們的合作。關於訊息與回饋，在進行第四個課程的研究之前，我們還會再討論。</p>
+<p>請給我們您的意見，讓我們能改善未來的課程，並了解你們喜歡什麼。Sacredes，接下來我們在未來會看到什麼？其實有三個領域：第一，我們不在現場製作；第二，是法規與法律層面的議題，我們需要考慮並建立相關制度，這非常重要，但目前還沒人討論。</p>
+<p>我們已經開始討論了。最後是 AI Agent，我們將會看到這些多模態（Multimodal）的 AI Agent，以及與電腦互動的新方法。我們知道現在已經有電腦使用（Computer Use）功能，例如你可以透過 AI Agent 控制電腦，但在未來，我們可能不再需要電腦，或許在對話中就能完成所有需求。沒錯，我想 Hiko 也有相關課程。</p>
+<p>也許我們可以將其加入，關於電腦使用的實作專案非常受歡迎。沒錯，Eleo，為什麼不繼續說呢？未來很難預測，但我認為我們會看到更多專案轉化為每個人都能獲得的價值增長。如果我有什麼建議的話...</p>
+<p>請開始接觸你的資產，我的意思是，投資時間在開發或使用能提升生產力的資產上。這是我個人長期在做的事，我發現自己在一年之內，生產力有了顯著提升，所以我預期未來會看到更多這方面的發展。</p>
+<p>我會建議從閱讀文章開始，因為我們提供了一套執行步驟，讓你能夠建立並執行資產。你不需要一開始就追求全貌，先從簡單的開始，再隨著時間迭代優化。我很喜歡這個概念。最後，Saurabh，你有什麼想補充的嗎？沒錯，我完全同意 Ilya 剛才說的。</p>
+<p>我想特別強調學習的重要性。這個領域發展得非常、非常快，對我們所有人來說，這其實是一個很好的學習機會。以 Agent 目前的能力來說，即便我們之前提過像 ADK 這類參考案例，我們近期也更新了許多新功能，甚至就在剛過去的週末，我們在 Agent Engine 中增加了 Core 功能以及 AP2（Agent's Payment Protocol）。我們認為這正是 Will 所提到的，Agent 在市場上取得成功的關鍵。</p>
+<p>所有這些進展都在發生，未來還會有更多變化。我認為，只要你能將這些最新技術吸收並轉化為高階能力，就能投入實際生產。正如我剛才所說，這不僅能提升你的生產力，也能提升你組織的生產力，以及在任何工作環境中的效率。能參與這個領域的發展，是一個非常令人興奮的時刻。</p>
+<p>再次感謝大家參與這趟旅程，這是一場我們共同的學習之旅。提到學習，我必須說，我們所有人都有盲點。我相信大家在各自領域都深耕已久，但即使是簡單的概念，從 AI-first 轉向 AI-native 也是至關重要的。或許大家還不知道，我們有開設 AI for AI 的課程，單純就是為了學習。</p>
+<p>看看其他人正在做什麼，並將其應用到我們的日常生活中，這真的讓人印象深刻。所以我認為我們每個人都應該保持好奇心，這對我們成功建立系統至關重要。非常感謝你們在百忙之中抽空回答問題並分享想法，你們的觀點非常有價值。特別是當許多人只談論炫目的技術時，你們談到了每個人都會遇到的業務挑戰，並協助我們將問題拆解成較小的部分，進行選擇、嘗試並分享心得。</p>
+<p>這些過程都變得非常、非常驚人。再次感謝你們的參與，感謝你們支持這個團隊，並分享你們經歷過這些挑戰後的實戰經驗。這真的是非常寶貴的真實經驗，非常感謝。</p>
+<h3 id="seg-103-110">A2A協定動機與Agent Card概念</h3>
+<p>謝謝大家的參與，很高興能來到這裡。這週的課程非常精彩，現在我們進入下一個階段。我們有三個單元，包含研究實驗室（Research Lab）、正在進行的課程，以及最後令人興奮的環節，由 Brenda 帶來的 Capstone 專案介紹。現在請 Lakshmi 上台。沒錯，回到第五天，你好 Anant。這真是不可思議的一週，我們來到第五天了。今天有兩個 Notebook，首先是「代理人對代理人通訊（Agent-to-Agent Communication）」，接著是「將代理人部署到生產環境（Deploying Agents to Production）」。在開始之前，我要特別感謝我的同事 Lavi，他是這份 Notebook 的作者，非常感謝你。現在讓我們開始吧！當你在開發 AI Agent 時，會發現單一代理人很難處理所有功能，特別是在面對複雜情境時。</p>
+<p>你需要多代理人架構（Multi-agent architecture），也就是需要各司其職的專家代理人。但該怎麼做呢？你可能會想，我可以設計一個根代理人（Root Agent），然後管理多個專家子代理人。但現實情況沒那麼簡單，你可能會想使用組織內其他團隊開發的代理人，甚至是其他組織開發的代理人。這聽起來很棒，但問題來了：你要如何確保這些代理人之間能夠溝通？畢竟它們可能是用不同的程式語言或不同的框架所開發的。</p>
+<p>更重要的是，這些 Agent 可能運行在不同的網路或伺服器中，因此你需要一套標準來讓它們進行溝通，這就是 A2A (Agent-to-Agent) 協定的用途。這是一套讓跨框架、跨語言、跨組織的 Agent 能夠互相溝通的標準。那麼，當你在開發 Agent 時，這代表什麼呢？讓我們深入探討一下。今天我打算示範如何建立一個客戶支援 Agent。</p>
+<p>這個 Agent 將與使用者互動，並回答關於產品的問題。例如，當你詢問特定產品時，它會提供價格、產品功能以及庫存狀況。聽起來很棒對吧？但問題來了，你手邊並沒有這些產品資料，資料是掌握在供應商那邊。</p>
+<p>產品由供應商擁有，他們掌握了所有詳細資訊。那麼該如何解決這個問題呢？你可以嘗試向供應商索取資料，但這並非實際可行的方案，因為資料是由不同的組織所擁有。那我該怎麼辦呢？我與供應商溝通後，他們表示已經開發了一個名為「產品目錄 Agent (Product Catalog Agent)」的工具。</p>
+<p>它正好能處理這些關於產品的問題。太棒了！現在我們已經有了一個客戶支援 Agent，而供應商那邊也有一個產品目錄 Agent，但該 Agent 是運行在供應商的網路中，我該如何存取它呢？供應商告訴我，他們的產品目錄 Agent 是支援 A2A 協定的。</p>
+<p>而客服 Agent 可以與其對話。那麼，當我們說它是「A2A (Agent-to-Agent) 相容」時，這到底是什麼意思？更重要的是，客服 Agent 要如何知道產品目錄 Agent 的功能，以及該如何呼叫它呢？這就是我們需要解決的兩個問題。當我們說一個 Agent 是 A2A 相容時，意思是它會公開一個稱為「Agent Card」的東西。你可以把它想像成是 Agent 的名片。</p>
+<h3 id="seg-111-118">建置與呼叫A2A相容代理實作演練</h3>
+<p>這是一個產品目錄 Agent Card 的範例。在這裡，Agent 對自己進行了描述，說明它的名稱是「產品目錄 Agent」，並附上了功能描述。它也列出了所擁有的工具，也就是 get_product_info。客服 Agent 可以存取這個產品目錄 Agent 並取得相關資訊。那麼它該如何存取呢？由於它是 A2A 相容的，它已經被部署到一個 URL 上。以這個 Notebook 為例，我們是將其部署在本地端，因此你會看到像 localhost 這樣的 URL。</p>
+<p>實際上，這可能是貴組織內部運行的伺服器，因此請確保您的 Agent 有管道能被其他 Agent 呼叫。此外，這張 Agent Card 說明了關於 Product Catalog Agent 您需要知道的一切。退一步來看，這裡其實有兩個問題，或者說兩個部分：第一，如何建構一個 Agent 並使其具備 Agent-to-Agent (A2A) 相容性，讓其他 Agent 都能存取它；第二，當外部已經存在一個 Agent 時，我該如何存取它？現在我們先看第一部分，如何建立 Product Catalog Agent。您就像過去四天所做的那樣建立一個 Agent，其中 get_product_info 就是一個會接收...</p>
+<p>產品目錄 (product catalog) 並將結果回傳給使用者的工具。若要使其具備 A2A 相容性，使用 SDK 會非常簡單。從技術層面來看，只需要進行一次函式呼叫 (function call) 即可。您已經建立好一個 Agent，現在只需指定它運行的連接埠 (port) 以及 Agent 名稱，就能將其轉換為 A2A 相容的 Agent。這就是您需要提供的所有資訊。當您使用這個函式時，系統就會建立 Agent Card，而這張 Agent Card 將會一直透過 /.well-known/agentcard.json 路徑提供存取。</p>
+<p>在我們的案例中，因為這是為了 Notebook 設計的，所以是在 localhost 上執行。太棒了。現在這個產品目錄 Agent（Product Catalog Agent）已經準備好了，我們只需要呼叫它。該怎麼做呢？我們端有一個客戶服務 Agent，這個 Agent 可以擁有……讓我切換到這裡。這就是客戶支援 Agent，那麼你要如何確保它能存取產品目錄 Agent 呢？</p>
+<p>我們需要建立一個子 Agent（Sub-agent），這裡的子 Agent 稱為遠端產品目錄 Agent（Remote Product Catalog Agent）。如果你查看這個遠端產品目錄 Agent，會發現它與你之前建立的子 Agent 有些不同，因為這是一個遠端 A2A Agent。同樣地，它和其他 Agent 一樣，擁有名稱、描述，以及另一個欄位。</p>
+<p>這個欄位就是 Agent Card，我們需要做的是將它指向你想要呼叫的另一個 Agent，在這種情況下，就是執行在 localhost 上的產品目錄 Agent。整個過程就是這麼簡單。如果你在 Notebook 中向下捲動，我們已經放入了一些用於測試 A2A 通訊的情境，例如以下幾個查詢：</p>
+<p>「你能告訴我 iPhone 15 Pro 有庫存嗎？」此時幕後發生的流程是：我們的客戶支援 Agent 接收到這個查詢，將其傳遞給子 Agent（實際上是遠端 A2A Agent 的代理），接著這個 Agent 會去目錄中抓取資訊，並回傳給客戶支援 Agent，最後由它回覆給使用者。這就是整個運作流程。</p>
+<p>以上就是這份 Notebook 的結尾，但這裡還有非常多資訊，你可以閱讀相關文件來更深入了解 A2A (Agent-to-Agent)，也可以參考我們提供的範例程式碼。我強烈建議大家嘗試實作這些想法，例如試著加入一個庫存管理 Agent 或物流 Agent。</p>
+<h3 id="seg-119-126">Agent Engine部署設定與區域選擇</h3>
+<p>看看實作結果如何，也歡迎隨時與我們分享。接下來，我要進入下一個關於 Agent 部署 (Deployment) 的 Notebook。讓我切換一下分頁，好的，現在你已經建立好 Agent 了，但它們目前都還只存在於你的 Notebook 裡，對吧？</p>
+<p>一旦你停止了工作階段 (Session)，就無法再存取這些 Agent 了。這雖然是一個優點，因為它只存在於你的系統中，除了你之外沒有人能存取，但該如何解決這些問題呢？解決方法就是進行部署。今天我們會討論 GCP 上的部署專案。</p>
+<p>如果你已經有 GCP 帳戶，就可以直接使用 GCP 專案來進行部署；如果沒有，也可以註冊一個免費的 Google Cloud 帳戶。這份 Notebook 裡有註冊連結，註冊後你會獲得 300 美元的抵免額度，有效期為 90 天。註冊時系統會要求你提供信用卡資訊作為驗證。</p>
+<p>這只是為了驗證身分，並不會直接扣款。這 300 美元的額度或 90 天的期限，在未明確升級帳戶前是不會被收費的。此外，這份 Notebook 中的範例都在 Agent Engine 的免費額度範圍內，稍後我們會再詳細說明。</p>
+<p>在這個 Notebook 中，我們提供了許多影片與文件的連結，請務必閱讀並觀看這些內容。接著，讓我們回到一個非常簡單的 AI Agent 範例。今天我們要實作一個天氣查詢 Agent，它的功能是透過 tool calling 來回傳不同城市的氣溫。這裡已經列出了幾個範例城市。</p>
+<p>太棒了，現在我們已經有了 Agent，下一步就是部署。ADK 支援多種部署平台，在這個 Notebook 中，我們將會部署到 Vertex AI Agent Engine。Vertex AI Agent Engine 是一項專為 AI Agent 設計的全託管服務，不僅部署容易，還內建了自動擴展（auto-scaling）與工作階段管理（session management）功能。如果你想進一步了解 Agent Engine，可以參考這裡的文件，文件中也說明了 Agent Engine 的每月免費額度。此外，你也可以選擇將 Agent 部署在 Cloud Run</p>
+<p>或是 Kubernetes Engine 上。部署前我們需要進行一些設定，這些設定會寫在 config 檔案中，完成後即可進行部署。Agent Engine 支援多個區域（region），在本 Notebook 的範例中，因為我們部署的是一個簡單的 Agent，所以會隨機選擇一個區域，但在實際進行正式環境部署時...</p>
+<p>有幾點我想請大家記住：第一，選擇靠近使用者的區域（region）以降低延遲（latency）；第二，有些公司對於資料存放有特定規範，這與相關政策及其他要求有關，因此在選擇區域時，請務必確認符合所有這些規範。</p>
+<h3 id="seg-127-132">Memory Bank長期記憶與第五天總結</h3>
+<p>我們已經完成所有設定，現在只剩下部署 Agent。使用 ADK 進行部署非常簡單，只需一個步驟，指令為「ADK deploy agent engine」，接著輸入你建立的 Agent 名稱（在此範例中為 sample agent）。執行此步驟後，大約需要 3 到 5 分鐘完成，請耐心等待，過程中你可以看到部署的相關日誌（logs）。</p>
+<p>部署完成後，你會得到一個該格式的資源名稱（resource name），這樣你的 Agent 就部署成功了。接下來的步驟是進行查詢以獲取回應，例如我們查詢「東京的天氣如何」。這裡發生的情況是，我們將查詢發送給遠端的 Agent，也就是現在已部署而非在本機執行的 Agent，隨後你會收到回應。這週我們討論了 Session 與 Memory，在今天的 Notebook 中，我們使用的是 In-memory session，這意味著當你登出或關閉 Session 時，Agent 就會忘記之前的對話內容。但假設你希望 Agent 能記住某些資訊，例如剛才詢問的東京天氣，這時就需要考慮其他的儲存方式。</p>
+<p>如同上一堂課提到的，你可以使用 Memory Bank，它能賦予你的 AI Agent 長期記憶。無論進行了多少次對話，它都能保存這些資訊。假設我結束了當前的對話，開啟另一個新的對話，接著詢問：「我上一個問題是在討論哪個城市？」它就能回答你：「你當時是在討論東京的天氣。」這裡有很多資源可以閱讀，也有一些範例供你實際測試。</p>
+<p>最後，當你使用完 Agent Engine 並完成所有測試後，請務必記得刪除它。這樣可以避免因為持續運行而產生額外的費用。請務必執行這個步驟。太棒了，現在你已經準備好進行生產環境部署（Production Deployment）了。同樣地，ADK 也有非常詳盡的文件可供參考。</p>
+<p>關於 Agent Engine 與 ADK 的部署實務，再次提醒，請確保你熟悉 Cloud Run 與 GKE 的開發流程。至此，我們來到了第五天的尾聲。我們從簡單的 Agent 開始介紹，接著討論多代理人架構（Multi-Agent Architecture）、如何為 Agent 賦予工具（Tools）、提示工程（Prompt Engineering）、可觀測性（Observability），以及如何分析 Agent 的表現。</p>
+<p>接著我們討論了如何透過 A2A（Agent-to-Agent）系統進行互動，最後學習了如何將你開發的產品部署到生產環境。但這僅僅是個開始，希望大家能完成所有的研究。我們非常期待看到你們在 Capstone 專案中的成果。接下來 Brenda 會為大家說明 Capstone 專案的計畫，但在那之前，先交回給 Sanjh 和 Anantha。謝謝 Lakshmi，這真的很棒，特別是經歷了整個課程之後，收穫良多。</p>
+<h3 id="seg-133-146">課堂隨堂測驗與Capstone專案發布</h3>
+<p>希望大家都能從中獲益。所有的教材都已上傳，方便大家進一步探索。感謝大家參與並與我們一同走過這段旅程。謝謝大家！現在進入我們最喜歡的環節，準備好你們的筷子，還有一些起司。</p>
+<p>也要準備好。在我們開始之前，先來看看大家是從世界哪裡連線過來的。你們可以開始在聊天室留言，Anand，你可以接著進行提問。</p>
+<p>好的，第一個問題是：什麼是「評估閘道部署」（Evaluation-gated deployment）？它是指 A：使用者必須先對 AI Agent 評分才能使用的機制，類似 Saurabh 提到的建立信任評價市集？還是 B：一種原則？</p>
+<p>也就是在沒有通過全面自動化評估前，任何版本的 Agent 都不能發布給使用者。今天 Granice 談了很多這方面的內容。或者是 C：一種僅將 Agent 發布給內部評估團隊的部署策略？還是 D：一種即時手動審核每一則 Agent 互動的方法？請思考一下。我看到答案陸續出現了，答案將在 3、2、1 後揭曉，正確答案是 B。重點在於交付給使用者前必須進行全面評估，這也是我們前幾天提到、且今天特別強調的重點，因此這也應該要納入你們的 Capstone 專案中。好的，接著看下一個問題。</p>
+<p>請問 A2A 與 MCP 協定是如何互補的？這兩者是不同的技術，但它們如何相輔相成？是 A：A2A 用於將複雜目標委派給其他自主代理（Autonomous Agents），而 MCP 用於標準化與特定工具及資源的連接？還是 B：A2A 用於連接資料庫，而 MCP 用於連接其他 Agent？或者是 C：在企業環境中，A2A 會取代 MCP？還是 D：MCP 用於遠端 Agent，而 A2A 僅用於本機 Agent？我看到聊天室很多人都猜對了，真不敢相信你們能給出這麼棒的答案，謝謝大家。</p>
+<p>謝謝，講得非常好。很高興看到大家這麼仔細閱讀，希望這能幫助你們更深入理解課程內容。答案是 A，沒錯。A 代表自主代理（Autonomous Agents），而 MCP 則是針對工具（Tools）的。我們接著看下一題。</p>
+<p>哪一種安全發布策略（Safe rollout strategy）涉及運行兩個相同的生產環境，並在兩者之間即時切換流量？選項有：A. 金絲雀部署（Canary deployment）、B. AAB 測試、C. 功能旗標（Feature flags）或 D. 藍綠部署（Blue-green deployment）。這題甚至不需要上過課也能回答，題目本身就暗示了答案。答案將在三、二、一後揭曉，是 D。我看到很多正確答案，這雖然是軟體工程原則，但正如前幾天所提到的，這同樣適用於 AI Agent，畢竟 Agent 本質上也是軟體。好，我們進入下一題：在 Google 的安全 AI 架構（Secure AI Framework）中，應用於 Agent 的三層防禦機制是什麼？是 A. 防火牆、加密與身分管理，還是 B...</p>
+<p>是 Red Teaming（紅隊演練）、Blue Teaming（藍隊演練）與 Purple Teaming（紫隊演練），還是 B：透過 System Instructions（系統指令）、Guardrails（防護欄）、過濾機制以及 Human-in-the-loop（人機協作）升級機制來定義政策，或是 D：單元測試（Unit Testing）、整合測試（Integration Testing）與端對端測試（End-to-end Testing）？我們今天會在課程與白皮書中討論這個答案。如果還沒想到，可以思考一下這裡可能的選項。好，我們在 3、2、1 後揭曉答案：是 B。安全框架包含了這些防護欄、政策與人工介入，以確保 AI Agent 不會偏離軌道。而 ADK 讓你能定義許多這類機制，這也是為什麼對於生產環境的工作負載來說，擁有一個良好的框架或開發框架（如 ADK）非常重要。好，讓我們進入今天也是本課程的最後一個問題。</p>
+<p>請大家思考一下，把這個問題當作一個總結。在 Observe（觀察）、Act（行動）、Evolve（演化）的運作流程中，Evolve 階段的目的是什麼？是 A：利用 Circuit Breakers（斷路器）即時處理安全威脅；還是 B：利用生產環境數據的洞察來更新評估資料集，進而永久改善 Agent 的架構或邏輯；還是 C：監控儀表板以查看延遲高峰；或是 D：根據負載自動擴展 Agent 的基礎設施？我看到很多錯誤答案，這題應該很直觀才對。例如選項 D，大家應該要對它保持懷疑，因為它並不符合這個邏輯。</p>
+<p>正確答案是 B，因為 B 選項才是觸發 Agent 邏輯與架構，以符合任務需求的地方。好的，隨堂測驗到此結束，Brenda，妳要上台了嗎？是的，這最令人興奮了！Brenda，我想大家都很努力。大家好，我是來自 Kaggle 團隊的 Brenda，很高興能宣布我們 Kaggle Capstone 專案的詳細內容。這是讓各位將所學付諸實踐的好機會。</p>
+<p>在這個最終專案中，我們邀請各位建立一個 AI 專案。我們提供四種類型的專案供您選擇：第一種是 Concierge Agents，協助解決個人問題，例如餐點規劃、購物協助或行程管理；第二種是 Enterprise Agents，專為企業問題設計，例如商業流程、數據分析或客戶管理；第三種是 Agents for Good，針對人類面臨的挑戰提供解決方案，例如醫療保健、教育或永續發展議題。</p>
+<p>最後，如果您有不屬於上述三種類型的想法，我們還有一個自由發揮的專案類別，您可以盡情發揮創意。我們在直播中介紹了許多概念與技術，非常期待您將它們融入最終專案中。關於 Capstone 專案有幾點提醒：每位參與者只能選擇一個類別提交，請謹慎選擇。您可以選擇個人參賽，或組成最多四人的團隊，形式完全由您決定。專案提交截止日期為 12 月 1 日，但建議儘早提交，以防發生任何突發狀況。</p>
+<p>最後，每個組別的前三名優勝者將獲得 Kaggle Swag，並會在我們的社群媒體頻道上獲得表揚。所有參與 Capstone 的學員都將獲得 Kaggle Badge。我們聽到許多學員（包括 Sarab）提到，大家真的很希望在課程中獲得結業證書。很高興告訴大家，我們聽到了你們的心聲，參與 Capstone 專案的學員也將會獲得可以分享的證書。Capstone 專案連結稍後會透過 Kaggle Discord 和電子郵件分享給各位，請密切留意。非常感謝，謝謝 Brenda，這太棒了。我知道大家一直很期待這個，特別是證書的部分，我們也非常期待。</p>
+<p>我知道我們大家都非常期待看到 Capstone 專案的成果，以及大家會產出什麼樣的作品。非常感謝妳宣布這個消息，Brenda。非常感謝妳的協助，謝謝妳所有的幫忙，妳的努力讓這一切得以實現。Anand，我們已經來到尾聲了，謝謝你的參與。當然，正如 Anand 剛才提到的，後續的實驗非常重要，因為它能幫助我們規劃下一步。有什麼想說的嗎？以上就是所有內容，謝謝大家，很期待看到你們的作品以及 Capstone 的發表，也希望大家能持續關注。</p>
+<p>我們的未來。好的，謝謝大家。謝謝大家，這五天都非常棒，我們很感謝你們投入的時間。很期待接下來的 Agentic 之旅，保重，再見。謝謝，再見。</p></main>
+      </div>
+      <div class="footer-note">本頁由 lessons Markdown 轉換而來。Mermaid 圖表需瀏覽器載入 Mermaid library 後渲染。</div>
+    </article>
+  </div>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+  </script>
+</body>
+</html>

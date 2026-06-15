@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to use Kaggle Notebooks</title>
+  <style>
+:root{
+  color-scheme: light;
+  --bg:#f7f4ed;
+  --paper:#fffdf8;
+  --ink:#22201c;
+  --muted:#5a534a;
+  --line:#e3dccf;
+  --accent:#2563eb;
+  --accent-soft:#e8f0ff;
+  --code-bg:#1f2937;
+  --code-ink:#f8fafc;
+  --table-head:#f1eadc;
+  --shadow:0 18px 48px rgba(63,50,33,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34rem),
+    linear-gradient(180deg,#fbf8f1 0%,var(--bg) 36rem);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;
+  line-height:1.72;
+  letter-spacing:0;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-shell{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  color:var(--muted);font-size:14px;margin-bottom:24px
+}
+.back-link{font-weight:700}
+.article{
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(227,220,207,.8);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero{
+  padding:48px 48px 30px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,240,255,.72));
+}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+  color:#1d4ed8;font-size:13px;font-weight:700;margin-bottom:18px
+}
+h1{
+  max-width:860px;margin:0;
+  font-size:clamp(2.2rem,5vw,3.45rem);
+  line-height:1.12;
+  text-wrap:balance;
+}
+.meta{margin-top:16px;color:var(--muted);font-size:15px}
+.layout{padding:32px 48px 54px}
+.content{max-width:760px;width:100%;margin:0 auto}
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;
+  border-bottom:1px solid var(--line);
+  padding:0 0 18px;margin:0 0 28px;font-size:14px
+}
+.toc-title{display:none}
+.toc a{white-space:nowrap;color:var(--muted);padding:6px 12px;border-radius:999px;background:#f2eadf;line-height:1.35}
+.toc a:hover{color:var(--accent);background:var(--accent-soft);text-decoration:none}
+h2{font-size:1.72rem;line-height:1.28;margin:2.2em 0 .7em;padding-top:.2em;text-wrap:balance}
+h3{font-size:1.22rem;margin:1.65em 0 .45em;color:#37322b}
+p{margin:0 0 1.05em}
+ul,ol{padding-left:1.35em;margin:0 0 1.1em}
+li{margin:.28em 0}
+blockquote{
+  margin:1.2em 0;padding:14px 18px;border-left:4px solid var(--accent);
+  background:#f5f8ff;color:#383f4a;border-radius:0 10px 10px 0
+}
+code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:.92em;background:#eee8dc;padding:.16em .36em;border-radius:5px
+}
+pre{
+  overflow:auto;background:var(--code-bg);color:var(--code-ink);
+  padding:18px;border-radius:12px;line-height:1.55;font-size:14px
+}
+pre code{background:transparent;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;min-width:8rem}
+th{background:var(--table-head);text-align:left}
+.mermaid-card{
+  margin:1.4em 0;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:#fff;overflow:auto
+}
+.mermaid-card .caption{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.mermaid{min-width:560px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.footer-note{padding:22px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:#faf6ee}
+@media (max-width:900px){
+  .site-shell{padding:16px 12px 36px}
+  .hero{padding:34px 24px 24px}
+  .layout{padding:26px 22px 40px}
+  .content{max-width:none;margin:0}
+  .mermaid{min-width:0}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← 課程目錄</a>
+      <span>5-Day AI Agents Intensive Course with Google</span>
+    </div>
+    <article class="article">
+      <header class="hero">
+        <div class="eyebrow">AI Agents 教材 HTML 版</div>
+        <h1>How to use Kaggle Notebooks</h1>
+        <div class="meta">來源 Markdown：How to use Kaggle Notebooks.md</div>
+      </header>
+      <div class="layout">
+        <nav class="toc" aria-label="章節導覽"><div class="toc-title">章節導覽</div><a href="#學習目標">學習目標</a>
+<a href="#一句話總結">一句話總結</a>
+<a href="#這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</a>
+<a href="#核心觀念">核心觀念</a>
+<a href="#課程重點整理">課程重點整理</a>
+<a href="#mermaid-概念圖">Mermaid 概念圖</a>
+<a href="#mermaid-流程圖">Mermaid 流程圖</a>
+<a href="#實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</a>
+<a href="#常見誤解與正確觀念">常見誤解與正確觀念</a>
+<a href="#字彙表">字彙表</a>
+<a href="#導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</a>
+<a href="#小練習與思考題">小練習與思考題</a>
+<a href="#本堂課檢核清單">本堂課檢核清單</a>
+<a href="#來源與處理紀錄">來源與處理紀錄</a>
+<a href="#逐字稿中文翻譯">逐字稿中文翻譯</a></nav>
+        <main class="content">
+<h2 id="學習目標">學習目標</h2>
+<ul>
+<li>理解本堂課在「5-Day AI Agents Intensive Course with Google」中的位置。</li>
+<li>掌握 Kaggle Notebook、執行環境、課程實作、GPU/套件 的核心概念。</li>
+<li>能把課程觀念轉成台灣 AI/資訊現場可用的設計檢查項目。</li>
+</ul>
+<h2 id="一句話總結">一句話總結</h2>
+<p>說明如何使用 Kaggle Notebooks 執行課程範例、管理環境與完成練習。</p>
+<h2 id="這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</h2>
+<p>本堂課不是在講 Agent 理論，而是在建立能跑課程範例的 Kaggle Notebook 操作能力。對新手而言，最重要的是依序執行 cell、理解草稿工作階段、正確使用 Secrets 保存 API key，並避免把憑證公開。</p>
+<h2 id="核心觀念">核心觀念</h2>
+<ul>
+<li><strong>Kaggle Notebook</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>執行環境</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>課程實作</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>GPU/套件</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>資安觀點</strong>：Notebook 是可執行環境；處理 API key、資料集權限與外部套件時要避免把秘密寫入公開檔案。</li>
+</ul>
+<h2 id="課程重點整理">課程重點整理</h2>
+<ul>
+<li>Kaggle Notebook 是雲端互動式執行環境，課程範例通常要依說明從上到下執行。</li>
+<li>Code cell 的執行順序會影響後續狀態，遇到錯誤要先檢查前置 cell 是否已成功完成。</li>
+<li>API key 應放在 Kaggle Secrets，不應以純文字寫進 Notebook。</li>
+<li>分享或公開 Notebook 前，要確認沒有暴露憑證、個人資料或敏感輸出。</li>
+</ul>
+<h2 id="mermaid-概念圖">Mermaid 概念圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">flowchart TD
+  A[開啟課程 Notebook] --&gt; B[閱讀文字說明]
+  B --&gt; C[依序執行 code cell]
+  C --&gt; D{需要 API key 嗎}
+  D -- 是 --&gt; E[新增 Kaggle Secret]
+  E --&gt; F[勾選允許 Notebook 存取]
+  D -- 否 --&gt; G[繼續執行範例]
+  F --&gt; G
+  G --&gt; H[檢查輸出與錯誤]
+  H --&gt; I[儲存或提交版本]
+
+  classDef goal fill:#e8f0ff,stroke:#2563eb,color:#1d4ed8,stroke-width:2px
+  classDef process fill:#fff7e6,stroke:#d97706,color:#92400e,stroke-width:1px
+  classDef decision fill:#fef3c7,stroke:#d97706,color:#92400e,stroke-width:2px
+  classDef tool fill:#dcfce7,stroke:#16a34a,color:#166534,stroke-width:2px
+  classDef output fill:#f3e8ff,stroke:#9333ea,color:#6b21a8,stroke-width:2px
+
+  class A goal
+  class B,C,G,H process
+  class D decision
+  class E,F tool
+  class I output
+</div></figure>
+<p class="meta">圖例：<strong style="color:#1d4ed8">藍＝目標/輸入</strong>・<strong style="color:#92400e">橘＝推理與決策</strong>・<strong style="color:#166534">綠＝工具呼叫與權限檢查</strong>・<strong style="color:#6b21a8">紫＝輸出與紀錄</strong></p>
+<h2 id="mermaid-流程圖">Mermaid 流程圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">sequenceDiagram
+  participant Learner as 學習者
+  participant NB as Kaggle Notebook
+  participant Secret as Kaggle Secrets
+  participant Gemini as Gemini API
+  Learner-&gt;&gt;NB: 從上到下執行 cell
+  NB-&gt;&gt;Secret: 讀取 API key
+  Secret--&gt;&gt;NB: 注入環境變數
+  NB-&gt;&gt;Gemini: 呼叫課程範例
+  Gemini--&gt;&gt;NB: 回傳結果
+  NB--&gt;&gt;Learner: 顯示輸出或錯誤
+</div></figure>
+<h2 id="實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</h2>
+<p>在台灣企業或學校環境中，Notebook 常被用來教學、展示 PoC 或分享分析流程。資安重點是：不要把 API key、服務帳號憑證、內部資料集路徑或敏感輸出提交到公開版本；若要分享，應先清除輸出、檢查 Secrets 權限，並確認資料集授權。</p>
+<h2 id="常見誤解與正確觀念">常見誤解與正確觀念</h2>
+<table>
+<thead>
+<tr>
+<th>常見誤解 ❌</th>
+<th>正確觀念 ✅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notebook 畫面上有結果就代表流程可重現</td>
+<td>必須確認 cell 執行順序、套件版本與環境狀態</td>
+</tr>
+<tr>
+<td>把 API key 貼在 cell 裡比較方便</td>
+<td>API key 是憑證，應放在 Secrets 或等效的秘密管理機制</td>
+</tr>
+<tr>
+<td>分享 Notebook 只會分享程式碼</td>
+<td>輸出、註解、環境設定與錯誤訊息都可能包含敏感資訊</td>
+</tr>
+</tbody>
+</table>
+<h2 id="字彙表">字彙表</h2>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+<th>資安/工程語境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kaggle Notebook</td>
+<td>Kaggle 筆記本</td>
+<td>Kaggle 提供的雲端互動式程式執行環境。</td>
+<td>適合課程實作，但要注意公開分享與秘密管理。</td>
+</tr>
+<tr>
+<td>Code cell</td>
+<td>程式碼儲存格</td>
+<td>Notebook 中可執行程式碼的區塊。</td>
+<td>執行順序會影響環境狀態與錯誤排查。</td>
+</tr>
+<tr>
+<td>Draft session</td>
+<td>草稿工作階段</td>
+<td>Kaggle Notebook 編輯與執行時的暫存工作狀態。</td>
+<td>需確認儲存、提交與分享狀態，避免誤公開。</td>
+</tr>
+<tr>
+<td>API key</td>
+<td>API 金鑰</td>
+<td>呼叫雲端模型或服務的憑證。</td>
+<td>不可寫死在公開 Notebook 或原始碼中。</td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>秘密管理</td>
+<td>平台提供的敏感資訊保存與注入機制。</td>
+<td>用來降低憑證外洩風險，但仍需控管存取權限。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</h2>
+<ul>
+<li>Kaggle Notebook 仍是課程實作常見環境；新手應先建立「從上到下執行、看錯誤、查前置 cell」的除錯習慣。</li>
+<li>Gemini API key 或其他雲端憑證應透過 Secrets 管理，不應寫進 Notebook、Markdown、截圖或公開輸出。</li>
+<li>若 Notebook 要交作業或公開分享，建議先重啟環境並完整重跑，確認他人能重現結果。</li>
+<li>資安補正：公開 Notebook 前應檢查輸出中是否含有 token、路徑、內網主機名稱、使用者名稱或資料樣本。</li>
+</ul>
+<h2 id="小練習與思考題">小練習與思考題</h2>
+<ul>
+<li>請說明為什麼 API key 不應直接寫在 Notebook cell 裡。</li>
+<li>請列出 Notebook 執行失敗時，你會依序檢查的三件事。</li>
+<li>請設計一份公開分享前檢查清單，確認沒有憑證或敏感輸出外洩。</li>
+</ul>
+<h2 id="本堂課檢核清單">本堂課檢核清單</h2>
+<ul>
+<li>[ ] 我能依序執行 Notebook 的文字說明與 code cell。</li>
+<li>[ ] 我能說明 draft session、儲存、提交與分享的差異。</li>
+<li>[ ] 我能把 API key 放進 Kaggle Secrets，而不是寫進 Notebook。</li>
+<li>[ ] 我能在公開分享前檢查輸出與設定是否含敏感資訊。</li>
+</ul>
+<h2 id="來源與處理紀錄">來源與處理紀錄</h2>
+<ul>
+<li>來源主題：<code>How to use Kaggle Notebooks</code></li>
+<li>使用檔案：<code>How to use Kaggle Notebooks.json</code>、<code>How to use Kaggle Notebooks.srt</code>、<code>How to use Kaggle Notebooks.tsv</code>、<code>How to use Kaggle Notebooks.txt</code>、<code>How to use Kaggle Notebooks.vtt</code></li>
+<li>結構化段落數：91</li>
+<li>導讀段落數：10</li>
+<li>
+<p>代表性原文摘錄：</p>
+</li>
+<li>
+<p>Welcome to the 5-Day AI Agents Intensive Course with Google.</p>
+</li>
+<li>This video is your beginner guide to running all of our code labs,</li>
+<li>which are hosted right here on the Kaggle Notebooks platform.</li>
+<li>So if you're new to Kaggle Notebooks, don't worry.</li>
+<li>My name is Polong Lin, and I'm a Developer Relations Engineer at Google,</li>
+<li>and I'll walk you through the steps you need to know</li>
+<li>before you begin building your first agent on the first day of this 5-day event.</li>
+<li>Now, before we dive in,</li>
+</ul>
+<h2 id="逐字稿中文翻譯">逐字稿中文翻譯</h2>
+<blockquote>
+<p>說明：本段放在每堂課 Markdown 最後。來源為同名 <code>.txt</code> 逐字稿，已使用 Gemini Flash Lite 依上下文批次翻譯為台灣常用繁體中文；必要專有名詞保留中英並用。模型：<code>gemini-3.1-flash-lite</code>。</p>
+</blockquote>
+<h3 id="seg-001-010">Kaggle Notebook操作與API金鑰Secrets設定</h3>
+<p>歡迎參加 Google 為期 5 天的 AI Agents 密集課程。這支影片是您執行所有 Code Labs 的入門指南，這些課程都託管在 Kaggle Notebooks 平台上。如果您對 Kaggle Notebooks 還不熟悉，請別擔心。我是 Polong Lin，Google 的開發者關係工程師（Developer Relations Engineer），我將帶領您了解在第一天開始建構您的第一個 Agent 之前，所需要知道的所有步驟。</p>
+<p>在我們開始之前，如果您對這些操作介面還不太熟悉也沒關係，您可以直接閱讀內容。但如果您想獲得實際動手做的經驗，建議您點擊「Copy &amp; Edit」按鈕，這將會建立一份屬於您的筆記本副本，讓您能執行所有程式碼。筆記本中包含了不同的區塊，像是灰色的程式碼區塊（Code cells），以及其他文字說明區塊。</p>
+<p>在文字區塊下方，您會看到程式碼區塊。如果您雙擊這些程式碼區塊，就能編輯其中的內容。例如，您可以輸入「Hi」，然後按下 Shift + Enter 或點擊「Play」按鈕來執行該區塊。同樣地，您也可以在其他的程式碼區塊上再次按下 Play 或 Shift + Enter 來執行它們。</p>
+<p>如果您是第一次執行程式碼區塊，系統可能需要一點時間來準備您的 Draft Session。關於執行順序，您可以看到這裡有兩個程式碼區塊：第一個包含 import 語句，第二個則是您要建構的 Agent。如果您先執行第二個區塊，系統會回傳錯誤，顯示「name 'agent' is not defined」。</p>
+<p>這是因為您還沒執行 import 語句。因此，請務必確保按照正確的順序執行這些程式碼區塊。我們預設您會由上而下閱讀說明，執行一個程式碼區塊後，再閱讀接下來的說明。</p>
+<p>接著執行下一個程式碼儲存格（code cell），原則上執行順序是由上而下。現在執行下方的儲存格應該不會有問題，太棒了。另一個需要考慮的是如何將 Gemini API Key 放入 Notebook 中。當然，一種方法是直接以純文字（plain text）形式寫在程式碼裡。</p>
+<p>但我們強烈不建議直接把 API Key 寫在 Notebook 裡。最好的做法是將其設為「秘密（Secret）」。我稍後會示範操作。為什麼不建議直接寫入呢？因為如果你之後想分享你的 Notebook，按下分享按鈕並設為公開，那麼所有人都能看到你的 API Key。</p>
+<p>所以我們千萬不要這樣做。若要將 API Key 加入 Kaggle Secrets，請點選頁面上方的「Add-ons」，接著點選「Secrets」。在 Secrets 的右側，我們有一個設定介面。</p>
+<p>現在你可以點選「Add Secret」，在 Label 欄位輸入「google_api_key」，並在 Value 欄位填入你的 API Key，最後點選儲存。太棒了，現在我們已經設定好 Google API Key 的秘密，並且將它隱藏起來了。請務必確認勾選該選項，這樣 Notebook 才能在匯入時識別這個 API Key。這段程式碼會從 Notebook 的 Secrets 中匯入該 API Key，點選執行後，它會將 Google API Key 讀取到目前的環境中，讓你順利執行 AI Agent。請務必依照指示，前往 Google AI Studio 申請你的 API Key。</p>
+<p>以上就是使用 Kaggle Notebooks 的方式，希望你喜歡這門課程，祝你開發順利。</p></main>
+      </div>
+      <div class="footer-note">本頁由 lessons Markdown 轉換而來。Mermaid 圖表需瀏覽器載入 Mermaid library 後渲染。</div>
+    </article>
+  </div>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+  </script>
+</body>
+</html>

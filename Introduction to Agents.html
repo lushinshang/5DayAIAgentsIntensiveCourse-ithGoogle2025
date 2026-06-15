@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction to Agents</title>
+  <style>
+:root{
+  color-scheme: light;
+  --bg:#f7f4ed;
+  --paper:#fffdf8;
+  --ink:#22201c;
+  --muted:#5a534a;
+  --line:#e3dccf;
+  --accent:#2563eb;
+  --accent-soft:#e8f0ff;
+  --code-bg:#1f2937;
+  --code-ink:#f8fafc;
+  --table-head:#f1eadc;
+  --shadow:0 18px 48px rgba(63,50,33,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34rem),
+    linear-gradient(180deg,#fbf8f1 0%,var(--bg) 36rem);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;
+  line-height:1.72;
+  letter-spacing:0;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-shell{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  color:var(--muted);font-size:14px;margin-bottom:24px
+}
+.back-link{font-weight:700}
+.article{
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(227,220,207,.8);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero{
+  padding:48px 48px 30px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,240,255,.72));
+}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+  color:#1d4ed8;font-size:13px;font-weight:700;margin-bottom:18px
+}
+h1{
+  max-width:860px;margin:0;
+  font-size:clamp(2.2rem,5vw,3.45rem);
+  line-height:1.12;
+  text-wrap:balance;
+}
+.meta{margin-top:16px;color:var(--muted);font-size:15px}
+.layout{padding:32px 48px 54px}
+.content{max-width:760px;width:100%;margin:0 auto}
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;
+  border-bottom:1px solid var(--line);
+  padding:0 0 18px;margin:0 0 28px;font-size:14px
+}
+.toc-title{display:none}
+.toc a{white-space:nowrap;color:var(--muted);padding:6px 12px;border-radius:999px;background:#f2eadf;line-height:1.35}
+.toc a:hover{color:var(--accent);background:var(--accent-soft);text-decoration:none}
+h2{font-size:1.72rem;line-height:1.28;margin:2.2em 0 .7em;padding-top:.2em;text-wrap:balance}
+h3{font-size:1.22rem;margin:1.65em 0 .45em;color:#37322b}
+p{margin:0 0 1.05em}
+ul,ol{padding-left:1.35em;margin:0 0 1.1em}
+li{margin:.28em 0}
+blockquote{
+  margin:1.2em 0;padding:14px 18px;border-left:4px solid var(--accent);
+  background:#f5f8ff;color:#383f4a;border-radius:0 10px 10px 0
+}
+code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:.92em;background:#eee8dc;padding:.16em .36em;border-radius:5px
+}
+pre{
+  overflow:auto;background:var(--code-bg);color:var(--code-ink);
+  padding:18px;border-radius:12px;line-height:1.55;font-size:14px
+}
+pre code{background:transparent;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;min-width:8rem}
+th{background:var(--table-head);text-align:left}
+.mermaid-card{
+  margin:1.4em 0;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:#fff;overflow:auto
+}
+.mermaid-card .caption{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.mermaid{min-width:560px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.footer-note{padding:22px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:#faf6ee}
+@media (max-width:900px){
+  .site-shell{padding:16px 12px 36px}
+  .hero{padding:34px 24px 24px}
+  .layout{padding:26px 22px 40px}
+  .content{max-width:none;margin:0}
+  .mermaid{min-width:0}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← 課程目錄</a>
+      <span>5-Day AI Agents Intensive Course with Google</span>
+    </div>
+    <article class="article">
+      <header class="hero">
+        <div class="eyebrow">AI Agents 教材 HTML 版</div>
+        <h1>Introduction to Agents</h1>
+        <div class="meta">來源 Markdown：Introduction to Agents.md</div>
+      </header>
+      <div class="layout">
+        <nav class="toc" aria-label="章節導覽"><div class="toc-title">章節導覽</div><a href="#學習目標">學習目標</a>
+<a href="#一句話總結">一句話總結</a>
+<a href="#這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</a>
+<a href="#核心觀念">核心觀念</a>
+<a href="#課程重點整理">課程重點整理</a>
+<a href="#mermaid-概念圖">Mermaid 概念圖</a>
+<a href="#mermaid-流程圖">Mermaid 流程圖</a>
+<a href="#實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</a>
+<a href="#常見誤解與正確觀念">常見誤解與正確觀念</a>
+<a href="#字彙表">字彙表</a>
+<a href="#導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</a>
+<a href="#小練習與思考題">小練習與思考題</a>
+<a href="#本堂課檢核清單">本堂課檢核清單</a>
+<a href="#來源與處理紀錄">來源與處理紀錄</a>
+<a href="#逐字稿中文翻譯">逐字稿中文翻譯</a></nav>
+        <main class="content">
+<h2 id="學習目標">學習目標</h2>
+<ul>
+<li>理解本堂課在「5-Day AI Agents Intensive Course with Google」中的位置。</li>
+<li>掌握 Agent 架構、推理與行動迴圈、工具使用、多層級能力 的核心概念。</li>
+<li>能把課程觀念轉成台灣 AI/資訊現場可用的設計檢查項目。</li>
+</ul>
+<h2 id="一句話總結">一句話總結</h2>
+<p>從模型、工具與編排層三個角度理解 AI Agent，並建立從聊天機器人走向任務型系統的基本框架。</p>
+<h2 id="這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</h2>
+<p>本堂課連接「模型如何推理」與「系統如何可靠執行」。對新手而言，最重要的是不要把 Agent 只理解成會聊天的模型，而要理解成由模型、工具、上下文、記憶、評測與治理共同組成的任務型系統。</p>
+<h2 id="核心觀念">核心觀念</h2>
+<ul>
+<li><strong>Agent 架構</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>推理與行動迴圈</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>工具使用</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>多層級能力</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>資安觀點</strong>：把 Agent 視為會代表使用者操作系統的軟體元件，因此要先想清楚權限、審計與工具邊界。</li>
+</ul>
+<h2 id="課程重點整理">課程重點整理</h2>
+<ul>
+<li>Agent 的價值來自多步驟任務處理，不只是單次文字生成。</li>
+<li>工具、記憶與上下文會擴大能力，也會擴大攻擊面與治理需求。</li>
+<li>正式環境需要評測、監控、權限控管、人類確認與失敗復原。</li>
+<li>學習本課時，應把每個概念放回「目標 -&gt; 規劃 -&gt; 工具 -&gt; 觀察 -&gt; 修正」的迴圈中理解。</li>
+</ul>
+<h2 id="mermaid-概念圖">Mermaid 概念圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">mindmap
+  root(Agent 學習地圖)
+    Agent 架構
+      觀念釐清
+      實作限制
+    推理與行動迴圈
+      工程取捨
+      安全邊界
+    品質治理
+      評測
+      監控
+      稽核
+</div></figure>
+<h2 id="mermaid-流程圖">Mermaid 流程圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">flowchart TD
+  A[使用者目標] --&gt; B[模型理解任務]
+  B --&gt; C[上下文與記憶整理]
+  C --&gt; D{需要工具嗎}
+  D -- 是 --&gt; E[工具呼叫與權限檢查]
+  E --&gt; F[取得觀察結果]
+  D -- 否 --&gt; G[產生回應或計畫]
+  F --&gt; H[評估結果是否足夠]
+  H -- 不足 --&gt; B
+  H -- 足夠 --&gt; I[輸出並留下紀錄]
+  G --&gt; I
+
+  classDef goal fill:#e8f0ff,stroke:#2563eb,color:#1d4ed8,stroke-width:2px
+  classDef process fill:#fff7e6,stroke:#d97706,color:#92400e,stroke-width:1px
+  classDef decision fill:#fef3c7,stroke:#d97706,color:#92400e,stroke-width:2px
+  classDef tool fill:#dcfce7,stroke:#16a34a,color:#166534,stroke-width:2px
+  classDef output fill:#f3e8ff,stroke:#9333ea,color:#6b21a8,stroke-width:2px
+
+  class A goal
+  class B,C,G process
+  class D,H decision
+  class E,F tool
+  class I output
+</div></figure>
+<p class="meta">圖例：<strong style="color:#1d4ed8">藍＝目標/輸入</strong>・<strong style="color:#92400e">橘＝推理與決策</strong>・<strong style="color:#166534">綠＝工具呼叫與權限檢查</strong>・<strong style="color:#6b21a8">紫＝輸出與紀錄</strong></p>
+<h2 id="實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</h2>
+<p>在企業、政府或 SOC 情境中，Agent 通常會碰到內部知識庫、票務系統、雲端資源、弱掃報告、端點紀錄或 SIEM 查詢。這些工具一旦接上 Agent，就必須把資料分級、權限控管、操作稽核與異常告警列為設計的一部分。</p>
+<h2 id="常見誤解與正確觀念">常見誤解與正確觀念</h2>
+<table>
+<thead>
+<tr>
+<th>常見誤解 ❌</th>
+<th>正確觀念 ✅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型夠強就等於 Agent 可靠</td>
+<td>Agent 可靠性來自模型、工具、流程、評測與治理的整體設計</td>
+</tr>
+<tr>
+<td>工具越多越好</td>
+<td>工具越多，越需要最小權限、明確 schema、測試與監控</td>
+</tr>
+<tr>
+<td>記憶越完整越好</td>
+<td>記憶要可控、可刪、可追溯，不能無限制累積敏感資訊</td>
+</tr>
+</tbody>
+</table>
+<h2 id="字彙表">字彙表</h2>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+<th>資安/工程語境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>代理程式 / 智慧代理</td>
+<td>具備目標、推理、工具使用與迭代能力的 AI 系統。</td>
+<td>可視為能代表使用者或服務帳號操作外部系統的軟體元件。</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>編排</td>
+<td>管理 Agent 的任務流程、狀態、工具呼叫與觀察回饋。</td>
+<td>可放入政策檢查、人類確認、重試與告警。</td>
+</tr>
+<tr>
+<td>ReAct</td>
+<td>推理與行動迴圈</td>
+<td>Reasoning and Acting，讓 Agent 在思考、行動、觀察之間迭代。</td>
+<td>每個 action 都應有可追溯紀錄。</td>
+</tr>
+<tr>
+<td>Context engineering</td>
+<td>上下文工程</td>
+<td>選擇、整理、壓縮與注入任務所需上下文。</td>
+<td>要防止敏感資料過度暴露與惡意內容污染上下文。</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>會話</td>
+<td>一次互動或任務過程中的狀態容器。</td>
+<td>需要明確生命週期與使用者隔離。</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>記憶</td>
+<td>跨回合保存可重用資訊的機制。</td>
+<td>要設計保留期限、刪除、分類與存取控制。</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>檢索增強生成</td>
+<td>先檢索相關資料，再讓模型基於資料回答或行動。</td>
+<td>檢索來源要可驗證，並防範文件型 prompt injection。</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>評測</td>
+<td>用資料集、指標與測試流程衡量 Agent 表現。</td>
+<td>應包含越權、注入、資料外洩與工具誤用測試。</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>可觀測性</td>
+<td>透過 logs、metrics、traces 理解系統行為。</td>
+<td>是資安稽核、事故調查與品質改善的基礎。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</h2>
+<ul>
+<li>Google ADK 文件已把 Agent 開發延伸到 Python、TypeScript、Go、Java、Kotlin，並強調 graph workflows、multi-agent workflows、evaluation、observability、safety and security。</li>
+<li>MCP 已成為連接 AI 應用、資料來源、工具與工作流的重要開放協定；它降低整合成本，但不能取代授權、審計與工具信任管理。</li>
+<li>正式環境 Agent 應把日誌、指標、追蹤資料、工具呼叫紀錄、人類核准紀錄視為必要設計，而不是上線後才補。</li>
+<li>資安補正：prompt injection、tool poisoning、資料外洩、越權工具呼叫與供應鏈風險，應納入 Agent 評測資料集。</li>
+</ul>
+<h2 id="小練習與思考題">小練習與思考題</h2>
+<ul>
+<li>請用三句話說明本堂課最重要的 Agent 觀念。</li>
+<li>如果把本堂課概念用在 SOC 分析助理，哪些工具可以開放？哪些動作必須人類確認？</li>
+<li>請設計一個會失敗的案例，說明缺少評測或權限控管會造成什麼問題。</li>
+</ul>
+<h2 id="本堂課檢核清單">本堂課檢核清單</h2>
+<ul>
+<li>[ ] 我能分辨模型、工具、上下文、記憶與編排層的責任。</li>
+<li>[ ] 我能說明本堂課至少三個專有名詞的中英文。</li>
+<li>[ ] 我能指出一個 Agent 實作時的資安風險。</li>
+<li>[ ] 我能把課程內容對應到 Mermaid 流程中的某個節點。</li>
+</ul>
+<h2 id="來源與處理紀錄">來源與處理紀錄</h2>
+<ul>
+<li>來源主題：<code>Whitepaper Companion Podcast - Introduction to Agents</code></li>
+<li>使用檔案：<code>Whitepaper Companion Podcast - Introduction to Agents.json</code>、<code>Whitepaper Companion Podcast - Introduction to Agents.srt</code>、<code>Whitepaper Companion Podcast - Introduction to Agents.tsv</code>、<code>Whitepaper Companion Podcast - Introduction to Agents.txt</code>、<code>Whitepaper Companion Podcast - Introduction to Agents.vtt</code></li>
+<li>結構化段落數：444</li>
+<li>導讀段落數：45</li>
+<li>
+<p>代表性原文摘錄：</p>
+</li>
+<li>
+<p>Welcome to the Deep Dive.</p>
+</li>
+<li>Today we're really getting into something exciting.</li>
+<li>The architecture for AI agents.</li>
+<li>That's right.</li>
+<li>We're focusing on the day one white paper from that five day of AI agents intensive course by Google X Kaggle.</li>
+<li>Exactly.</li>
+<li>This feels like the guide for anyone building with generative AI, moving beyond just simple demos.</li>
+<li>Absolutely.</li>
+</ul>
+<h2 id="逐字稿中文翻譯">逐字稿中文翻譯</h2>
+<blockquote>
+<p>說明：本段放在每堂課 Markdown 最後。來源為同名 <code>.txt</code> 逐字稿，已使用 Gemini Flash Lite 依上下文批次翻譯為台灣常用繁體中文；必要專有名詞保留中英並用。模型：<code>gemini-3.1-flash-lite</code>。</p>
+</blockquote>
+<h3 id="seg-001-010">Agent三層架構：模型、工具、編排層</h3>
+<p>歡迎來到深度解析（Deep Dive）。今天我們要探討一個非常令人興奮的主題：AI Agent 的架構。沒錯，我們將聚焦在 Google 與 Kaggle 合作推出的「五天 AI Agent 密集課程」中的第一天白皮書。這對於任何想從簡單 Demo 跨足到開發生成式 AI 應用的人來說，簡直是必讀指南。沒錯，重點在於如何打造穩健且可投入生產環境（production-ready）的系統，讓我們來聊聊這個轉變。</p>
+<p>這裡的大局觀有什麼改變？這很基礎。想想 AI 在歷史上的發展，它們主要是做選擇，對吧？回答問題、翻譯、回應規則。沒錯，正是這樣。</p>
+<p>現在我們談論的是「自主性（autonomy）」與「目標導向（goal-oriented）」的 AI 資源。這些系統不只是在對話，它們會規劃、行動，並解決多步驟的複雜問題，過程中完全不需要人為介入。</p>
+<p>也就是所謂的「手把手」自動化。沒錯，這就是自主性的部分，它們在現實世界中執行行動以達成目標。好，那我們來解釋一下白皮書中的核心架構。</p>
+<p>架構分為三個核心部分，分別是什麼？對，首先是模型（Model），就像大腦一樣；接著是工具（Tools），就像手指一樣；第三個部分是編排層（Orchestration Layer），由它來指揮動作者（Agent）拆解任務。我們先來看模型，也就是大腦。它是 LLM，對吧？但它有什麼特別的工作呢？沒錯，它是你的核心語言模型，也就是你的推理引擎，但它最重要的功能在於管理資訊的幅度。</p>
+<p>管理幅度，怎麼說？它必須不斷決定當下什麼才是重要的。資訊來自於任務本身、記憶，以及工具剛執行完的結果。模型會篩選所有資訊，決定哪些輸入對於下一個思考過程至關重要。好，所以模型負責思考，但它需要工具才能真正執行任何事情，就是這樣。</p>
+<p>工具是連接外部世界甚至內部系統的橋樑。它可以是 API、特定的程式碼函式，或是存取資料庫、向量資料庫（vector stores）的方法，這樣 Agent 就能查詢客戶資料。沒錯，關鍵在於模型會推理出當前步驟需要什麼工具，然後由編排層實際呼叫該工具，並取得工具的回傳結果。</p>
+<p>那個結果，也就是觀察（observation），會直接回饋到模型的 Context 中，為下一個思考週期做準備。這就帶到了編排層，你稱它為「指揮家」。這聽起來不只是執行程式碼而已？喔，遠不止於此。它是整個流程的管理者，負責管理我們提到的操作迴圈：規劃、追蹤記憶或狀態，並執行推理策略（reasoning strategy），例如 Chain of Thought 或 ReAct。ReAct 在 Agent 開發中非常常見，它融合了推理與行動。Agent 會思考：「根據我的目標和現有資訊，我應該做 X」，接著它使用工具行動，觀察結果，然後根據新資訊再次推理。所以它不是盲目地遵循腳本，而是不斷地思考、行動、觀察、再思考。這就是迴圈，也是讓它具備「代理性（agentic）」的原因。它將 LLM 從單純的文字產生器，轉變為能夠真正完成複雜任務的系統。</p>
+<p>能帶我們走一遍這個迴圈嗎？以一個簡單的任務為例，關鍵階段有哪些？當然，我們用白皮書的例子：組織團隊旅遊。第一步很明顯，取得任務。Agent 接收到雙層目標，第二步是掃描現場。</p>
+<p>它在虛擬層面上環顧四周。它有哪些工具？可以存取行事曆嗎？有預訂 API 嗎？記憶中有什麼相關資訊？接著第三步：思考。這是規劃階段，模型會說：「好，為了旅遊...」</p>
+<h3 id="seg-011-020">ReAct迴圈實例與Agent能力等級0至2</h3>
+<p>「首先我需要團隊名單，我應該使用 get_team_roster 工具。」這很合理。第四步：採取行動。編排層實際呼叫那個 get_team_roster 工具。最後是第五步。</p>
+<p>觀察並迭代。工具執行後，可能回傳了一份名單。這份名單（觀察結果）會被加入到 Agent 的 Context 中，也就是它的工作記憶（working memory）。然後，它會直接跳回第三步：思考。</p>
+<p>「好，我有名單了，接下來呢？檢查空檔。」這個週期會不斷重複，直到整體任務（組織旅遊）完成。處理像是「查詢訂單狀態」這類客戶服務問題時，也是同樣的過程。</p>
+<p>Agent 需要規劃：尋找訂單、取得追蹤資訊、查詢物流商、回報結果。每一步都涉及「思考-行動-觀察」的迴圈。懂了，這個迴圈是基礎。現在，白皮書也談到了分類法（taxonomy）。</p>
+<p>也就是 Agent 能力的不同等級。為什麼這很重要？啊，這對於設計和定義 Agent 的範疇至關重要。你需要決定它需要多複雜。0 級是基礎。</p>
+<p>什麼是 0 級？那只是一種語言模型，沒有工具。它只知道它被訓練過的內容，它可以告訴你歷史或解釋概念，但它無法告訴你昨晚比賽的分數。對，它受限於訓練資料，無法得知現實世界的即時資訊。所以 1 級是第一個真正的步驟。</p>
+<p>是「連接式問題解決」。這就是技術介入的地方。對，你將推理引擎連接到技術。現在它可以使用搜尋 API、檢查資料，它可以回答分數問題，因為它能看到即時的知識。</p>
+<p>好的，所以 1 級是接近世界。那什麼是 2 級？2 級是「正式的問題解決」。現在我們正從單一簡單任務，轉向更多元化的目標。這裡的重要技巧是...</p>
+<p>叫做 Context Engineering。沒錯，這意味著 Agent 變得更聰明，能在各個步驟中創造出進度。例如：找到一家好的咖啡店。</p>
+<p>在兩個目標之間。好的，這絕對是多步驟的。一個 2 級的 Agent 會先使用地圖工具計算出實際的中間點座標，然後它會拿那個特定的結果（座標或地名），用來為另一個工具（例如地點搜尋 API）撰寫一個非常精確的查詢。也許是詢問那些座標附近評分 4.0 以上的咖啡店。啊，所以它是利用前一步的輸出，來聰明地塑造下一步的輸入。</p>
+<h3 id="seg-021-030">Agent能力等級3至4與模型路由策略</h3>
+<p>對，它正在主動管理自己的環境，以獲取更好、更有效率的結果，並避免雜訊。那太聰明了。那什麼是第 3 層？第 3 層是「協作多元系統」。這是一個大躍進。現在，你談論的是專業團隊。專業 Agent 開始將其他專業 Agent 視為工具，就像 AI 的小夥伴一樣。有點像。想像一個設計經理 Agent，它獲得一個困難的目標，例如分析競爭價值。它不會自己做所有工作，它會指派給專業 Agent。</p>
+<p>也許是一個市場研究員，也許是一個資料分析師。所以它基本上是呼叫另一個 Agent 的 API。那這跟呼叫一個複雜的函式有什麼不同？好問題。差別通常在於被呼叫的那個 Agent 的自主性。產品經理提供目標，市場研究員接收到目標，可能會使用自己的多步驟規劃、運用自己的專業技術與知識，最後回傳計算結果。</p>
+<p>這不是一個簡單的請求與回應，而是 Agent-to-Agent 的目標委派（goal delegation）。OK，這聽起來開始變得相當複雜，這也帶我們進入了第四層級。第四層級是「自我演進系統（self-evolving system）」，這幾乎是目前技術的最前線。在這裡，系統實際上能夠識別自身能力的缺口，它知道自己不知道什麼，或者做不到什麼。沒錯，而且它能採取步驟來修復這些缺口。所以，如果那個專案經理 Agent 意識到它需要，比方說，針對競爭對手研究的即時社群媒體情緒分析，而目前沒有任何現有的 Agent 或工具能做到這一點。</p>
+<p>那時候，它可能會利用 Agent Creator 的技術，實際建立新的情緒分析人員，或許是將其插入領域設定中。它們正在改變並擴展自己的模式。哇，好的，那是一個很強大的目標。我們來調整一下，如果我們想要建立這些系統，特別是在第一或第二層級之外，我們該如何讓它們在生產環境（production）中具備信心？</p>
+<p>這種不確定性似乎很難處理。確實很難，而這始於模型選擇。你不能只看一般的標準數據，所以最大的模型並不總是最好的。對於 Agent 來說並非如此，你需要的是在特定任務中展現出最佳推理能力，且最重要的是，能最可靠地使用工具的模型。這通常會引導我們採用一種稱為「模型路由（model routing）」的策略。</p>
+<p>路由，就像是把不同的任務發送給不同的模型。沒錯。你可能會使用一個非常強大、或許成本更高的模型（例如 Gemini 1.5 Pro）來處理複雜的規劃步驟或高風險決策；但對於 Agent 工作流程中較簡單、高頻率的任務，例如解釋文字或取得簡單數據，你可能會將這些轉移到更快、更便宜的模型，例如 Gemini 1.5 Flash。這就是在平衡表現與費用。</p>
+<p>談到資源的提供，那工具與它們的關係又是如何呢？你提到了捕捉（capture）與行動。對，捕捉資料，基於實際資料的處理是最重要的。所以你會使用 RAG（Retrieval-Augmented Generation），通常是利用向量資料庫（Vector Database）來搜尋非結構化文件，或是使用 NL2SQL 工具。</p>
+<p>所以 Agent 可以使用自然語言查詢你的結構化資料庫。至於採取行動，這通常是透過封裝成工具的 API 來完成。例如透過日曆 API 排程會議、更新 CRM 紀錄，甚至執行程式碼。有些 Agent 可以在安全的沙盒環境（sandbox environment）中編寫並執行 Python 腳本，以處理非常動態的任務。但為了讓模型能可靠地使用這些工具，它必須知道如何呼叫它們，對吧？</p>
+<p>這絕對是關鍵，這就是 Function Calling 發揮作用的地方。工具需要明確的描述，例如一個 OpenAPI spec，這會告訴模型關於該工具的正確解釋，例如它需要的參數（如訂閱 ID 或客戶 Email）以及它的輸出格式，這樣模型才能生成正確的 API 呼叫。是的，更重要的是，它能夠正確地理解工具的回應。沒有這種結構化的溝通，整個流程就會中斷。好，我們再來看編排（orchestration），我們知道它在執行流程，但它還能夠做什麼？</p>
+<p>它也負責定義 Agent 的個性和行動規則。這通常是透過系統提示詞（system prompt）或規則來達成，就像是告訴它：「你是一位有幫助的 Acme Corp 支援人員，永遠不要提供金融建議」。對，設定基礎性格。另一個大工作是管理記憶。記憶，是的，你通常會區分短期記憶與長期記憶。短期記憶就像是目前任務中支援人員的對話紀錄。</p>
+<h3 id="seg-031-040">記憶機制、AgentOps評測與安全防護</h3>
+<p>也就是觀察到的行動歷史，在目前的對話脈絡中變化。而長期記憶（long-term memory）則會跨會話持續存在。這就是 Agent 如何記住偏好、過去的互動或先前獲得的知識。在架構上，這通常被實作為另一個工具，通常是一個 RAG 系統，與向量資料庫對話，用來儲存與檢索記憶。</p>
+<p>好，所以我們有模型、工具、編排、記憶，但這些東西有時仍然不可預測。你該如何處理測試與除錯？也就是白皮書中所說的 Agent Ops。是的，這與傳統軟體測試有巨大的轉變。你不能只斷言輸出結果，因為即使每次的措辭略有不同，輸出結果可能仍然是完全有效的。所以你該怎麼做？你必須評估品質。</p>
+<p>一種常見的技術是使用 LLM-as-a-judge。你使用另一個強大的語言模型，給它詳細的評分標準，讓它評估 Agent 的輸出。你用 AI 來檢查 AI？基本上是這樣。回應是否符合要求？是否有事實根據？它是否遵守了負面限制？你會針對一組黃金資料集（golden data set）的測試情境，自動執行這些評估。</p>
+<p>當它失敗時，你如何找出原因？除錯很困難。這就是可觀測性工具（observability tools），特別是 OpenTelemetry traces，變得非常有價值的地方。Trace 會給你一份詳細的、逐步的日誌，記錄 Agent 的整個思考過程與軌跡，就像飛行紀錄器一樣。沒錯，它顯示了每一步的提示詞、推理過程、選擇了哪個工具、發送給工具的確切參數、收到的觀察結果，所有細節。它讓你能夠精確定位複雜迴圈中哪裡出了問題。這聽起來很必要。那來自實際使用者的回饋呢？</p>
+<p>人類的回饋是無價之寶。流程應該是：當使用者回報失敗或奇怪的行為時，你不只是修復它，你還要捕捉該情境、重現它，並將其轉化為黃金資料集中新的永久測試案例。這樣你就為系統接種了疫苗，防止該特定錯誤再次發生。沒錯，這能推動持續改進，並隨著時間推移讓 Agent 變得更穩健。我們來談談安全與調整。</p>
+<p>利用技術來發揮這些 Agent 的力量，可能會有一些風險。是的，有一個基本的擔憂，就是信任的交易。更多的用途通常意味著更多的風險。安全需要多層次，也就是所謂的「縱深防禦（defense in depth）」。像是什麼？</p>
+<p>你需要固定的防守線，簡單的規則，像是一個政策引擎（policy engine），封鎖任何試圖超過某個限度的 API 呼叫。是的，但你還要加上 AI 基礎的防守模型，用更多的 AI 來檢查 AI。</p>
+<p>是的，這些模型會在執行前檢查風險。Agent 是否即將洩漏敏感資料？它是否試圖執行禁止的動作？Guard model 會標記它，並可能停止該動作。而這其中關鍵的一部分是給予 Agent 自己的身分。這絕對是根本，Agent 不僅僅是代表使用者行事。</p>
+<p>它是你系統中的一個新角色，它需要自己安全且可驗證的身分。把它想像成數位護照，通常使用像 SPIFFE 這樣的標準。為什麼這很重要？因為它允許權限控管。你可以讓銷售人員得到 CRM 的資源，但拒絕他存取 HR 的資源。這些 Agent 的身分決定了它們能夠觸碰的東西。</p>
+<p>這對個別 Agent 來說很合理，但是當你升級到第三、四層級時，可能有成千上萬個 Agent 在互動。Agent 的擁擠是一個真正的風險，管理成為主要挑戰。你需要 Agent 的管理，通常是透過中心控制核心或閘道（gateway）。是的，所有流量，從使用者到 Agent、Agent 到工具，甚至是 Agent 到 Agent 的通訊，都必須通過這個閘道。它執行政策、處理身分驗證，並為你提供關鍵的單一管理介面（single pane of glass），用來監控整個 Agent 艦隊的日誌、指標與追蹤紀錄。</p>
+<h3 id="seg-041-046">Agent持續學習機制與實際應用案例</h3>
+<p>最後談幾個重點。這些 AI Agent 是如何隨時間學習與進化的？它們會自動變強嗎？它們必須具備適應能力，否則隨著環境變遷，效能就會下降。學習來自於分析運行時的經驗，包含選擇的決策、用戶的回饋，以及來自外部的資訊（例如公司政策的更新）。這些回饋會持續推動調整，可能是透過修正系統提示詞（System Prompt）、改善流程設計，甚至是調整或建立新的工具。至於前面提到的模擬（Simulation），這對專案的健全性至關重要。沒錯，模擬是最終的測試環境，特別是用於複雜的多代理系統。這意味著要有一個專屬、安全且非生產環境（Off-production environment），讓你可以模擬互動、使用合成數據（Synthetic data），甚至納入領域專家（Domain experts），來進行壓力測試並優化 Agent 之間的協作，或是處理新穎狀況，同時不會影響到真實用戶。</p>
+<p>我們用一些例子來具體說明。以 Google Co-Scientist 為例，這是一個非常迷人的案例，屬於 Level 3 甚至接近 Level 4 的科學研究系統。它就像一位虛擬的研究夥伴，由一個主管級的 Agent 管理專案，將擬定假設、設計實驗、分析數據等任務委派給一組專業的 Agent 團隊。它會不斷迭代、精煉想法，基本上模擬了人類的研究工作流程，但速度可能快得多。</p>
+<p>至於 AlphaDev，這聽起來更抽象一些，它絕對屬於 Level 4 的範疇。這是一個專門用於發現與優化演算法的 AI 系統。它利用大型語言模型（LLM）的程式碼生成能力來建立潛在的演算法，並結合自動化的演化過程進行嚴格的測試與改進。據報導，它確實發現了很有用的東西，例如更有效率的資料中心運作方式，甚至是更快的基礎數學運算方法，像是矩陣乘法。</p>
+<p>關鍵在於這種合作關係：AI 負責生成解決方案（通常以程式碼形式），而人類則提供專家指導，透過評估指標（Evaluation metrics）定義什麼才是更好的演算法，並確保解決方案是可理解的。總結來說，打造成功的 Agent 不僅僅是擁有最聰明的模型，完全不是這樣。這就是核心訊息：Agent 是「用於推理的模型」、「用於行動的工具」以及「管理循環的編排層（Orchestration layer）」三者的結合。</p>
+<p>成功與否取決於周邊的工程嚴謹度，包括架構、治理、安全性、測試與可觀測性（Observability）。這才是讓系統達到生產等級（Production ready）的關鍵。對於正在聽課的各位，重點在於你們的角色正在演變：你們不再只是單純的程式設計師，而是成為引導這些日益自主系統的架構師與指揮官。沒錯，這些 Agent 不僅僅是華麗的自動化工具，它們有潛力成為真正具備協作與適應能力的夥伴，協助處理複雜的工作。</p>
+<p>這是一個強大的概念。我們非常鼓勵大家去查看 Google 與 Kaggle 的課程教材，深入研讀那份白皮書，並開始思考如何建立屬於你自己的生產級 Agentic 系統。未來，顯然已經到來。</p></main>
+      </div>
+      <div class="footer-note">本頁由 lessons Markdown 轉換而來。Mermaid 圖表需瀏覽器載入 Mermaid library 後渲染。</div>
+    </article>
+  </div>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+  </script>
+</body>
+</html>

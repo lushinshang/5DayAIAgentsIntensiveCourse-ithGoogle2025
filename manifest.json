@@ -1,0 +1,60 @@
+{
+  "count": 11,
+  "items": [
+    {
+      "title": "Agent Quality",
+      "source": "Agent Quality.md",
+      "html": "Agent Quality.html"
+    },
+    {
+      "title": "Agent Tools & Interoperability with MCP",
+      "source": "Agent Tools & Interoperability with MCP.md",
+      "html": "Agent Tools & Interoperability with MCP.html"
+    },
+    {
+      "title": "Context Engineering: Sessions & Memory",
+      "source": "Context Engineering- Sessions & Memory.md",
+      "html": "Context Engineering- Sessions & Memory.html"
+    },
+    {
+      "title": "DAY 1 Livestream - Foundations of Agents",
+      "source": "DAY 1 Livestream - Foundations of Agents.md",
+      "html": "DAY 1 Livestream - Foundations of Agents.html"
+    },
+    {
+      "title": "DAY 2 Livestream - Tools and Extensions",
+      "source": "DAY 2 Livestream - Tools and Extensions.md",
+      "html": "DAY 2 Livestream - Tools and Extensions.html"
+    },
+    {
+      "title": "DAY 3 Livestream - Context and Memory",
+      "source": "DAY 3 Livestream - Context and Memory.md",
+      "html": "DAY 3 Livestream - Context and Memory.html"
+    },
+    {
+      "title": "DAY 4 Livestream - Agent Evaluation and Quality",
+      "source": "DAY 4 Livestream - Agent Evaluation and Quality.md",
+      "html": "DAY 4 Livestream - Agent Evaluation and Quality.html"
+    },
+    {
+      "title": "DAY 5 Livestream - Production Agents and Capstone",
+      "source": "DAY 5 Livestream - Production Agents and Capstone.md",
+      "html": "DAY 5 Livestream - Production Agents and Capstone.html"
+    },
+    {
+      "title": "How to use Kaggle Notebooks",
+      "source": "How to use Kaggle Notebooks.md",
+      "html": "How to use Kaggle Notebooks.html"
+    },
+    {
+      "title": "Introduction to Agents",
+      "source": "Introduction to Agents.md",
+      "html": "Introduction to Agents.html"
+    },
+    {
+      "title": "Prototype to Production",
+      "source": "Prototype to Production.md",
+      "html": "Prototype to Production.html"
+    }
+  ]
+}

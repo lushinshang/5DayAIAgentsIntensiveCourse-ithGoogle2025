@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototype to Production</title>
+  <style>
+:root{
+  color-scheme: light;
+  --bg:#f7f4ed;
+  --paper:#fffdf8;
+  --ink:#22201c;
+  --muted:#5a534a;
+  --line:#e3dccf;
+  --accent:#2563eb;
+  --accent-soft:#e8f0ff;
+  --code-bg:#1f2937;
+  --code-ink:#f8fafc;
+  --table-head:#f1eadc;
+  --shadow:0 18px 48px rgba(63,50,33,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34rem),
+    linear-gradient(180deg,#fbf8f1 0%,var(--bg) 36rem);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;
+  line-height:1.72;
+  letter-spacing:0;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-shell{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  color:var(--muted);font-size:14px;margin-bottom:24px
+}
+.back-link{font-weight:700}
+.article{
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(227,220,207,.8);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero{
+  padding:48px 48px 30px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,240,255,.72));
+}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+  color:#1d4ed8;font-size:13px;font-weight:700;margin-bottom:18px
+}
+h1{
+  max-width:860px;margin:0;
+  font-size:clamp(2.2rem,5vw,3.45rem);
+  line-height:1.12;
+  text-wrap:balance;
+}
+.meta{margin-top:16px;color:var(--muted);font-size:15px}
+.layout{padding:32px 48px 54px}
+.content{max-width:760px;width:100%;margin:0 auto}
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;
+  border-bottom:1px solid var(--line);
+  padding:0 0 18px;margin:0 0 28px;font-size:14px
+}
+.toc-title{display:none}
+.toc a{white-space:nowrap;color:var(--muted);padding:6px 12px;border-radius:999px;background:#f2eadf;line-height:1.35}
+.toc a:hover{color:var(--accent);background:var(--accent-soft);text-decoration:none}
+h2{font-size:1.72rem;line-height:1.28;margin:2.2em 0 .7em;padding-top:.2em;text-wrap:balance}
+h3{font-size:1.22rem;margin:1.65em 0 .45em;color:#37322b}
+p{margin:0 0 1.05em}
+ul,ol{padding-left:1.35em;margin:0 0 1.1em}
+li{margin:.28em 0}
+blockquote{
+  margin:1.2em 0;padding:14px 18px;border-left:4px solid var(--accent);
+  background:#f5f8ff;color:#383f4a;border-radius:0 10px 10px 0
+}
+code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:.92em;background:#eee8dc;padding:.16em .36em;border-radius:5px
+}
+pre{
+  overflow:auto;background:var(--code-bg);color:var(--code-ink);
+  padding:18px;border-radius:12px;line-height:1.55;font-size:14px
+}
+pre code{background:transparent;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;min-width:8rem}
+th{background:var(--table-head);text-align:left}
+.mermaid-card{
+  margin:1.4em 0;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:#fff;overflow:auto
+}
+.mermaid-card .caption{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.mermaid{min-width:560px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.footer-note{padding:22px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:#faf6ee}
+@media (max-width:900px){
+  .site-shell{padding:16px 12px 36px}
+  .hero{padding:34px 24px 24px}
+  .layout{padding:26px 22px 40px}
+  .content{max-width:none;margin:0}
+  .mermaid{min-width:0}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← 課程目錄</a>
+      <span>5-Day AI Agents Intensive Course with Google</span>
+    </div>
+    <article class="article">
+      <header class="hero">
+        <div class="eyebrow">AI Agents 教材 HTML 版</div>
+        <h1>Prototype to Production</h1>
+        <div class="meta">來源 Markdown：Prototype to Production.md</div>
+      </header>
+      <div class="layout">
+        <nav class="toc" aria-label="章節導覽"><div class="toc-title">章節導覽</div><a href="#學習目標">學習目標</a>
+<a href="#一句話總結">一句話總結</a>
+<a href="#這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</a>
+<a href="#核心觀念">核心觀念</a>
+<a href="#課程重點整理">課程重點整理</a>
+<a href="#mermaid-概念圖">Mermaid 概念圖</a>
+<a href="#mermaid-流程圖">Mermaid 流程圖</a>
+<a href="#實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</a>
+<a href="#常見誤解與正確觀念">常見誤解與正確觀念</a>
+<a href="#字彙表">字彙表</a>
+<a href="#導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</a>
+<a href="#小練習與思考題">小練習與思考題</a>
+<a href="#本堂課檢核清單">本堂課檢核清單</a>
+<a href="#來源與處理紀錄">來源與處理紀錄</a>
+<a href="#逐字稿中文翻譯">逐字稿中文翻譯</a></nav>
+        <main class="content">
+<h2 id="學習目標">學習目標</h2>
+<ul>
+<li>理解本堂課在「5-Day AI Agents Intensive Course with Google」中的位置。</li>
+<li>掌握 Production readiness、部署、監控、治理 的核心概念。</li>
+<li>能把課程觀念轉成台灣 AI/資訊現場可用的設計檢查項目。</li>
+</ul>
+<h2 id="一句話總結">一句話總結</h2>
+<p>把 Agent 從 demo 推進到 production：部署、監控、權限、成本、延遲、版本控管與人機協作。</p>
+<h2 id="這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</h2>
+<p>本堂課連接「模型如何推理」與「系統如何可靠執行」。對新手而言，最重要的是不要把 Agent 只理解成會聊天的模型，而要理解成由模型、工具、上下文、記憶、評測與治理共同組成的任務型系統。</p>
+<h2 id="核心觀念">核心觀念</h2>
+<ul>
+<li><strong>Production readiness</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>部署</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>監控</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>治理</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>資安觀點</strong>：Production Agent 必須具備身分驗證、授權、秘密管理、審計、告警與回復策略。</li>
+</ul>
+<h2 id="課程重點整理">課程重點整理</h2>
+<ul>
+<li>Agent 的價值來自多步驟任務處理，不只是單次文字生成。</li>
+<li>工具、記憶與上下文會擴大能力，也會擴大攻擊面與治理需求。</li>
+<li>正式環境需要評測、監控、權限控管、人類確認與失敗復原。</li>
+<li>學習本課時，應把每個概念放回「目標 -&gt; 規劃 -&gt; 工具 -&gt; 觀察 -&gt; 修正」的迴圈中理解。</li>
+</ul>
+<h2 id="mermaid-概念圖">Mermaid 概念圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">mindmap
+  root(Agent 學習地圖)
+    Production readiness
+      觀念釐清
+      實作限制
+    部署
+      工程取捨
+      安全邊界
+    品質治理
+      評測
+      監控
+      稽核
+</div></figure>
+<h2 id="mermaid-流程圖">Mermaid 流程圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">flowchart TD
+  A[使用者目標] --&gt; B[模型理解任務]
+  B --&gt; C[上下文與記憶整理]
+  C --&gt; D{需要工具嗎}
+  D -- 是 --&gt; E[工具呼叫與權限檢查]
+  E --&gt; F[取得觀察結果]
+  D -- 否 --&gt; G[產生回應或計畫]
+  F --&gt; H[評估結果是否足夠]
+  H -- 不足 --&gt; B
+  H -- 足夠 --&gt; I[輸出並留下紀錄]
+  G --&gt; I
+
+  classDef goal fill:#e8f0ff,stroke:#2563eb,color:#1d4ed8,stroke-width:2px
+  classDef process fill:#fff7e6,stroke:#d97706,color:#92400e,stroke-width:1px
+  classDef decision fill:#fef3c7,stroke:#d97706,color:#92400e,stroke-width:2px
+  classDef tool fill:#dcfce7,stroke:#16a34a,color:#166534,stroke-width:2px
+  classDef output fill:#f3e8ff,stroke:#9333ea,color:#6b21a8,stroke-width:2px
+
+  class A goal
+  class B,C,G process
+  class D,H decision
+  class E,F tool
+  class I output
+</div></figure>
+<p class="meta">圖例：<strong style="color:#1d4ed8">藍＝目標/輸入</strong>・<strong style="color:#92400e">橘＝推理與決策</strong>・<strong style="color:#166534">綠＝工具呼叫與權限檢查</strong>・<strong style="color:#6b21a8">紫＝輸出與紀錄</strong></p>
+<h2 id="實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</h2>
+<p>在企業、政府或 SOC 情境中，Agent 通常會碰到內部知識庫、票務系統、雲端資源、弱掃報告、端點紀錄或 SIEM 查詢。這些工具一旦接上 Agent，就必須把資料分級、權限控管、操作稽核與異常告警列為設計的一部分。</p>
+<h2 id="常見誤解與正確觀念">常見誤解與正確觀念</h2>
+<table>
+<thead>
+<tr>
+<th>常見誤解 ❌</th>
+<th>正確觀念 ✅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型夠強就等於 Agent 可靠</td>
+<td>Agent 可靠性來自模型、工具、流程、評測與治理的整體設計</td>
+</tr>
+<tr>
+<td>工具越多越好</td>
+<td>工具越多，越需要最小權限、明確 schema、測試與監控</td>
+</tr>
+<tr>
+<td>記憶越完整越好</td>
+<td>記憶要可控、可刪、可追溯，不能無限制累積敏感資訊</td>
+</tr>
+</tbody>
+</table>
+<h2 id="字彙表">字彙表</h2>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+<th>資安/工程語境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>代理程式 / 智慧代理</td>
+<td>具備目標、推理、工具使用與迭代能力的 AI 系統。</td>
+<td>可視為能代表使用者或服務帳號操作外部系統的軟體元件。</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>編排</td>
+<td>管理 Agent 的任務流程、狀態、工具呼叫與觀察回饋。</td>
+<td>可放入政策檢查、人類確認、重試與告警。</td>
+</tr>
+<tr>
+<td>ReAct</td>
+<td>推理與行動迴圈</td>
+<td>Reasoning and Acting，讓 Agent 在思考、行動、觀察之間迭代。</td>
+<td>每個 action 都應有可追溯紀錄。</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>會話</td>
+<td>一次互動或任務過程中的狀態容器。</td>
+<td>需要明確生命週期與使用者隔離。</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>記憶</td>
+<td>跨回合保存可重用資訊的機制。</td>
+<td>要設計保留期限、刪除、分類與存取控制。</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>檢索增強生成</td>
+<td>先檢索相關資料，再讓模型基於資料回答或行動。</td>
+<td>檢索來源要可驗證，並防範文件型 prompt injection。</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>模型上下文協定</td>
+<td>Model Context Protocol，用一致介面連接 AI 應用與外部資料、工具、工作流。</td>
+<td>降低整合成本，也引入 MCP server 信任、權限與供應鏈風險。</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>評測</td>
+<td>用資料集、指標與測試流程衡量 Agent 表現。</td>
+<td>應包含越權、注入、資料外洩與工具誤用測試。</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>可觀測性</td>
+<td>透過 logs、metrics、traces 理解系統行為。</td>
+<td>是資安稽核、事故調查與品質改善的基礎。</td>
+</tr>
+<tr>
+<td>Prompt injection</td>
+<td>提示注入</td>
+<td>攻擊者把惡意指令藏在輸入或文件中，誘導模型違反原本規則。</td>
+<td>Agent 接工具與 RAG 後的核心風險。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</h2>
+<ul>
+<li>Google ADK 文件已把 Agent 開發延伸到 Python、TypeScript、Go、Java、Kotlin，並強調 graph workflows、multi-agent workflows、evaluation、observability、safety and security。</li>
+<li>MCP 已成為連接 AI 應用、資料來源、工具與工作流的重要開放協定；它降低整合成本，但不能取代授權、審計與工具信任管理。</li>
+<li>正式環境 Agent 應把日誌、指標、追蹤資料、工具呼叫紀錄、人類核准紀錄視為必要設計，而不是上線後才補。</li>
+<li>資安補正：prompt injection、tool poisoning、資料外洩、越權工具呼叫與供應鏈風險，應納入 Agent 評測資料集。</li>
+</ul>
+<h2 id="小練習與思考題">小練習與思考題</h2>
+<ul>
+<li>請用三句話說明本堂課最重要的 Agent 觀念。</li>
+<li>如果把本堂課概念用在 SOC 分析助理，哪些工具可以開放？哪些動作必須人類確認？</li>
+<li>請設計一個會失敗的案例，說明缺少評測或權限控管會造成什麼問題。</li>
+</ul>
+<h2 id="本堂課檢核清單">本堂課檢核清單</h2>
+<ul>
+<li>[ ] 我能分辨模型、工具、上下文、記憶與編排層的責任。</li>
+<li>[ ] 我能說明本堂課至少三個專有名詞的中英文。</li>
+<li>[ ] 我能指出一個 Agent 實作時的資安風險。</li>
+<li>[ ] 我能把課程內容對應到 Mermaid 流程中的某個節點。</li>
+</ul>
+<h2 id="來源與處理紀錄">來源與處理紀錄</h2>
+<ul>
+<li>來源主題：<code>Whitepaper Companion Podcast - Prototype to Production</code></li>
+<li>使用檔案：<code>Whitepaper Companion Podcast - Prototype to Production.json</code>、<code>Whitepaper Companion Podcast - Prototype to Production.srt</code>、<code>Whitepaper Companion Podcast - Prototype to Production.tsv</code>、<code>Whitepaper Companion Podcast - Prototype to Production.txt</code>、<code>Whitepaper Companion Podcast - Prototype to Production.vtt</code></li>
+<li>結構化段落數：517</li>
+<li>導讀段落數：53</li>
+<li>
+<p>代表性原文摘錄：</p>
+</li>
+<li>
+<p>所以，你知道，你能够很快地打开一个AI人员的模型这些日子，也许只是几分钟，对吗？</p>
+</li>
+<li>捕捉一些资料，做一个基本的决定，看起来很棒。</li>
+<li>呃，示范总是很厉害的。</li>
+<li>但是这里有个重点，就是人们实际上发布这些东西的实际检查。</li>
+<li>嗯。</li>
+<li>把那种酷的示范进行制作，让它成为公司真的能依靠的东西。</li>
+<li>嗯。</li>
+<li>那是一场全新的球赛。</li>
+</ul>
+<h2 id="逐字稿中文翻譯">逐字稿中文翻譯</h2>
+<blockquote>
+<p>說明：本段放在每堂課 Markdown 最後。來源為同名 <code>.txt</code> 逐字稿，已使用 Gemini Flash Lite 依上下文批次翻譯為台灣常用繁體中文；必要專有名詞保留中英並用。模型：<code>gemini-3.1-flash-lite</code>。</p>
+</blockquote>
+<h3 id="seg-001-010">從Demo到Production的AgentOps挑戰</h3>
+<p>你知道，現在要快速啟動一個 AI 模型原型（Prototype）非常容易，可能只需要幾分鐘，對吧？抓取一些資料、做個簡單的決策，看起來效果很棒。呃，展示（Demo）起來總是令人驚艷。但重點在於，當人們真正要發布這些東西時，那才是真正的考驗。要把那種酷炫的展示轉化為公司真正能依賴的產品，那完全是另一回事。這就是我們常聽到的『最後一哩路』問題，坦白說，這有時更像是一場艱難的跋涉。</p>
+<p>沒錯，這正是我們今天要探討的主題。我們將深入探討營運生命週期，也就是所謂的 AgentOps。重點在於如何將一個 AI Agent 從一個聰明的玩具，轉變為穩健且企業級（Enterprise-ready）的解決方案。我們的指南是來自 Google x Kaggle 的《5-Day AI Agents Intensive Course》中的 Day 5 白皮書，標題為《Deploying, Scaling, Productionizing, and A2A》。這基本上就是一份營運手冊。</p>
+<p>確實如此。這份白皮書的主要目標對象是 AI 工程師、MLOps 人員、系統維運人員，以及任何需要讓這些 Agent 在現實世界中穩定運作的人。所以我們今天的任務是解決這些需求：預備、維護，以及處理 Agent 與人互動的那些 A2A（Agent-to-Agent）問題。沒錯，如果你需要證明這些產業級應用為何重要，我的意思是，從具體角度來看，80% 的開發心力其實並不在核心 AI 技術上，這是不可能的。</p>
+<p>是的，重點在於網路連線、安全性、持續的驗證，以及所有為了讓系統安全可靠所需的基礎建設。哇，80% 的心力都在這些地方，這完全改變了你的觀點，對吧？沒錯，這不僅僅是調整參數，也不僅僅是建立模型而已。</p>
+<p>而是建立廣泛的系統。沒錯，你知道，傳統的 MLOps 有所幫助，但它們並不完全適用於這些 Agent。為什麼？為什麼 Agent 這麼不同？想一想，傳統的 ML 模型是預測性的，對吧？</p>
+<p>輸入 X 得到輸出 Y，大致上是這樣。但 Agent 是動態的，它們會互動、會記憶，執行路徑也會不斷改變。我明白了，就像這種動態的 tool calling 編排概念，Agent 會即時判斷要使用什麼工具以及如何使用。沒錯，而且你該如何可靠地測試或版本控制一個可能永遠不會走相同執行路徑的系統？這真的很頭痛，對吧？這也與狀態管理（State Management）有關。沒錯，可擴展的狀態管理是關鍵，Agent 需要記憶才能在多次互動中發揮作用，且必須安全、高效地管理這些記憶，特別是在面對成千上萬甚至數百萬用戶時，這是一個嚴峻的系統設計挑戰。</p>
+<p>而且我敢說，不可預測的成本和延遲（Latency）對預算編列來說簡直是惡夢。喔，絕對是。一個 Agent 可能只執行一步，也可能執行 50 步；它可能呼叫一個便宜的工具，也可能呼叫 10 個昂貴的工具。如果沒有像快取（Caching）或預算限制（Budgeting limits）這樣的智慧控制機制，成本可能會失控。所以，這確實很複雜。那這份白皮書一定提供了一些解決方案吧？對，這裡有哪些核心重點？是的，這涉及到三個必須做對的基礎：第一，自動化測試；第二，自動化擴展的 CI/CD 流程；第三，複雜的觀測能力（Observability）。</p>
+<p>自動化測試很重要，但我們先談談技術。這篇文章其實是從其他層面開始的。是的，沒錯，它主要是從人員與流程開始談起。這很合理，如果你的客服 Agent 開始，我不知道，不小心給了客戶錯誤的折扣碼，這是不應該發生的。</p>
+<p>對，基本上這並不是模型本身的錯誤，它可能是一個流程上的失敗。團隊無法定義正確的防護圈（Guardrails），或者無法正確地測試它們。這是關於管理的問題。所以，正確的團隊結構和責任劃分是第一步。我們仍然需要我們的網路平台人員和 MLOps 團隊。</p>
+<p>但哪些是針對 Generative AI 的新角色呢？這篇文章描述了兩種新的專業角色：Prompt Engineer 和 AI Engineer。我常聽到這些術語，他們實際上做什麼？這是一個非常有趣的組合。他們需要技術能力來撰寫有效的系統指令（System Instructions）和 Prompt，但同時也需要深厚的領域知識。他們是定義 Agent 憲法（Constitution）和安全邊界的人。</p>
+<h3 id="seg-011-020">評測門檻設計與CI/CD漸進式漏斗</h3>
+<p>定義在特定情境下什麼樣的回答是好或壞。有點像是 Agent 的良知與規則手冊的結合。沒錯，差不多是這樣。至於 AI Engineer，他們則是將這些藍圖轉化為真實、穩健且可擴展系統的人。他們負責建立後端系統。沒錯，他們處理整合防護圈、在需要時建立 RAG（Retrieval-Augmented Generation）系統、連接工具，最重要的是，建立並維護我們提到的自動化評估系統。</p>
+<p>它們能確保 Prompt Engineer 的構想在規模化時穩定運作。這些新舊團隊必須緊密合作，對吧？例如確保雲端團隊設定好驗證機制，讓 AI Agent 無論 Prompt 怎麼寫，都無法存取受限的資料庫。沒錯，這種緊密的協調是不可妥協的。這也直接帶出下一個重點：邁向 Production 的實際旅程，也就是 Pre-production 引擎。這裡的核心原則聽起來就是「測試優先」。完全正確，論文將其定義為「以評估為門檻的部署」（evaluation-gated deployment）。</p>
+<p>很簡單，在通過嚴格檢查、證明其有效且安全之前，任何 AI Agent 都不能接觸真實使用者。但評估 AI Agent 跟評估標準的 ML 模型不同，對吧？你提到它們的路徑是動態的。沒錯，你不能只看最終輸出。它是否產生幻覺（hallucination）？當然，那是壞事，但你還必須確認：它是否選擇了正確的工具（tool）？</p>
+<p>它是否正確使用該工具？它是否遵循了預期的推理路徑？你評估的是整個過程，也就是行為品質。那要如何實作這種檢查或品質門檻（quality gate）呢？論文討論了幾種方式，例如手動的 Pre-PR 評估，工程師執行評估套件並取得報告。</p>
+<p>並在 Pull Request 中附上該報告。這是合併程式碼前強制的人工審核步驟，或許比較靈活，適合早期階段。但真正穩健的方法是自動化的 Pipeline 門檻，也就是將評估測試自動整合進 CI/CD Pipeline 中。所以，如果 AI Agent 在任務完成率或安全性分數等關鍵指標上，對照 Golden Data Set 的表現低於特定門檻時...</p>
+<p>沒錯。那個 Golden Data Set，也就是你信任的測試案例集，至關重要。如果測試失敗，Pipeline 就會停止，部署會自動被阻擋，除非有特別設定，否則不需要人工介入。這聽起來才是正確的工程控制。而這個門檻是更大型自動化 CI/CD Pipeline 的一部分，論文將其描述為一個漏斗。沒錯，一個漸進式的漏斗。</p>
+<p>核心概念是「左移」（shift left），盡可能早且低成本地捕捉錯誤。它分為三個主要階段。第一階段是合併前的整合，也就是基礎的持續整合（CI）。這會在程式碼合併到主分支前執行，必須快速執行元件測試、程式碼測試、連線測試，甚至是快速的安排測試。</p>
+<p>並且一定要使用那套核心的高效能測試系統，目標是快速反應。明白，保持主體乾淨。如果通過了這些測試，接下來要做什麼？接著是第二階段：連線測試與測試後階段，這是持續部署（CD）的部分。</p>
+<p>系統會被部署到一個盡可能貼近生產環境的測試環境中。這裡會進行更繁重的測試，也就是那些需要更多時間或資源的項目，例如負載測試（load testing）以觀察流量處理能力、與真實外部服務的整合測試，或許還有內部使用者測試，也就是大家常說的「吃自己的狗食」（dog fooding）。</p>
+<p>也就是讓自家員工先使用，這樣能在真實使用者發現前找出細微的 Bug。至於第三階段，就是受控的 Production 部署。在通過 Staging 環境後，你必須部署經過驗證的同一個 Build Artifact，而不是重新建置，一致性是關鍵。</p>
+<h3 id="seg-021-030">部署策略、版本控制與SAIF三層防禦</h3>
+<p>而這個步驟通常需要最後的人工確認，例如由產品負責人簽核。這一切都依賴於基礎設施即程式碼（Infrastructure as Code），例如 Terraform，來保持環境的一致性。當然，你還需要像 Pytest 這樣自動化測試框架，並針對 AI Agent 的特性進行調整，例如測試對話流程。</p>
+<p>檢查推理軌跡（reasoning trace）與驗證記憶內容，比一般的軟體測試複雜得多。即便做了所有測試，系統在正式環境（production）中還是可能出錯，對吧？所以該如何安全地進行部署（rollout）呢？沒錯，你需要安全的部署策略，不能直接對所有使用者一鍵啟用。或許可以從金絲雀部署（canary release）開始，先將新版本推送給 1% 的使用者。</p>
+<p>密切監控是否有錯誤或異常行為。或者使用藍綠部署（blue-green deployments）。沒錯，藍綠部署。準備兩套完全相同的正式環境，將新版本部署到綠色環境，而使用者仍在藍色環境。一旦確認運作正常，再將流量切換過去。這意味著零停機時間，且若發生問題能立即回滾（rollback）。</p>
+<p>也可以進行 A/B 測試，比較不同版本的 Agent 在實際商業指標上的表現。絕對是這樣，這對於確認你的 Agent 是否真的在現實世界中表現更好至關重要。而這一切的基礎，就是嚴謹的版本控制。</p>
+<p>所有東西都要版本化。沒錯，全部都要。除了程式碼，還包括 Prompt、工具（tools）的 Schema、記憶體結構等。每一項都需要版本號，這樣當狀況失控時，才能立即回滾到先前已知的穩定狀態。</p>
+<p>這就像是正式環境的「復原」按鈕。這種回滾能力聽起來非常關鍵，特別是考慮到 Agent 帶來的獨特安全風險。論文中提到了像是 Prompt Injection（提示詞注入）。沒錯，Prompt Injection 是個大問題，透過欺騙讓 Agent 忽略其指令；還有資料外洩（data leakage），可能會不小心洩漏敏感資訊；甚至還有記憶體中毒（memory poisoning），攻擊者可能會破壞 Agent 的記憶體。</p>
+<p>進而影響未來的行為。天啊，那該如何防禦這些攻擊呢？論文提到了 Google 基於 SAIF（Secure AI Framework）的安全 AI Agent 方法，包含三層防禦。沒錯，第一層是政策定義（policy definition），這是透過系統指令（system instructions）來設定 Agent 的基本規則。</p>
+<p>可以把它想像成 Agent 的憲法，也就是核心準則。第二層是護欄（guardrails）與過濾機制。這是實作硬性停止與檢查的地方，包括使用像 Perspective API 這類工具進行輸入過濾，在 Agent 接收到訊息前就阻擋有害或惡意的使用者輸入，同時也包含輸出過濾。</p>
+<p>沒錯，還有輸出過濾。在回應傳送給使用者前進行檢查，使用像 Vertex AI 安全過濾器來攔截 PII（個人識別資訊）、仇恨言論等內容。關鍵的是，這一層還包含了「人在迴路」（Human-in-the-loop, HITL）的升級機制，對於高風險操作，必須由人類進行核准。沒錯，例如確認大額金融交易或刪除關鍵資料。</p>
+<p>這增加了一道至關重要的安全檢查。第三層是持續保證（continuous assurance）。安全性不是一次性的設定，你需要持續進行嚴格的評估，專注於安全性、專門的負責任 AI（responsible AI）測試以及主動的紅隊測試（red teaming）。紅隊測試？就像是刻意嘗試破解自己 Agent 的安全功能嗎？</p>
+<h3 id="seg-031-040">可觀測性三支柱與資安應變循環</h3>
+<p>沒錯。你的團隊成員職責就是像攻擊者一樣思考，在壞人發現之前找出漏洞。這能讓整個系統隨著時間變得更強大。安全性是一個持續的過程。好的，我們已經安全地建置並謹慎部署，現在系統上線了，焦點完全轉移到維運（operations）對吧？</p>
+<p>沒錯，就是日常管理。我們進入了持續維運循環：觀察（observe）、行動（act）、演進（evolve）。因為 Agent 是自主運作的，不能部署完就置之不理，必須持續監控與管理。所以第一步就是觀察。</p>
+<p>正如論文中所提到的，建立 AI Agent 的感知系統需要深入洞察其運作機制與背後邏輯。這仰賴可觀測性（Observability）的三大支柱：Logs（日誌）、Traces（追蹤）與 Metrics（指標）。Logs 是最基礎的，記錄了事件的詳細過程，就像是一本詳實的日記，記錄了每個決策與 tool calling 的時間戳記。但單靠 Logs 資訊量過於龐大，這時就需要 Traces。Traces 能將 Logs 串聯起來，提供完整的敘事脈絡，透過唯一的 ID 追蹤請求在 Agent 推理與 tool calling 過程中的路徑，甚至跨越不同服務。這能讓你觀察到事件的因果鏈，對於除錯動態行為至關重要。而 Metrics 則是高層次的總覽，就像是彙整後的成績單，追蹤延遲（Latency）、錯誤率、工具成功率、單次互動成本與使用者滿意度等指標，呈現系統的整體健康狀況。</p>
+<p>有了這些詳細的觀測數據，你就能進行營運控制。該如何維持系統的健康與擴充性？一個關鍵的架構原則是將 Agent 的邏輯與狀態（State）解耦。將記憶體與 Session 資料儲存在外部，例如使用 NoSQL 資料庫或 Cloud SQL。這樣一來，你就能水平擴充 Agent 邏輯，只需增加實例（Instance）數量，而不會讓狀態成為效能瓶頸。當然，這過程中需要權衡各種取捨。</p>
+<p>也就是速度、可靠性與成本之間的平衡。為了提升速度，你可以使用快取（Caching）或平行處理任務；為了提升可靠性，則需要針對 tool calling 實作自動重試機制，並搭配指數退避（Exponential back-off）。但這要求工具必須具備冪等性（Idempotent）。所謂冪等性，是指可以安全地重複執行。例如呼叫「查詢天氣」工具兩次沒問題，但呼叫「信用卡扣款」工具兩次就會出問題。</p>
+<p>因此，涉及狀態變更的工具必須謹慎設計，確保重試不會引發問題。至於成本，則可以透過優化 Prompt 或批次處理請求來達成。這是一個持續的平衡過程。如果即便做了防護，仍發生資安問題該怎麼辦？你需要一套資安應變手冊（Security response playbook）。你需要預先定義好流程，以便能立即反應。流程通常是：首先進行圍堵（Containment），立即止血，利用斷路器（Circuit breaker）或功能旗標（Feature flag）即時停用受影響的工具或功能。</p>
+<p>接著是損害控制，將可疑請求或受影響的使用者導向人工審核佇列（Human-in-the-loop, HITL），以釐清攻擊的範圍與性質。進行調查後，最後是解決問題。開發修補程式、更新 Prompt、強化輸入過濾器或修復程式碼錯誤，並透過你已經建立的自動化 CI/CD 管線立即部署。快速反應是關鍵。</p>
+<p>這完美銜接了循環的最後一部分：演進（Evolve）。從生產環境的觀察中學習，這不僅是被動地修復錯誤，而是根據真實世界的數據主動優化 Agent。同樣地，自動化 CI/CD 管線正是推動快速演進的核心引擎。</p>
+<p>因此，工作流程是：從生產環境的 Logs 或 Metrics 中發現問題，進行分析，甚至將該失敗案例轉化為黃金評估資料集（Golden evaluation data set）的新測試案例。如此一來，生產環境的失敗就能直接改善未來的測試品質。這很聰明。</p>
+<p>接著優化 Agent，調整 Prompt、調整防護機制（Guardrail）或更新工具，並透過管線推送改進，可能在數小時或數天內就部署出更好、更安全的版本，而不是數週或數個月。</p>
+<h3 id="seg-041-050">MCP與A2A協定：工具互動與Agent協作</h3>
+<p>這就是目標。好的，這涵蓋了如何管理單一 Agent。但當你有大量 Agent，且由不同團隊開發專用 Agent 時會發生什麼事？論文中提到了互通性（Interoperability），對吧？沒錯，這至關重要。</p>
+<p>若要擴大影響力，假設一個團隊開發了優秀的客服 AI Agent，另一個團隊開發了精準的詐騙偵測 Agent，它們通常是各自獨立的，難以協作或共享資訊，這會導致極大的效率低落，形成所謂的「資料孤島（Silos）」。該如何打破這些隔閡？這就是 Agent 互動協定（Protocols）發揮作用的地方。該論文闡述了兩個主要的互補協定：Model Context Protocol (MCP) 與 Agent-to-Agent (A2A) 協定。先談談 MCP，它是做什麼用的？MCP 主要用於與工具或特定資源互動，處理那些難以定義的細節，例如查詢 LinkedIn 的即時資訊，它具有特定的設定要求與知識存取能力。沒錯，就像是使用 API，而 A2A 則是另一回事。</p>
+<p>A2A 是用於與其他智慧型 Agent 合作的協定。它是定義目標導向的，不再侷限於特定的操作，而是為了達成某個具體目標。例如，告訴一位專業分析師 Agent：「分析最近的客戶流失數據，並建議三種維護策略」。所以，一個是針對工具，另一個是針對夥伴，沒錯。</p>
+<p>它們經常協作。文章舉了一個很棒的例子：自動化維修商。業務人員 Agent 可能會提出一個複雜的任務，例如「解決這個引擎問題」，並透過 A2A 呼叫機械師 Agent。沒錯，而機械師 Agent 可能會使用 MCP 來與具體工具互動，例如檢查檢測器。</p>
+<p>或者在圖表中提取部分數據。A2A 是高層目標，MCP 是底層工具互動，這很合理。那麼 A2A 使用的 Agent 如何找到彼此，並知道對方能做什麼？它們必須具備可發現性（Discoverability），原則上是透過類似「Agent 卡片」的機制。</p>
+<p>這就像是 Agent 的名片，通常以 JSON 格式呈現。它描述了 Agent 的能力、如何與其互動、網址、授權條件，甚至是它的技能。實際上，A2A 的運作需要更多的資源。</p>
+<p>絕對的。你必須要有主動的探索機制來滿足需求。當任務分配給多個 Agent 時，管理協調與交易的負擔，比單一 Agent 複雜得多。那麼，中心化註冊表（Registry）有什麼意義？一定要有嗎？不一定一開始就需要。</p>
+<p>但報告建議，當架構規格與複雜度極高時，你需要註冊表。假設你有成千上萬的內部工具或專業 Agent，無論是人類還是 Agent，該如何找到正確的那一個？「發現（Discovery）」會成為瓶頸。沒錯，所以你可能會使用符合 MCP 標準的工具註冊表來編目並管理所有可用工具。</p>
+<p>你也可以使用 A2A Agent 卡片建立 Agent 註冊表，來編目所有可用的智慧型 Agent。主要好處在於讓資源變得可搜尋，並可能強制執行某些治理規範。沒錯，這有助於發現資源、防止重複開發，並在生態系統變得龐大且複雜時，提供集中式的監管。哇，總結來說，AgentOps 聽起來是一個非常重大的轉變。</p>
+<p>這不僅是技術問題，還涉及流程、人員與治理，這確實是一場組織轉型。重點在於跨越從「酷炫展示（Demo）」到「可信賴系統」之間那 80% 的最後一哩路。雖然直接的驅動力通常是穩定性與安全性，但正如論文所指出的，最終的獎勵是「開發速度」。在 AgentOps 的架構下，你能夠在幾小時內完成重要的改進與修正，而不是以週或月為單位，讓你的 Agent 持續進步。那麼，對於聽眾來說，若要開始這段旅程，最重要的步驟是什麼？我認為應該集中在我們稍早談到的基礎建設上。</p>
+<h3 id="seg-051-054">AgentOps總結與導入建議</h3>
+<p>確實，為你的 Agent 任務建立合理的評測指標（Evaluation Metrics），並將自動化評測納入最基本的 CI/CD 流程中，這個基礎是最重要的。先做好測試與自動化驗證。沒錯，這能為你提供安全防線，並加速後續的優化工作。很合理。</p>
+<p>還有最後想留給大家的想法嗎？我覺得這裡最令人興奮的環境，不僅是讓個別 Agent 變得更聰明，而是在於建立一個系統，讓許多 Agent 能夠協作、相互學習，並解決真正的難題。AgentOps 不僅僅是資源執行，它是我們建立未來系統所需的重要基礎。</p>
+<p>建立高度協作的 AI 生態系統，並實現自我優化。這真的是一個很棒的領域。這也結束了我們的深入課程，包括 Google 與 Kaggle 合作的《五天 AI Agent 實戰》。今天是第五天，這是一段很長的旅程。絕對的，如果您還沒看過之前的影片。</p>
+<p>例如評測框架、更詳細的 RAG 架構與技術應用，我們強烈建議回顧那些課程，裡面有很多很棒的內容，去打造驚人的專案吧！</p></main>
+      </div>
+      <div class="footer-note">本頁由 lessons Markdown 轉換而來。Mermaid 圖表需瀏覽器載入 Mermaid library 後渲染。</div>
+    </article>
+  </div>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+  </script>
+</body>
+</html>

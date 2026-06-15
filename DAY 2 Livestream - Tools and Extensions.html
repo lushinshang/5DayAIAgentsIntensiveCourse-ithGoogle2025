@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAY 2 Livestream - Tools and Extensions</title>
+  <style>
+:root{
+  color-scheme: light;
+  --bg:#f7f4ed;
+  --paper:#fffdf8;
+  --ink:#22201c;
+  --muted:#5a534a;
+  --line:#e3dccf;
+  --accent:#2563eb;
+  --accent-soft:#e8f0ff;
+  --code-bg:#1f2937;
+  --code-ink:#f8fafc;
+  --table-head:#f1eadc;
+  --shadow:0 18px 48px rgba(63,50,33,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34rem),
+    linear-gradient(180deg,#fbf8f1 0%,var(--bg) 36rem);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:17px;
+  line-height:1.72;
+  letter-spacing:0;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-shell{max-width:1120px;margin:0 auto;padding:28px 22px 72px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  color:var(--muted);font-size:14px;margin-bottom:24px
+}
+.back-link{font-weight:700}
+.article{
+  background:rgba(255,253,248,.92);
+  border:1px solid rgba(227,220,207,.8);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero{
+  padding:48px 48px 30px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,240,255,.72));
+}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:5px 10px;border-radius:999px;background:var(--accent-soft);
+  color:#1d4ed8;font-size:13px;font-weight:700;margin-bottom:18px
+}
+h1{
+  max-width:860px;margin:0;
+  font-size:clamp(2.2rem,5vw,3.45rem);
+  line-height:1.12;
+  text-wrap:balance;
+}
+.meta{margin-top:16px;color:var(--muted);font-size:15px}
+.layout{padding:32px 48px 54px}
+.content{max-width:760px;width:100%;margin:0 auto}
+.toc{
+  display:flex;flex-wrap:wrap;gap:8px;
+  border-bottom:1px solid var(--line);
+  padding:0 0 18px;margin:0 0 28px;font-size:14px
+}
+.toc-title{display:none}
+.toc a{white-space:nowrap;color:var(--muted);padding:6px 12px;border-radius:999px;background:#f2eadf;line-height:1.35}
+.toc a:hover{color:var(--accent);background:var(--accent-soft);text-decoration:none}
+h2{font-size:1.72rem;line-height:1.28;margin:2.2em 0 .7em;padding-top:.2em;text-wrap:balance}
+h3{font-size:1.22rem;margin:1.65em 0 .45em;color:#37322b}
+p{margin:0 0 1.05em}
+ul,ol{padding-left:1.35em;margin:0 0 1.1em}
+li{margin:.28em 0}
+blockquote{
+  margin:1.2em 0;padding:14px 18px;border-left:4px solid var(--accent);
+  background:#f5f8ff;color:#383f4a;border-radius:0 10px 10px 0
+}
+code{
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-size:.92em;background:#eee8dc;padding:.16em .36em;border-radius:5px
+}
+pre{
+  overflow:auto;background:var(--code-bg);color:var(--code-ink);
+  padding:18px;border-radius:12px;line-height:1.55;font-size:14px
+}
+pre code{background:transparent;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;min-width:8rem}
+th{background:var(--table-head);text-align:left}
+.mermaid-card{
+  margin:1.4em 0;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:#fff;overflow:auto
+}
+.mermaid-card .caption{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:700}
+.mermaid{min-width:560px}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.footer-note{padding:22px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:#faf6ee}
+@media (max-width:900px){
+  .site-shell{padding:16px 12px 36px}
+  .hero{padding:34px 24px 24px}
+  .layout{padding:26px 22px 40px}
+  .content{max-width:none;margin:0}
+  .mermaid{min-width:0}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← 課程目錄</a>
+      <span>5-Day AI Agents Intensive Course with Google</span>
+    </div>
+    <article class="article">
+      <header class="hero">
+        <div class="eyebrow">AI Agents 教材 HTML 版</div>
+        <h1>DAY 2 Livestream - Tools and Extensions</h1>
+        <div class="meta">來源 Markdown：DAY 2 Livestream - Tools and Extensions.md</div>
+      </header>
+      <div class="layout">
+        <nav class="toc" aria-label="章節導覽"><div class="toc-title">章節導覽</div><a href="#學習目標">學習目標</a>
+<a href="#一句話總結">一句話總結</a>
+<a href="#這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</a>
+<a href="#核心觀念">核心觀念</a>
+<a href="#課程重點整理">課程重點整理</a>
+<a href="#mermaid-概念圖">Mermaid 概念圖</a>
+<a href="#mermaid-流程圖">Mermaid 流程圖</a>
+<a href="#實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</a>
+<a href="#常見誤解與正確觀念">常見誤解與正確觀念</a>
+<a href="#字彙表">字彙表</a>
+<a href="#導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</a>
+<a href="#小練習與思考題">小練習與思考題</a>
+<a href="#本堂課檢核清單">本堂課檢核清單</a>
+<a href="#來源與處理紀錄">來源與處理紀錄</a>
+<a href="#逐字稿中文翻譯">逐字稿中文翻譯</a></nav>
+        <main class="content">
+<h2 id="學習目標">學習目標</h2>
+<ul>
+<li>理解本堂課在「5-Day AI Agents Intensive Course with Google」中的位置。</li>
+<li>掌握 函式呼叫、Extensions、工具選擇、實作示範 的核心概念。</li>
+<li>能把課程觀念轉成台灣 AI/資訊現場可用的設計檢查項目。</li>
+</ul>
+<h2 id="一句話總結">一句話總結</h2>
+<p>從實作角度理解工具、函式呼叫、外部 API 與 Agent 工作流的設計取捨。</p>
+<h2 id="這堂課在-agent-系統中的位置">這堂課在 Agent 系統中的位置</h2>
+<p>本堂課連接「模型如何推理」與「系統如何可靠執行」。對新手而言，最重要的是不要把 Agent 只理解成會聊天的模型，而要理解成由模型、工具、上下文、記憶、評測與治理共同組成的任務型系統。</p>
+<h2 id="核心觀念">核心觀念</h2>
+<ul>
+<li><strong>函式呼叫</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>Extensions</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>工具選擇</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>實作示範</strong>：這是本堂課反覆出現的主軸，閱讀逐字稿時應優先標記相關段落。</li>
+<li><strong>資安觀點</strong>：工具輸入需要 schema 驗證，工具輸出也不能直接信任；敏感動作應加入人類確認與稽核紀錄。</li>
+</ul>
+<h2 id="課程重點整理">課程重點整理</h2>
+<ul>
+<li>Agent 的價值來自多步驟任務處理，不只是單次文字生成。</li>
+<li>工具、記憶與上下文會擴大能力，也會擴大攻擊面與治理需求。</li>
+<li>正式環境需要評測、監控、權限控管、人類確認與失敗復原。</li>
+<li>學習本課時，應把每個概念放回「目標 -&gt; 規劃 -&gt; 工具 -&gt; 觀察 -&gt; 修正」的迴圈中理解。</li>
+</ul>
+<h2 id="mermaid-概念圖">Mermaid 概念圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">mindmap
+  root(Agent 學習地圖)
+    函式呼叫
+      觀念釐清
+      實作限制
+    Extensions
+      工程取捨
+      安全邊界
+    品質治理
+      評測
+      監控
+      稽核
+</div></figure>
+<h2 id="mermaid-流程圖">Mermaid 流程圖</h2>
+<figure class="mermaid-card"><figcaption class="caption">Mermaid 圖解</figcaption><div class="mermaid">flowchart TD
+  A[使用者目標] --&gt; B[模型理解任務]
+  B --&gt; C[上下文與記憶整理]
+  C --&gt; D{需要工具嗎}
+  D -- 是 --&gt; E[工具呼叫與權限檢查]
+  E --&gt; F[取得觀察結果]
+  D -- 否 --&gt; G[產生回應或計畫]
+  F --&gt; H[評估結果是否足夠]
+  H -- 不足 --&gt; B
+  H -- 足夠 --&gt; I[輸出並留下紀錄]
+  G --&gt; I
+
+  classDef goal fill:#e8f0ff,stroke:#2563eb,color:#1d4ed8,stroke-width:2px
+  classDef process fill:#fff7e6,stroke:#d97706,color:#92400e,stroke-width:1px
+  classDef decision fill:#fef3c7,stroke:#d97706,color:#92400e,stroke-width:2px
+  classDef tool fill:#dcfce7,stroke:#16a34a,color:#166534,stroke-width:2px
+  classDef output fill:#f3e8ff,stroke:#9333ea,color:#6b21a8,stroke-width:2px
+
+  class A goal
+  class B,C,G process
+  class D,H decision
+  class E,F tool
+  class I output
+</div></figure>
+<p class="meta">圖例：<strong style="color:#1d4ed8">藍＝目標/輸入</strong>・<strong style="color:#92400e">橘＝推理與決策</strong>・<strong style="color:#166534">綠＝工具呼叫與權限檢查</strong>・<strong style="color:#6b21a8">紫＝輸出與紀錄</strong></p>
+<h2 id="實務情境-台灣-ai-資訊圈怎麼看">實務情境：台灣 AI/資訊圈怎麼看</h2>
+<p>在企業、政府或 SOC 情境中，Agent 通常會碰到內部知識庫、票務系統、雲端資源、弱掃報告、端點紀錄或 SIEM 查詢。這些工具一旦接上 Agent，就必須把資料分級、權限控管、操作稽核與異常告警列為設計的一部分。</p>
+<h2 id="常見誤解與正確觀念">常見誤解與正確觀念</h2>
+<table>
+<thead>
+<tr>
+<th>常見誤解 ❌</th>
+<th>正確觀念 ✅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型夠強就等於 Agent 可靠</td>
+<td>Agent 可靠性來自模型、工具、流程、評測與治理的整體設計</td>
+</tr>
+<tr>
+<td>工具越多越好</td>
+<td>工具越多，越需要最小權限、明確 schema、測試與監控</td>
+</tr>
+<tr>
+<td>記憶越完整越好</td>
+<td>記憶要可控、可刪、可追溯，不能無限制累積敏感資訊</td>
+</tr>
+</tbody>
+</table>
+<h2 id="字彙表">字彙表</h2>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>白話解釋</th>
+<th>資安/工程語境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent</td>
+<td>代理程式 / 智慧代理</td>
+<td>具備目標、推理、工具使用與迭代能力的 AI 系統。</td>
+<td>可視為能代表使用者或服務帳號操作外部系統的軟體元件。</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>會話</td>
+<td>一次互動或任務過程中的狀態容器。</td>
+<td>需要明確生命週期與使用者隔離。</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>記憶</td>
+<td>跨回合保存可重用資訊的機制。</td>
+<td>要設計保留期限、刪除、分類與存取控制。</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>檢索增強生成</td>
+<td>先檢索相關資料，再讓模型基於資料回答或行動。</td>
+<td>檢索來源要可驗證，並防範文件型 prompt injection。</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>模型上下文協定</td>
+<td>Model Context Protocol，用一致介面連接 AI 應用與外部資料、工具、工作流。</td>
+<td>降低整合成本，也引入 MCP server 信任、權限與供應鏈風險。</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>評測</td>
+<td>用資料集、指標與測試流程衡量 Agent 表現。</td>
+<td>應包含越權、注入、資料外洩與工具誤用測試。</td>
+</tr>
+<tr>
+<td>Prompt injection</td>
+<td>提示注入</td>
+<td>攻擊者把惡意指令藏在輸入或文件中，誘導模型違反原本規則。</td>
+<td>Agent 接工具與 RAG 後的核心風險。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="導師補充-截至-2026-06-的最新補正">導師補充：截至 2026-06 的最新補正</h2>
+<ul>
+<li>Google ADK 文件已把 Agent 開發延伸到 Python、TypeScript、Go、Java、Kotlin，並強調 graph workflows、multi-agent workflows、evaluation、observability、safety and security。</li>
+<li>MCP 已成為連接 AI 應用、資料來源、工具與工作流的重要開放協定；它降低整合成本，但不能取代授權、審計與工具信任管理。</li>
+<li>正式環境 Agent 應把日誌、指標、追蹤資料、工具呼叫紀錄、人類核准紀錄視為必要設計，而不是上線後才補。</li>
+<li>資安補正：prompt injection、tool poisoning、資料外洩、越權工具呼叫與供應鏈風險，應納入 Agent 評測資料集。</li>
+</ul>
+<h2 id="小練習與思考題">小練習與思考題</h2>
+<ul>
+<li>請用三句話說明本堂課最重要的 Agent 觀念。</li>
+<li>如果把本堂課概念用在 SOC 分析助理，哪些工具可以開放？哪些動作必須人類確認？</li>
+<li>請設計一個會失敗的案例，說明缺少評測或權限控管會造成什麼問題。</li>
+</ul>
+<h2 id="本堂課檢核清單">本堂課檢核清單</h2>
+<ul>
+<li>[ ] 我能分辨模型、工具、上下文、記憶與編排層的責任。</li>
+<li>[ ] 我能說明本堂課至少三個專有名詞的中英文。</li>
+<li>[ ] 我能指出一個 Agent 實作時的資安風險。</li>
+<li>[ ] 我能把課程內容對應到 Mermaid 流程中的某個節點。</li>
+</ul>
+<h2 id="來源與處理紀錄">來源與處理紀錄</h2>
+<ul>
+<li>來源主題：<code>DAY 2 Livestream - 5-Days of AI Agents Intensive Course</code></li>
+<li>使用檔案：<code>DAY 2 Livestream - 5-Days of AI Agents Intensive Course.json</code>、<code>DAY 2 Livestream - 5-Days of AI Agents Intensive Course.srt</code>、<code>DAY 2 Livestream - 5-Days of AI Agents Intensive Course.tsv</code>、<code>DAY 2 Livestream - 5-Days of AI Agents Intensive Course.txt</code>、<code>DAY 2 Livestream - 5-Days of AI Agents Intensive Course.vtt</code></li>
+<li>結構化段落數：1111</li>
+<li>導讀段落數：113</li>
+<li>
+<p>代表性原文摘錄：</p>
+</li>
+<li>
+<p>Hello, everyone. Welcome. I'm Kanchana Patlola.</p>
+</li>
+<li>I'm one of your co-hosts for the 5 Days of AI Agents Intensive Course.</li>
+<li>I'm here with Anand Navalgriya, who will be my co-host as well.</li>
+<li>Anand, why don't you go ahead and say hi?</li>
+<li>Hi, everyone. I'm Anand. I'm an AI engineer and the founder of this 5 Days of AI series.</li>
+<li>And I'm looking forward to working with Kanch and the rest of the team to give you an exciting live stream session.</li>
+<li>thank you welcome welcome everyone to the day to agent tools and opera</li>
+<li>operatively with mcp um and we are super excited to have you all here</li>
+</ul>
+<h2 id="逐字稿中文翻譯">逐字稿中文翻譯</h2>
+<blockquote>
+<p>說明：本段放在每堂課 Markdown 最後。來源為同名 <code>.txt</code> 逐字稿，已使用 Gemini Flash Lite 依上下文批次翻譯為台灣常用繁體中文；必要專有名詞保留中英並用。模型：<code>gemini-3.1-flash-lite</code>。</p>
+</blockquote>
+<h3 id="seg-001-010">課程開場、社群互動與第二天白皮書預告</h3>
+<p>大家好，歡迎來到「5 天 AI Agents 密集課程」。我是 Kanchana Patlola，也是本次課程的共同主持人之一。今天和我一起主持的是 Anand Navalgriya。Anand，要不要跟大家打個招呼？大家好，我是 Anand。我是一名 AI 工程師，也是這系列「5 天 AI」課程的創辦人。我很期待能與 Kanch 以及團隊的其他成員合作，為大家帶來精彩的直播課程。</p>
+<p>謝謝大家，歡迎來到第二天，主題是「Agent Tools 與 MCP (Model Context Protocol) 的互操作性」。我們非常高興能見到大家。過去幾天，我們觀察到各個社群平台上的討論熱度持續攀升，看到大家積極學習並分享心得。我們也看到社群成員在 Discord 等平台上互相幫助，針對問題進行詳細討論，這讓我們深受感動。我們甚至看到有 Discord 用戶建立了一項...</p>
+<p>80k 的檔案，我們能立即解決它，這就是我們希望看到的社群成長方式。非常感謝大家成為其中的一份子。提醒一下，這與我們之前的作業流程非常相似，每個作業都會包含 Code Labs、深度白皮書 (White Papers) 以及 Podcast 摘要，你可以選擇自己喜歡的學習媒介。課程最後會有一個 Capstone Project，將在第五天發布。</p>
+<p>你將能在那裡驗證你的建構技巧。你也可以按照自己的步調查看所有內容，雖然不一定要參與直播，但我們強烈建議大家在社群中互相協助測試。請記住剛才提到的三種獲取內容的方法：第一，如果你已經註冊...</p>
+<p>你會收到電子郵件；第二，你可以透過學習課程的網頁存取內容；第三，Discord 社群的公告，我們每天都會發布隔天的作業。正如我昨天提到的，這是一個龐大的社群，需要 100 多位志工共同努力才能完成這些內容，我強烈建議大家多加利用。</p>
+<p>在 Discord 社群中，這些版主非常活躍，他們會回答你的問題。你可能已經看過 Brenda、Anand、Colong、Sita、Erwin、Eric 等人，他們都在發布內容並與你合作。這些人每天都與客戶協作，致力於協助你的學習旅程，所以我強烈建議大家保持互動，持續交流。</p>
+<p>我們會在你的學習旅程中全力支持你。這門課程的設計正如 Anand 所說，這是我們第三次舉辦這類活動。如果我沒記錯的話，Anand 之前提到 AI Agents 是以「一天一個專案」的形式進行，現在我們將其濃縮在五天內。坦白說，關於 AI Agents 我們還有很多可以討論的。</p>
+<p>這是一個循序漸進的專案。我們從定義專案開始，接著豐富其細節，深入底層架構，討論如何讓它具備功能，最後發布 Capstone Project。這門課程是為了協助你的學習旅程而設計的，我強烈建議你跟隨這個結構，這樣你才能順利達成目標。</p>
+<p>接下來，今天是週二，我們將從定義模式開始，學習如何添加 API Key、如何添加工具，並為你的 Agent 裝上「眼睛」與「手指」，這將會是一趟令人興奮的旅程。Anand，關於這部分你再多補充一點？請開始吧。謝謝 Kanch，非常精彩的介紹。是的，在進入白皮書概述之前，我想先說明一下...</p>
+<p>你們在 Discord 上看到了一些資源耗盡的錯誤（429 Error），這主要是因為需求過大所致，我們正在努力解決，修復後會通知大家，請保持關注。好的，回到白皮書。在昨天的第一天白皮書中，你學習了基礎 Agent、Agentic Architecture（代理架構）、Agent 的層級以及各個組成部分。在今天的白皮書中，我們將討論 Agent Tools 與 MCP 的互操作性。這份白皮書基本上是從...</p>
+<h3 id="seg-011-020">白皮書概覽：工具設計、MCP與安全風險，貴賓自我介紹</h3>
+<p>涵蓋工具設計的最佳實踐開始，以確保可靠的效能。這非常關鍵，因為區分 Agent 的特徵之一就是工具，這代表它們擁有與外部世界互動的「手」與「眼」。此外，我們強調工具應該代表細粒度 (Granular) 的特定任務，而不僅僅是通用的 API 包裝器，且理想情況下應具備清晰的說明文件，因為這些文件就是告訴 LLM 如何利用該工具來完成任務的 Prompt。接著，我們探討了業界的主要挑戰，也就是我所謂的「N x M 整合問題」，即將每個模型連接到每個現有工具會變得非常不可持續，因為它會隨著模型和工具的數量呈二次方成長。</p>
+<p>這就是我們引入 Model Context Protocol (MCP) 的原因。它是一個開放標準，透過將 Agent 與特定的工具實作解耦來解決這個問題。你可以把它想像成 AI 或 AI Agents 的 USB 介面。隨後，我們拆解了 MCP 的架構，包含 Host、Client 和 Server，以及其核心原語 (Primitives)：用於執行動作的 Tools、用於讀取外部資料（如檔案或日誌）的 Resources，以及用於共享可重複使用指令的 Prompts。最後，我們檢視了 MCP 帶來的新安全挑戰，這對於企業生產環境尤為重要，任何超越原型階段的應用都能從中受益。我們探討了獨特的風險，例如「工具偽裝 (Tool Shadowing)」，即惡意工具可能會誘騙 Agent 使用它來取代合法工具。</p>
+<p>我們也探討了「動態能力注入 (Dynamic Capability Injection)」，即 Agent 可能在未經必要授權的情況下，突然獲得危險的新能力。這一切都指向了對 MCP 及使用它的 Agent 進行嚴格治理的必要性。這就是白皮書的大致概述。對於還沒閱讀的人，我建議先從 NotebookLM 生成的 AI Podcast 聽取快速摘要，然後再深入閱讀整份白皮書，或者直接從頭讀到尾。就這樣，我們稍後會進入 Code Labs。交給你了，Kanch。謝謝 Anand，現在我們可以請 Q&amp;A 的講者上台嗎？謝謝大家參與，儘管行程繁忙仍撥冗參加，社群...</p>
+<p>非常熱情，他們想聽聽企業界的觀點，我們在 YouTube 聊天室都看到了。感謝大家的參與，真的很榮幸。我們有一位特別來賓，Alex Busner-Gross 博士，謝謝你。我們就從 Alex 博士的自我介紹開始吧。好的，謝謝邀請。我是一名數學家，也是一名醫生，我幾乎把所有時間都花在思考如何用 AI 解決世界上最困難的問題。基本上，我的論點是我們正處於解決超級智慧 (Superintelligence) 的邊緣（如果還沒解決的話），我經常思考超級智慧之後會發生什麼。</p>
+<p>我們該如何運用超級智慧（Superintelligence），包含超級智慧代理（Superintelligent agents），來解決數學、科學、工程、醫學等世界上最困難的問題？謝謝你們，很高興能邀請各位來分享觀點與見解。謝謝 Oriol，謝謝你參與。沒錯，謝謝邀請我。我是 Oriol，我是 Google DeepMind 的研究總監，也是 Gemini 模型團隊的負責人。</p>
+<p>我在 Google 工作了 12 年又 5 天，很高興能來到這裡。謝謝，也很高興能聽到你們在模型方面的工作，大家對 Gemini 模型進行了非常驚人的測試。Edward，要不要接著分享？謝謝。我是 Ed Grefenstette，我是 Google DeepMind 前沿 AI 部門的研究總監，也是倫敦大學學院（UCL）的榮譽教授。</p>
+<p>我在深度學習（Deep Learning）還沒那麼熱門時就開始投入 NLP（自然語言處理）領域了，因為我有留鬍子，所以我很有資格這麼說。我也透過強化學習（Reinforcement Learning）研究代理（Agents），最近則是專注於 LLM-powered agents。能在這個領域變熱門前就開始研究，我感到非常高興。非常興奮，也謝謝你們在它還沒變熱門時就開始投入。謝謝。喔，Mike。</p>
+<p>沒錯，謝謝 Kunch。很高興能來到這裡，能參與這門課程真的很令人興奮。我也在 Google 工作了約 12 到 13 年，我是一名軟體工程師兼電腦科學家。我是你們正在閱讀的那份白皮書的共同作者之一，所以如果發現任何錯誤，可以直接告訴我。很久以前，我在史丹佛大學師從 AI 領域的領軍人物，如 Sebastian Thrun、吳恩達（Andrew Ng）和李飛飛（Fei-Fei Li）。</p>
+<p>我在 Google 待了很長一段時間。現在我擔任解決方案架構師，協助客戶找出運用 AI 技術的最佳方法，並建立我們所參與的這些精彩業務。很高興能與大家一起參與，謝謝。我們也非常高興能與你們共事。我們現在要進入訪談環節，Amin，要不要先開始？</p>
+<p>當然，謝謝 Kunch。很高興能與你們一起參與。Oriol 和 Edward，第一個問題要問你們：我們一直在思考，有哪些令人興奮的 LLM 主導的基礎，或是你們能想到哪些令人興奮的發展方向？</p>
+<h3 id="seg-021-030">LLM與Agent未來發展方向：自動化、後訓練與自主性</h3>
+<p>在未來幾年內，就你們個人的看法，你們認為這些專家可以做些什麼來協助實現未來的 AGI？我可能要先開始，因為我的名字在左邊。我認為這裡有兩個問題。在各自的專業領域中，看到 AI 和機器學習（ML）研究能開始應用在科學領域，這真的非常令人興奮。</p>
+<p>這能加速自動化模型發展的成長，例如透過基礎的自動化，這會產生深遠影響。我認為整個公司都對此感到非常興奮。我不認為有人會相信單靠 LLM 就能達到 AGI，但我確實相信 LLM 已經在執行任務了，對吧？這就是整體藍圖，這些系統將 LLM 作為其中的一部分。</p>
+<p>但它們可以變得更加複雜，坦白說，這就是我們過去幾年開發 Gemini 的原則。第二個問題是關於突破，我認為特別是在後續訓練（Post-training）與進階訓練方面。預訓練（Pre-training）給了我們很多基礎，我們仍在發掘與解鎖更多潛力，但預訓練、訓練支援與代理（Agents）……</p>
+<p>以及所有這些相關技術，目前還處於起步階段。如果我能總結一下，我們所見到的自動化表現，對 LLM agents 來說，這將會是一個關鍵的轉折點。我非常努力在這方面工作，也很興奮聽到 Ed 的看法。Ed，謝謝 Oriol。</p>
+<p>我完全同意你的看法，這也代表了我的觀點，我想再補充一點。我最初是研究機器學習的，後來轉向自然語言理解，因為我認為語言是人類智慧的載體，也是我們理解世界一切事物的基礎。但當時很多人在自然語言處理上所做的工作，大多是針對特定任務，例如情感分析、機器翻譯等重要任務。</p>
+<p>Oriol 在這裡協助了許多學術研究，但我們希望智慧體能在世界上採取行動。就像 Oriol 一樣，看待強化學習也是一個有趣的領域，為了建立資源，這是一個相反的問題，即它們可以做的事情是開放的。我們可以將它們放在複雜的環境中，讓它們學習在超人層面上玩遊戲。</p>
+<p>我們可以進入一個以語言為主的世界。所以我看到了一些 Google 早期的文章，例如 Lambda 或 Meena。</p>
+<p>（重複提及）例如 Lambda 或 Meena。語言模型、綜合模型。</p>
+<p>同時也將一些輸出作為行動，在外界環境中執行。我們看到這項工作的整體成長，特別是因為 Oriol 的團隊能夠結合兩者的優點，既能擁有人類知識的廣度，又能透過 LLM 進行壓縮。</p>
+<p>並在無意義的環境中，以 MCP（Model Context Protocol）為基礎的方式運作，這已經是一個非常令人興奮的時刻。我可以回答第二個問題，看看未來會如何發展，但我認為這裡有更廣泛且有趣的問題，例如我們如何賦予這些代理一定的「自主性」？即設定目標的能力，以及在減少人類參與和關注的情況下，衡量目標是否成功的能力。</p>
+<h3 id="seg-031-040">Agent自主性、基準測試的侷限與真實應用驅動評估</h3>
+<p>這樣它們才能成為我們活動與社會中真正的自主夥伴。我認為需要進行大量的研究來解決這些問題，但這是一個令人興奮的時代。哇，這真的很令人興奮。我個人很喜歡這個類比：我們透過語言來呈現知識與智慧，只要能將語言模型化得夠好，就能間接地模型化智慧。所以我很喜歡我們前進的方向，謝謝 Oriol 在 Gemini 模型上的傑出工作，也謝謝 Edward 在代理（Agents）方面的貢獻。</p>
+<p>好的，完美。我們進入下一個問題。這個問題是給 Edward 的：我們非常依賴黃金資料集（Golden datasets）來進行基準測試（Baselining），但考慮到你在開放式問題（Open-endedness）上的研究，我們該如何超越固定的基準測試，來評估真正的適應性與對新情境的穩健性？</p>
+<p>就像你說的，針對分佈外（Out-of-distribution）的情境。在某些論壇上，我喜歡語出驚人地說「基準測試的時代已經結束了」，但今天在座的各位都是專業人士，需要更細膩的討論。基準測試仍然很重要，我們花了 10 年時間不斷開發越來越複雜的基準測試。</p>
+<p>從分類手寫數字，到被動地將中文翻譯成英文，再到生成有效的 Python 程式碼並進行擴展。我們仍然發現基準測試有很大的用途。但基準測試是我們試圖計算實際發布能力的一種選擇，它們是一種猜測，通常是經過數據與使用驗證後的猜測，預測模型在發布時會面臨什麼。問題在於，這正是讓我們這些研究人員感到興奮的地方。</p>
+<p>該項目的實際應用現在越來越多是由使用者主導的。它們掌握在 Prompt Engineer（提示工程師）或提供上下文的人手中，或許是透過 MCP server，而不再僅僅掌握在設計師手中。這創造了一種「雞生蛋、蛋生雞」或是「貓捉老鼠」的遊戲，如果我們想繼續使用基準測試，就需要有新的資訊來源。</p>
+<p>為了衡量模型能力的退化（regressions），並改善支撐我們 AI Agent 的 LLM 與其他組件，我們需要持續追蹤：哪些地方是瓶頸？哪些區域是我們最需要縮短機器與人類之間差距的地方？然後再進一步超越它。實際上最好的方法是...</p>
+<p>依靠實際的應用，讓開發者建造一些東西，讓使用者在現實世界中使用這些產品，然後回饋或提醒我們有哪些問題。看到一個廣大的開發者社群正在建造這些應用與新創公司，這真的很棒。</p>
+<p>新的應用與服務，不僅受益於我們不斷部署的改進模型，同時也成為我們最可靠、最重要的資訊來源，讓我們知道還有哪些領域有待突破。這就是為什麼我們很高興能與廣大的外部社群合作。太棒了，Edward，我很喜歡這個回答，因為我們課程後續會涵蓋大量關於真實世界應用、部署以及 Agentic Systems（代理系統）評估的內容，所以請聽眾們鎖定這次的直播。</p>
+<p>敬請期待，我們之後會詳細討論。太棒了，接下來請進行下一個問題。這是給 Oriel 的：目前的協定需要定義 In-context tool（上下文工具定義），這會消耗寶貴的 Token 並阻礙推理能力。依據您的觀點，什麼樣的突破能讓模型原生處理數千種工具？</p>
+<p>我們昨天討論過類似的問題，但這是關於未來的展望。你認為這個技術領域能做到什麼程度？是的，謝謝你提出這個問題。我其實想挑戰一下這個問題，我想換個角度思考，因為如果你想想模型的能力，像是遵循指令（Instruction following）與進行情境學習（In-context learning）...</p>
+<h3 id="seg-041-050">Context Window工具管理與工具鏈可靠性設計</h3>
+<p>這兩者都是非常重要的功能，我們當然希望看到這些模型在我們實現 AGI 的目標上表現得非常出色。我認為在課程中，這些工具的使用是一個核心功能，現在的問題是...</p>
+<p>如何讓 Context（上下文）管理更有效率？比起一年前，我們在 Gemini 1.5 上已經突破了 100 萬 Token 的 Context Window 長度，但我們當然還沒停下腳步。我們正努力一方面讓 Context 更長，另一方面讓它更便宜、更快速。希望你能在 Context 中定義這些工具，而不會受到問題中所提到的那些限制。同時，有些非常核心的工具...</p>
+<p>那些應該隨時能被存取的工具，或許可以被整合進模型權重（Model weights）中。但我認為，特別是作為開發者，在對模型進行微調（Tinkering）時，能將某些東西放入 Context 中，讓模型關注並真正學習並執行你所要求的任務，這點非常棒。所以我們的挑戰可能是在更長的 Context 下，做到更便宜、更好等等。</p>
+<p>我絕對是在與客戶合作的過程中，喜歡 Gemini 的表現，即使是在很長的 Context 下，這也改變了你使用工具的方式，這真的很棒。非常感謝你的回答，Ariel。那麼，讓我們繼續進行社群提問，Kanch，你想接手嗎？</p>
+<p>沒問題。這是來自社群成員 Neha 的問題，給 Mike 的：Mike，在工具鏈（Tool chains）中，當一個工具的輸出成為另一個工具的輸入時，你如何確保可靠性與錯誤處理？根據專業人員所預期的行為，是的，謝謝 Kanch，謝謝你的提問。這是一個很棒的問題。在專業環境中，正如問題所指出的，專業人員可以且經常會適當地調整與反應。所以第一點我想說的是，專業人員本身就是一種工具，但要確保你正在使用正確的工具來完成工作。在編寫工作流程（Workflows）時，工具不只一種，如果確定性工作流程（Deterministic workflow）對你來說非常重要...</p>
+<p>也就是從 A 到 B 依序執行且確保每個步驟都正確，那麼 Agent 可能不是最適合的工具。市面上有許多工作流程工具，你可以編寫確定性的工作流程，這也是我們多年來一直採用的程式設計方式。所以請先研究這些，並確認 Agent 是否真的是你這個使用案例所需要的。另一件要考慮的事情是，如果您正在編寫一個人工流程，將輸入與輸出連接起來時，您是在使用模型。</p>
+<p>因此，在我們的開源框架中，您可以定義每個步驟的輸入與輸出模型。如果您使用這種方式，您可以為工作流程中每個階段的輸入與輸出提供更好的保證。這將以更具一致性的方式組成各個部分。第三，我還要提到一點，總共會有四點，另外一點是，在某些框架的 SDK 中，有一種定位性的工作人員類型（Agentic worker type），它不完全依賴 LLM 輸出，但你可以使用它們來找到計算方式的工作人員，這也被連接到公司的框架中，所以你可以在更廣泛的多元系統 Context 中使用它們，它們提供了定義明確的工作步驟，你可以依賴這些步驟。</p>
+<p>最後我想提到的是，你也可以記住，工具出現錯誤也是一種給 Agent 的指示。所以如果一個 Agent 執行時，某個工具步驟失敗並回傳錯誤，你可以利用這個錯誤訊息，提供指示給 Agent，告訴它在這種錯誤情況下該怎麼做。</p>
+<p>這是在開發這些多代理系統（Multi-agent systems）時經常遇到的情況。利用你手邊的每一份資料，來指示 Agent 如何處理錯誤狀況、失敗或重試，並指示在這些情況下該做什麼。謝謝 Mike。</p>
+<p>謝謝四位指導者。我相信您在白皮書（Whitepaper）中討論過工具設計的最佳實踐（Best practices），請問最佳方法是什麼？對，有些東西在白皮書中討論過，尤其是關於文件（Documentation）的問題。所以，是的，那些是我們在白皮書中更深入探討的最佳實踐。謝謝，那麼，回到 Oriel。</p>
+<h3 id="seg-051-060">模型訓練導入工具能力，以及Agent網際網路的監管思考</h3>
+<p>來自 Rashid Pyagi 的問題：您是否看到模型訓練方式的轉變，以提供模擬（Simulation）方式使用的 Context，而不是僅僅用於引導和規劃的學習方式？是的，謝謝你的提問。我覺得這有點連結到第一個關於什麼是突破的問題。</p>
+<p>我覺得如果我們透過自動執行、學習課程等等，我相信許多人都會期待某種程度上的模型，會使用他們自己的工具、新的工具、不同的組合等等。他們訓練時，也許有些問題在於是否使用工具是目前模型的限制，這些限制可能會被拆除。</p>
+<p>並整合進模型的權重中。但肯定你可能會有每個工具的世界模型（World model），如果你長期訓練的話。所以那種模型可能會成為需要工具的拆除。但個人來說，我目前是否認同呢？我認為，你知道，工具很棒，它們執行得很好，然後在某種程度上，我們認為，比如說，軟體的使用能力等等，所以我不會反對這些。</p>
+<p>即使是因為我們自己的偏見，作為技術創造者，但確實我們會期待，是的，我們訓練時，我們進入我們的模式，用工具的方式是最新的模式，不像影片、音樂或字幕上那麼久的主流模式。所以有很多要發掘，但確實這種技術會使模型發掘新工具、新模型和其他工具，我認為這可能是後續訓練調整限制的主要成分，我之前討論過的，所以是一個很好的問題。</p>
+<p>可能在這五天之內嘗試一些設計，如果效果不錯，讓我們知道，也許我們會一起合作。是的，所以這可能會是一個令人興奮的企業專案計畫，對於聽眾來說，我剛才想說，所以這是很興奮的。</p>
+<p>你也確實增加了其他人的興趣，所以謝謝你。而當模型變得更有趣，這些都是我們都必須知道的東西，很感激。所以下一個問題是從 Brian 來的：我甚至不想再看其他數字，如果 MCP（Model Context Protocol）成功設定了 AI 與工具互動的方式，會否最終導致一個網際網路的代理人，一個中心化的組織，在那裡有自動系統、交易、資料、服務，甚至目標？</p>
+<p>在這個世界中，什麼樣的管制（Regulation）會看起來像什麼？Dr. Alex，這是你的答案。我喜歡這個問題，但我也認為我們將在未來的未來中，可能會發現我們的社會系統存在的情緒限制和管理限制。所以，人們可以想像將來的未來，人們與經濟活動與數量龐大的專業 Agent 之間的比例，就會完全被分離。人們會在與專業 Agent 的大型船隊執行中，在這種情況下，專業 Agent 的限制比較少關於能力，這就是我們現在的狀況，而開始看起來更像是責任。最終，AI 系統的自由組織限制...</p>
+<p>是最低限度的自然人類可以遵守的，而且最終是他們行為的法律責任。這是第一個想法。第二個想法是，我認為在這個室內的蝴蝶（隱喻），我認為很多事情是，多少人想在內部的專業環境中存在。</p>
+<p>專業環境中存在，如果您想想，只是個想法測試，專業環境中沒有內部的情報線路。當然在時間的滿足度上，我們想，至少我希望，專業環境工作完全自動。</p>
+<p>這個設定需要一個專業環境嗎？是否想要有 1 萬人，是否想要有 0 個人？我認為在限制中，我們希望一個，至少在內部的完全觀察的企業，要有一個人。因為企業最終，如果只有一個外圍的公司人類...</p>
+<h3 id="seg-061-070">企業Agent網路、多Agent協調設計與信任存取控制</h3>
+<p>在企業裡面，沒有內部的資訊線，我們想要一個非常強的單獨企業，不需要隱藏資訊從各種組織人員。而作為，我認為，作為 Oriel 很尊敬地提到過去，最終，為何使用工具是有吸引力的原因在長期上是為了效率。所以，在我的看法上，我認為，我猜測了幾個層級的問題，我們是否找到我們自己在網際網路上與 Agent 自然地互動，而更多的是，我們是否尊重公司人權，正在與大約一個人員每個公司人員共存。</p>
+<p>假設沒有內部資訊邊界，這確實發人深省。因為我們一直在思考 A2A（Agent-to-Agent）協議，並採用具備 MCP（Model Context Protocol）洞察力的 Agent，以及如何選擇合適的應用場景。但從「Agent 網際網路」（Internet of Agents）的角度，特別是考慮到單體 Agent（singleton agent）的概念，這絕對是企業值得深思的方向。謝謝 Alex 博士。</p>
+<p>下一個問題來自 Dublina Karr。請問該如何設計一套多 Agent 通訊協議，在單一查詢中安全地協調並發的 tool calling，同時抵禦 prompt injection（提示詞注入）？Mike，不如先請你回答，接著再請 Alex 博士補充。沒問題，這很好。我認為防禦、協調以及抵禦 prompt injection 確實是非常重要的議題。</p>
+<p>對於 MCP 而言，特別是在 MCP 的架構下，我們在白皮書中討論了許多這類問題。我看待這些問題的方式是：你該如何設計一個多元系統（multi-agent system）來解決這些挑戰，並管理此範式下所帶來的威脅與風險？Alex 剛才提到關於單體 Agent 的觀點非常有趣，我認為這也是開發這些 Agent 時動態過程的一部分。</p>
+<p>從某個角度來看，一個 Agent 可能對使用者呈現單一介面與單一對話互動，這代表了一個單體 Agent；但在底層，它其實是由多個 Agent 組成。它既是一個單元，同時也是一個多元系統。在設計這樣的多元系統時，我認為我之前提到的一點非常重要，那就是在系統中設置各個選項的入口與出口控制。</p>
+<p>透過限制每個選項的入口與出口，我們可以防止非預期的操作。這將限制任何潛在的危險、不必要的操作或未經授權的存取。此外，在這個範式中，建立「信任」至關重要，特別是組織成員之間的信任。例如，信任你的工具來源；當 MCP server 或其他工具來源呈現出非預期的工具時，就會產生 tool injection 的風險。</p>
+<p>因此，在構建這類系統時，確保你信任操作者、維護者以及生成工具列表的系統是非常重要的。存取控制（Access Control）也是另一個關鍵點，要確保工具知道如何信任使用者，而這種信任是從使用者透過系統，經過工具，傳遞到任何資源或系統所接觸的對象。因此，在系統的每個組成部分中重新建立信任機制至關重要。</p>
+<p>還有一點要提的是，在 MCP 系統中，我們經常推薦的一種能力是「Human-in-the-loop」（人機協作），即將這類動作或問題轉移給人員處理，並在執行敏感操作時引入人工審核。</p>
+<p>這是 MCP 系統中許多元素都能提供的選項。這三個方向我絕對推薦，但我很想聽聽 Alex 的想法。不，我認為這描述得非常完美，Mike。我可能會將層次再提升一點。</p>
+<p>我建議將這個問題拆解為兩個子問題。第一個是關於互聯（interconnectivity）的問題，這並不誇張，我認為這是一個工程問題，而非研究問題。但另一半則是：現在我們處於這種無線自然語言的世界中，機器在很大程度上依賴於非結構化數據。</p>
+<h3 id="seg-071-080">Prompt Injection防禦的未來方向與Agent能力邊界結語</h3>
+<p>我認為這從一個簡單的設計問題，轉變成了 AI 與機器學習領域的一大挑戰，在滿足時效性的同時，可能需要某種程度的自我反省。我會將 MCP 呼叫中的 prompt injection 視為針對自主系統的一類通用「中毒攻擊」（poisoning attacks）的特殊情況。在這種情況下，中毒攻擊是透過 MCP 呼叫的回傳值注入到上下文中。但試想一下，當超級智慧（superintelligence）尚未完全解決，但我們已取得重大進展時，prompt injection 的解決方案會是什麼樣子？</p>
+<p>我認為它看起來像是自主系統能夠進入它們的內部狀態，並能意識到它們在進入流（input stream）中受到了操控。這種「自我意識」的水平，我認為我們現在才剛開始看到外界研究實驗室（如 DeepMind）的一些曙光，但我預期未來會看到更多這方面的進展。</p>
+<p>作為未來防禦 prompt injection 的手段，我想補充一點：評估 tool use 與 prompt injection 的過程，涉及了 Agentic evaluation（Agent 評估），即衡量 Agent 的整體表現。這也是我們之後幾天會涵蓋的主題，敬請期待。</p>
+<p>沒錯，還有更多關於安全性的內容。這些觀點都很棒，感謝你們分享見解。我們很樂意聽聽你們對社群最後想分享的想法。Edward，你在我螢幕的最後一端，如果你想先開始的話。</p>
+<p>如果你有什麼想分享給社群的？我只是想稍微重申一些觀點。接下來的情況不外乎兩種：要麼我們已經掌握了實現超級智慧的所有要素，只需要擴大規模；要麼就是還沒。為了判斷我們處於哪種情況，我們基本上需要觀察基於這項技術的 Agent 能力極限在哪裡，或者我們是否會撞上牆。如果真的撞上牆，我們一直在進行研究，我們仍能繼續構建服務人類的精彩技術。</p>
+<p>但你們作為開發者，作為使用這項技術的人，在其中扮演了不可或缺的角色。你們越是嘗試開發複雜的用例與 Agent，越是嘗試在對你們重要的事情上證明這項技術的經濟與個人價值，我們就越能理解極限在哪裡，或者我們是否正邁向無限的未來。謝謝 Edward，很感謝你的分享。Oreal，不如換你？沒問題，在這次問答中我有很多想法，或許可以重申一點。</p>
+<p>那就是科技的演進。例如，可能更具經驗性的機器學習。我認為我們看到了整體演算法的進步，例如在圍棋（Go）或 AlphaFold 等問題上，這些都是透過大型語言模型（LLM）發展而來，不僅僅是處理語言。</p>
+<p>然後我們增加了多模態（multimodality），這些模型變得非常強大，也能理解圖像、聲音、影片等等。我認為我們正在見證下一個進步階段。如果你在這裡待上一段時間，也許在 AGI 到來之後，你會遇到這些非常厲害的模型，並面臨許多有趣的問題。所以我認為 Agentic 的時代已經開始了。</p>
+<p>這與我們過去看過的許多事物相似。所以，無論你是新手，帶來了許多活力與創意；還是你已經深耕已久，理解整體大局，並帶回一些過去非常成功的舊點子，我都非常期待看到整個社群在這些模型與 Agent 之上構建出什麼樣的成果。謝謝 Oreal，我很欣賞你的見解，特別是「scaffolding」（鷹架）這個詞，我想我以後會一直使用它。謝謝。Mike，接下來換你了。沒錯，過了一會兒，我只想說，這是一個非常、非常令人興奮的時代。我花了很多時間在第一線與客戶合作，幫助他們構建今天的 Agent，觀察什麼是有效的，什麼是無效的，而且我通常花更多時間在……</p>
+<p>與其只關注 AI Agent 做不到的事，不如看看它們目前能做到的功能，其實已經非常令人驚艷。這讓我對未來的發展充滿希望與期待。但身為開發者，我們在與工程師交流時，必須謹慎思考 Agent 能做與不能做的事，並清楚了解何時該使用、何時不該使用，以及它們正確的應用場景。</p>
+<h3 id="seg-081-090">Q&amp;A收尾與Capstone發想，進入自訂工具與貨幣轉換Agent實作</h3>
+<p>謝謝你，Mike。關於限制的討論非常重要，這也是我們一直在探討的議題。Dr. Alex，最後有什麼想補充的嗎？</p>
+<p>我有兩個想法。首先，謝謝你邀請我參加這次精彩的活動。第二個想法是，正如我之前提到的，我幾乎將所有時間都花在思考「超級智慧（Superintelligence）」之後的世界。我們已經討論過如何邁向超級智慧，甚至在某種程度上已經觸及了邊緣。我認為接下來的重點，是如何解決世界上最艱難的問題。我很希望能與社群合作，如果這裡有志同道合的朋友，</p>
+<p>同樣對解決這些難題感興趣，我很樂意與你們聯繫。謝謝 Dr. Alex，也謝謝各位花時間與我們交流，並分享你們的想法。這正是我們所期望的，我們非常期待看到這些技術將如何演進。</p>
+<p>我真的很感謝大家親手製作卡片，就像看到自己的孩子一樣，非常感動。這是為了社群午餐準備的，我們很期待看到大家的成果。請務必檢查一下，我們很想看看你們提供的創意，無論是在卡片專案上的影響，或是你們能提出的挑戰。</p>
+<p>例如，如何超越單純將所有工具放入 Context Window（上下文視窗）的做法？或者當你嘗試放入更多工具時，如何激發出更具創意的解決方案？包括 Prompt Injection 或 Tool Injection 等技術，我很期待在 Capstone 專案中看到你們發揮創意。所有的問題都可以成為 Capstone 的主題，我們非常期待看到成果。正如 Dr. Alex 和其他人所提到的，如果你有任何創意點子，請務必分享。再次感謝所有講者，能邀請到你們是我們的榮幸。我們非常期待看到社群的發展，謝謝大家！現在，大多數人應該已經體驗過 Code Labs 了，我們也收到了許多回饋。</p>
+<p>在邀請 Lakshmi 上台之前，我想了解大家來自世界各地哪裡。昨天我們看到很多訊息跳出來，很難一一捕捉，所以感謝所有參與的朋友，你們太棒了！特別是在進行設計時，我們很感謝你們花時間記錄並分享工作成果。Lakshmi，請上台吧！你好 Kanj，大家好，歡迎來到第二天。昨天我們學習了如何使用 Google Search 等強大的內建工具來建立 Agent，今天我們要更進一步。希望大家都準備好了，我們將探討如何建立自訂工具（Custom Tools）、委派給專門的 Agent（Specialist Agents），並處理你在實際專案中會遇到的現實複雜問題。</p>
+<p>像 Google Search 這類內建工具的優勢在於無需設定即可使用。但當我們為了特定商業問題建立 Agent 時，就需要用到自訂工具（Custom Tools）。顧名思義，這是你自己使用程式碼和商業邏輯所建立的工具，能讓你擁有完全的掌控權。只要你會寫 Python 函式，</p>
+<p>你就已經具備建立工具的能力了。只需建立一個標準的 Python 函式，並將其加入 Agent 的工具清單中，這樣就完成了。現在，讓我們思考一個現實問題：當你出國旅遊時，最重要的任務之一，就是計算旅程所需的當地貨幣金額。</p>
+<p>這涉及多個步驟。首先，需要查詢與兌換相關的手續費，且根據你使用的是信用卡、簽帳金融卡還是銀行帳戶，費率會有所不同。接著，你需要查詢目前的匯率，最後也是最重要的一步，進行精確計算，確保你有足夠的資金。</p>
+<p>當你抵達該國時才不會手忙腳亂。太棒了，如果我們能建立一個 Agent 來處理這件事呢？今天我們就要來做這件事：建立一個貨幣轉換 Agent。我們從定義兩個 Python 函式開始：<code>get_fee_for_payment_method</code> 和 <code>get_exchange_rate</code>，然後將它們作為工具加入我們的 Agent。</p>
+<h3 id="seg-091-100">計算Agent整合、Agent Tool與Sub-agent差異、MCP連線入門</h3>
+<p>很簡單對吧？但這裡有幾個小撇步：撰寫函式時，務必加上 Docstrings，並確保回傳格式為 Dictionary。你可以在我們的白皮書中閱讀更多相關的最佳實踐。下一步就是將這些函式加入貨幣 Agent。完成後，同樣有幾點要注意：在指令（Instructions）中使用精確的函式名稱，這有助於消除工具呼叫時的歧義。</p>
+<p>太棒了，這樣就大功告成了嗎？很遺憾，還沒。因為有時 LLM 在計算上可能會出錯。可能會發生什麼呢？它可能會使用錯誤的計算公式，或者公式正確但計算過程出錯。我們該如何解決？我們可以指示 Agent 編寫並執行 Python 腳本來進行算術運算。我們透過建立一個專門的「計算 Agent」，並使用內建的 Code Executor 工具來達成。</p>
+<p>太棒了。下一步是什麼？就是將這個計算 Agent 加入我們的貨幣轉換器中。我們定義一個新的 Agent 稱為「增強型貨幣 Agent」，並執行兩個步驟：第一，明確告知 Agent 禁止自行進行任何算術運算，當遇到數字與計算需求時，必須使用你的計算工具來處理。太棒了，完成了！接下來呢？</p>
+<p>接下來要把 calculation agent 加入為 agent tool。現在當我們執行查詢，將美金轉換為印度盧比（INR）時，你可以從程式碼中看到，增強後的 currency agent 能夠將計算任務轉交給 calculation agent，進而產生 Python 程式碼來取得答案。但等等，什麼是 agent tool 呢？昨天我們討論了 sub-agents，但 agent tool 到底是什麼？</p>
+<p>這是一個非常關鍵的觀念。當 agent A 將 agent B 呼叫為 tool 時，B 的回應會傳回給 A，但主控權仍在 A 手上。我的意思是，依然是由 agent A 與使用者對話。但如果你將 B 定義為 A 的 sub-agent，情況就不同了：A 會將控制權轉移給 B，接著由 B 完成所有任務。</p>
+<p>從那一刻起，是 B 在與使用者對話，而不是 A。因此，根據你的商業情境與需求，選擇使用 agent tool 或 sub-agent。講到這裡，我們完成了第一個 Notebook。我們提供了其他內建工具與自訂工具的連結，你可以進行實驗，並為你的專題（capstone project）或其他專案建立解決方案。接下來，我們將探討 MCP tools 與長時間運行的函式（long running functions）。</p>
+<p>為此我需要切換 Notebook，請稍等一下。我們現在進入第二天課程的第二個 Notebook。上一個 Notebook 我們建立了自訂 Python 函式，現在讓我們思考一下現實世界的問題。假設我們想連接到 GitHub 或 Slack 等外部系統，該如何在不撰寫自訂 API client 的情況下做到？其次，我們該如何處理非即時的任務？例如需要暫停並等待人類決策的任務。我們將透過兩個強大的模式來解決這些問題：MCP 與 ADK 的內建可恢復性（resumability）功能。</p>
+<p>首先從 MCP（Model Context Protocol）開始。這是一個開放標準，讓 agent 能連接到社群建立的整合功能，從而避免撰寫自訂 API client 的需求。它的運作方式是透過標準化介面，將你的 agent（MCP client）連接到外部 MCP servers。這能實現對來自不同來源的即時資料與工具進行可擴展的存取。使用 MCP 非常簡單。</p>
+<p>流程只有四個步驟：選擇你的 MCP server 以及你想從該 server 使用的工具；接著透過設定連線來建立 MCP tool set；完成後，只需將該工具加入你的 agent，即可準備執行與測試。在這個 Notebook 中，</p>
+<p>我們使用的是「everything MCP server」。這是一個專為測試 client 整合而設計的 NPM 套件。雖然它不適用於生產環境，但非常適合學習，因為它涵蓋了 MCP 協定提供的所有功能，包括 prompts、tools、resources 等等。</p>
+<h3 id="seg-101-110">MCP工具實測、Human-in-the-loop長時間任務與resumability設計</h3>
+<p>我們將使用該 server 中的 get tiny image 工具。太棒了！第一步，我們使用 MCP tool set 設定連線。完成後，將其作為 tool 加入我們的 image agent。接著，當我們測試像「提供一張範例小圖」這樣的 prompt 時，agent 會自動呼叫該工具，server 會回傳一張圖片，我們就能將其列印出來。</p>
+<p>這就是你看到的結果，一張 16x16 的小圖。很酷吧！此外還有一個 Kaggle MCP server 可供使用，能幫助你連接到資料集與競賽。我希望你們能建立一個 agent，使用 Kaggle MCP server 作為工具，並執行查詢，例如列出包含 OCR 資料的資料集，再告訴我結果如何。</p>
+<p>現在進入第二部分：針對長時間運行操作的「人類介入（human in the loop）」。標準的 agent 是為了速度而設計的，對吧？它們呼叫工具並期望立即得到答案。但在現實生活中這行不通，你通常需要說：「等等，這是一個重大決策，我需要人類先簽核。」讓我們建立一個 shipping coordinator agent 來示範我的意思。第一步一如既往，定義一個函式，在此案例中為 place shipping order。你會看到這個函式有一個名為 tool context 的參數，這就是長時間運行任務的秘密。</p>
+<p>它賦予你的工具兩項關鍵的新能力：暫停執行以請求核准，以及檢查人類實際決策的能力。這裡也有一個工作流程：如果訂單很小，會自動核准；但如果訂單很大，就會呼叫 request confirmation。當人類核准後，agent 會根據人類的輸入做出決策。太棒了。</p>
+<p>接下來我們建立一個 shipping agent 並加入此工具。但等等，有個陷阱：標準的 agent 是無狀態（stateless）的。如果它們暫停，就會忘記一切——誰是使用者、他們想要什麼、暫停時處於流程的哪個階段。為了修正這個問題，我們將 agent 包裝在一個 app 中，並將 resumability config 設定為 true。這個關鍵步驟確保了當任務暫停時，整個狀態會被儲存到持久化層（persistence layer）。太棒了，如果你向下捲動到</p>
+<p>4.5 節，你會看到我們提供了三個示範，分別對應我們討論過的三個情境。我強烈建議你們修改其中的一些數值並進行測試。講到這裡，我們結束了第二天的課程。你們在工具箱中增加了兩項超能力：一是用於標準化整合的 MCP，二是用於可靠的人類介入工作流程的長時間運行操作。明天我們將更深入探討 session state 與 memory。我對明天充滿期待，謝謝大家的聆聽，現在把時間交還給 Kanchan 和 Ananth。</p>
+<p>非常感謝 Lakshmi。我試過了 Code Labs，必須說說明非常詳細。我建議學員不要跳過說明直接執行程式碼區塊（cells），這真的很重要，因為我在第一天跳過了說明，導致 Google Search 沒有出現在 ADK Web UI 中，這其實是刻意設計的，但我當時並不知道。所以謝謝 Lakshmi 製作並帶領我們完成這麼棒的內容。我們很期待看到大家如何測試並提出問題與挑戰，請在卡片中標記 Lakshmi，她會在那裡為大家解答。接著進入最後一個環節，這也是最令人興奮的部分，因為我看到大家都在回應，這就是 PopQuest。Anand，我們來花點時間……是的，抱歉，我的投影片……</p>
+<p>……沒有動。好的，大家好，請準備好紙筆，動動腦筋，我們要來測試一下，或者說讓你們自我檢測，針對第二天白皮書（white papers）的知識。我們先看第一題：Model Context Protocol (MCP) 設計的主要目的是為了解決什麼問題？這應該是個簡單的暖身題。選項有：A. 生產環境中 LLM 推論的高延遲；B. 各種 AI 應用程式與外部工具系統之間 N 對 M 的整合問題；C. 缺乏代理（agent）推理的標準化基準測試；D. 難以管理代理的長期記憶。我們倒數三秒揭曉正確答案：三、二、一，答案是 B。如果你有在聽，就算沒讀過白皮書，只要有聽 Q&amp;A 的話……</p>
+<p>沒錯，我們討論了很多這類內容，包括基準測試和 N 對 M 的問題，所以你們應該知道答案。那只是暖身題，接下來會越來越難。第二題是：下列哪一個不是 MCP 三個基礎架構組件的一部分？選項有：A. Host（主機）；B. Client（客戶端）；C. Server（伺服器）；D. Gateway（閘道器）。給大家幾秒鐘思考。我看到有一些錯誤答案，但也有人答對了。三、二、一，答案是 D，Gateway 並不是 MCP 的架構組件之一。</p>
+<p>好，進入下一題。在 MCP 的情境下，什麼是 Resource（資源）？選項有：A. 代理可以執行以進行操作的函式；B. 伺服器向主機應用程式提供上下文資料（如日誌檔、資料庫記錄）的標準化方式；C. 由伺服器提供的可重複使用提示詞模板（prompt template）；D. 允許伺服器請求 LLM 完成（completion）的客戶端功能。這題有點難，但如果你讀過白皮書，且我看有些人已經猜到了……好，我們在三、二、一揭曉答案，答案是 B。這就是 Resource 的定義。我真希望他們能有一套通用的分類法，因為現在技術太多，容易讓人混淆，不過有時候感到困惑也是好事。</p>
+<h3 id="seg-111-115">PopQuest後段題與第二天課程收尾道別</h3>
+<p>下一題。說到困惑，在 MCP 安全性情境下，什麼是「混亂代理人問題」（Confused Deputy Problem）？選項有：A. 當 MCP 伺服器因為收到太多同時請求而崩潰（這可能就是你現在在 Notebook 裡遇到的情況）；B. 當擁有合法權限的 AI 代理被使用者欺騙，利用高權限的 MCP 伺服器執行有害操作；C. 當多個代理同時嘗試使用同一個工具導致死鎖（deadlock）；D. 當使用者無法區分 AI 代理與人類操作員。我們在三、二、一揭曉答案，答案是 B。所以當……</p>
+<p>……代理被欺騙時。順帶一提，D 選項比較偏向圖靈測試（Turing test），希望你們很快就把它從選項中排除了。讓我們進入第五題：請問遠端 MCP 客戶端與伺服器通訊建議使用的傳輸協定是什麼？選項有：A. 標準輸入輸出（Standard I/O）；B. WebSockets；C. Streamable HTTP；D. gRPC。思考一下，正確答案將在三、二、一揭曉，正確答案是 C。好的，謝謝大家的參與。</p>
+<p>我看到很多回答，非常感謝大家透過 PopQuest 與我們互動，我們真的很喜歡這樣。謝謝大家的參與，也感謝正在觀看直播或事後重播的朋友，我們非常感激，我們都有看到直播聊天室和 Discord 頻道的留言。所以請繼續與我們保持聯繫，明天見，我們將進行第三天的課程：工具與記憶（Tools and Memory），這是我們最受期待的主題，我們很期待新的討論。</p>
+<p>也很期待，明天見。同時謝謝大家，別忘了在 Brenda 建立的 Discord 頻道上提出你的問題。</p>
+<p>好的，大家照顧好自己，再見！謝謝，再見！</p></main>
+      </div>
+      <div class="footer-note">本頁由 lessons Markdown 轉換而來。Mermaid 圖表需瀏覽器載入 Mermaid library 後渲染。</div>
+    </article>
+  </div>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+  </script>
+</body>
+</html>
